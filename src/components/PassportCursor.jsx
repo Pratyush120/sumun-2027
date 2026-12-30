@@ -256,7 +256,7 @@ export default function PassportCursor() {
       const node = trailNodes[trailIdx % TRAIL_POOL_SIZE]
       trailIdx++
       const angle = (Math.atan2(dy, dx) * 180) / Math.PI
-      node.style.backgroundColor = isDark ? '#DD88FF' : '#6B1F5A'
+      node.style.backgroundColor = isDark ? '#C89B54' : '#5C3A21'
       gsap.killTweensOf(node)
       gsap.set(node, {
         x,
