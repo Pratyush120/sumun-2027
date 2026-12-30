@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 60" fill="none" stroke="#141413" stroke-width="1.45">
+  <g transform="translate(32 26)">
+    <circle r="18.8"/><ellipse rx="9.7" ry="18.8"/>
+    <path d="M-18.8 0H18.8M0-18.8V18.8M-15.8-10Q0-4 15.8-10M-15.8 10Q0 4 15.8 10"/>
+  </g>
+  <g id="sprig">
+    <path d="M38 56C12 50 2 32 9 14"/>
+    <g fill="#141413" stroke="none">
+      <path d="M8 18Q5 11 14 5Q13 13 8 18M7 26Q1 22 4 13Q8 19 7 26M7 27Q7 19 13 16Q12 23 7 27M9 35Q2 32 1 24Q7 28 9 35M10 36Q7 30 11 24Q14 30 10 36M15 44Q6 43 3 35Q12 38 15 44M16 44Q10 40 14 33Q18 37 16 44M24 51Q14 52 9 46Q18 45 24 51M24 50Q17 47 18 40Q24 44 24 50M32 53Q24 59 17 54Q25 51 32 53"/>
+    </g>
+  </g>
+  <use href="#sprig" transform="translate(64 0) scale(-1 1)"/>
+</svg>
