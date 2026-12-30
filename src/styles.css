@@ -966,13 +966,13 @@ html.passport-cursor-active [contenteditable="true"] {
   width: 7px;
   height: 7px;
   transform: rotate(45deg);
-  background-color: #5C3A21;
-  border: 1px solid #F6EFE2;
+  background-color: #1B2E4B;
+  border: 1px solid #F4F1EA;
   will-change: transform, opacity;
 }
 .passport-nib[data-dark="true"] {
-  background-color: #C89B54;
-  border-color: #1A110B;
+  background-color: #D8B36A;
+  border-color: #101D33;
 }
 
 /* Lagged 30x42px mini passport booklet in 3D perspective */
@@ -990,12 +990,12 @@ html.passport-cursor-active [contenteditable="true"] {
   width: 30px;
   height: 42px;
   transform-style: preserve-3d;
-  box-shadow: 0 8px 18px rgba(26, 17, 11, 0.36);
+  box-shadow: 0 8px 18px rgba(16, 29, 51, 0.36);
   border-radius: 2px 0 0 2px;
   will-change: transform;
 }
 .passport-booklet-inner[data-dark="true"] {
-  outline: 1px solid rgba(200, 155, 84, 0.65);
+  outline: 1px solid rgba(216, 179, 106, 0.65);
   outline-offset: -1px;
 }
 
@@ -1003,8 +1003,8 @@ html.passport-cursor-active [contenteditable="true"] {
 .passport-visa-page {
   position: absolute;
   inset: 0;
-  background-color: #F6EFE2;
-  border: 1px solid #8F6C3A;
+  background-color: #F4F1EA;
+  border: 1px solid #9A7D43;
   border-radius: 2px 0 0 2px;
   padding: 2px;
   display: flex;
@@ -1012,7 +1012,7 @@ html.passport-cursor-active [contenteditable="true"] {
 .passport-visa-border {
   width: 100%;
   height: 100%;
-  border: 1px dotted rgba(92, 58, 33, 0.45);
+  border: 1px dotted rgba(27, 46, 75, 0.45);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1022,8 +1022,8 @@ html.passport-cursor-active [contenteditable="true"] {
     0deg,
     transparent,
     transparent 4px,
-    rgba(143, 108, 58, 0.14) 4px,
-    rgba(143, 108, 58, 0.14) 5px
+    rgba(154, 125, 67, 0.14) 4px,
+    rgba(154, 125, 67, 0.14) 5px
   );
 }
 .passport-visa-micro {
@@ -1031,7 +1031,7 @@ html.passport-cursor-active [contenteditable="true"] {
   font-size: 4.5px;
   font-weight: 700;
   letter-spacing: 0.16em;
-  color: #8F6C3A;
+  color: #9A7D43;
   line-height: 1;
 }
 .passport-visa-action {
@@ -1040,7 +1040,7 @@ html.passport-cursor-active [contenteditable="true"] {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #5C3A21;
+  color: #1B2E4B;
   line-height: 1.05;
   text-align: center;
   padding-inline: 1px;
@@ -1049,22 +1049,22 @@ html.passport-cursor-active [contenteditable="true"] {
 .passport-visa-lines {
   width: 18px;
   height: 1px;
-  background: rgba(92, 58, 33, 0.45);
+  background: rgba(27, 46, 75, 0.45);
 }
 
-/* Vintage Brown Leather Front Cover (hinges around left spine fold) */
+/* Classic Navy-Blue Passport Cover (hinges around left spine fold) */
 .passport-cover {
   position: absolute;
   inset: 0;
   background:
     repeating-linear-gradient(
       135deg,
-      rgba(246, 239, 226, 0.05) 0px,
-      rgba(246, 239, 226, 0.05) 1px,
+      rgba(244, 241, 234, 0.04) 0px,
+      rgba(244, 241, 234, 0.04) 1px,
       transparent 1px,
       transparent 3px
     ),
-    #5C3A21;
+    #1B2E4B;
   border-radius: 2px 0 0 2px;
   transform-origin: left center;
   backface-visibility: hidden;
@@ -1079,22 +1079,22 @@ html.passport-cursor-active [contenteditable="true"] {
   bottom: 0;
   left: 0;
   width: 3px;
-  background: #3D2413;
-  border-right: 1px dashed rgba(200, 155, 84, 0.45);
+  background: #101D33;
+  border-right: 1px dashed rgba(216, 179, 106, 0.45);
 }
 
 .passport-cover-frame {
   position: absolute;
   inset: 2.5px 2.5px 2.5px 5px;
-  border: 1px solid rgba(200, 155, 84, 0.78);
-  outline: 1px solid rgba(200, 155, 84, 0.28);
+  border: 1px solid rgba(216, 179, 106, 0.8);
+  outline: 1px solid rgba(216, 179, 106, 0.3);
   outline-offset: -2px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
   padding: 3px 1px 2.5px;
-  color: #C89B54;
+  color: #D8B36A;
   text-align: center;
 }
 
@@ -1163,16 +1163,16 @@ html.passport-cursor-active [contenteditable="true"] {
   top: 0;
   left: 0;
   pointer-events: none;
-  color: #5C3A21;
-  border: 1.5px solid #5C3A21;
+  color: #1B2E4B;
+  border: 1.5px solid #1B2E4B;
   padding: 2px;
-  background: rgba(246, 239, 226, 0.08);
+  background: rgba(244, 241, 234, 0.08);
   will-change: transform, opacity;
 }
 .passport-visa-stamp[data-dark="true"] {
-  color: #C89B54;
-  border-color: #C89B54;
-  background: rgba(26, 17, 11, 0.18);
+  color: #D8B36A;
+  border-color: #D8B36A;
+  background: rgba(16, 29, 51, 0.18);
 }
 .passport-visa-stamp-inner {
   border: 1px dashed currentColor;
