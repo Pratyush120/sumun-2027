@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react'
-import { ArrowUpRight, CalendarPlus, X } from 'lucide-react'
+import { ArrowUpRight, X } from 'lucide-react'
 import { conference } from '../data/sumunData'
 
 export default function RegistrationDrawer({ open, onClose }) {
@@ -126,10 +126,6 @@ export default function RegistrationDrawer({ open, onClose }) {
             >
               Visit sumun.live
               <ArrowUpRight className="h-3.5 w-3.5" />
-            </a>
-            <a href={conference.calendarUrl} download data-magnetic="" className="btn-press">
-              <CalendarPlus className="h-3.5 w-3.5" strokeWidth={1.6} />
-              Save Dates (.ics)
             </a>
           </div>
         </div>

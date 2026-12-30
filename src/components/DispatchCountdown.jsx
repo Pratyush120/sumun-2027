@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { CalendarPlus, Volume2, VolumeX } from 'lucide-react'
+import { Volume2, VolumeX } from 'lucide-react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { conferenceTiming } from '../data/sumunData'
@@ -13,36 +13,6 @@ const PHASE_META = {
   LIVE_DAY_1: 'IN SESSION · DAY I · CLOSING GAVEL',
   LIVE_DAY_2: 'IN SESSION · DAY II · CLOSING GAVEL',
   CONCLUDED: 'ARCHIVE STAMP · CONCLUDED',
-}
-
-function downloadSumunIcs() {
-  const ics = [
-    'BEGIN:VCALENDAR',
-    'VERSION:2.0',
-    'PRODID:-//SUMUN 2027//Silicon Meta Academics Cell//EN',
-    'CALSCALE:GREGORIAN',
-    'METHOD:PUBLISH',
-    'BEGIN:VEVENT',
-    'UID:sumun-2027-edition-ix@silicon.ac.in',
-    'DTSTAMP:20261230T000000Z',
-    'DTSTART:20270129T033000Z',
-    'DTEND:20270130T123000Z',
-    'SUMMARY:SUMUN 2027 — 9th Edition',
-    `LOCATION:${conferenceTiming.venue}`,
-    'DESCRIPTION:Revolution Through Resolution — Silicon Meta Academics Cell',
-    'END:VEVENT',
-    'END:VCALENDAR',
-  ].join('\r\n')
-
-  const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' })
-  const url = URL.createObjectURL(blob)
-  const link = document.createElement('a')
-  link.href = url
-  link.download = 'SUMUN-2027.ics'
-  document.body.appendChild(link)
-  link.click()
-  link.remove()
-  window.setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 
 /**
@@ -360,16 +330,6 @@ export default function DispatchCountdown({ reduced = false }) {
                     <VolumeX className="h-3.5 w-3.5" strokeWidth={1.8} />
                   )}
                   <span>SOUND: {soundOn ? 'ON' : 'OFF'}</span>
-                </button>
-
-                <button
-                  type="button"
-                  data-magnetic=""
-                  onClick={downloadSumunIcs}
-                  className="btn-press btn-press-dark py-2 px-4 text-[10px]"
-                >
-                  <CalendarPlus className="h-3.5 w-3.5" strokeWidth={1.8} />
-                  <span>ADD TO CALENDAR (.ICS)</span>
                 </button>
               </div>
             </div>
