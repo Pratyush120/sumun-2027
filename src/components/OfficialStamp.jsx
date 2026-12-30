@@ -55,6 +55,7 @@ export default function OfficialStamp({
 }) {
   const uid = useId().replace(/:/g, '')
   const maskId = `stamp-distress-${uid}`
+  const textMaskId = `stamp-text-distress-${uid}`
   const topArcId = `stamp-top-arc-${uid}`
   const botArcId = `stamp-bot-arc-${uid}`
 
@@ -69,10 +70,11 @@ export default function OfficialStamp({
       aria-label="Official Seal — Silicon University Model United Nations 9th Edition, 29–30 January 2027"
     >
       <defs>
-        {/* Lightweight static distressed ink mask */}
+        {/* Ring mask: distressed ink speckles + transparent center plaque knockout */}
         <mask id={maskId}>
           <rect x="0" y="0" width="240" height="240" fill="white" />
-          {/* 3 subtle edge-fade gaps simulating uneven rubber-pad pressure */}
+          {/* Transparent knockout strip behind center plaque so tinted rag paper shows cleanly */}
+          <rect x="40" y="99" width="160" height="42" fill="black" />
           <ellipse cx="30" cy="48" rx="18" ry="10" fill="rgb(135,135,135)" transform="rotate(-38 30 48)" />
           <ellipse cx="212" cy="186" rx="16" ry="9" fill="rgb(145,145,145)" transform="rotate(-36 212 186)" />
           <ellipse cx="188" cy="34" rx="12" ry="6" fill="rgb(165,165,165)" transform="rotate(32 188 34)" />
@@ -82,6 +84,25 @@ export default function OfficialStamp({
           {scratches.map((s, i) => (
             <line
               key={`sc-${i}`}
+              x1={s.x1}
+              y1={s.y1}
+              x2={s.x2}
+              y2={s.y2}
+              stroke="rgb(95,95,95)"
+              strokeWidth={s.w}
+            />
+          ))}
+        </mask>
+
+        {/* Banner mask: same distressed ink speckles WITHOUT knocking out center banner text */}
+        <mask id={textMaskId}>
+          <rect x="0" y="0" width="240" height="240" fill="white" />
+          {dots.map((d, i) => (
+            <circle key={`t-${i}`} cx={d.cx} cy={d.cy} r={d.r} fill={d.fill} />
+          ))}
+          {scratches.map((s, i) => (
+            <line
+              key={`tsc-${i}`}
               x1={s.x1}
               y1={s.y1}
               x2={s.x2}
@@ -187,40 +208,6 @@ export default function OfficialStamp({
           &#10022; &#10022; &#10022;
         </text>
 
-        {/* 5. Engraved Center Banner Plaque (tight knockout strip + double horizontal rules) */}
-        <rect x="40" y="99" width="160" height="42" fill={knockoutFill} />
-        <line x1="36" y1="99" x2="204" y2="99" stroke="#6B1F5A" strokeWidth="1.5" />
-        <line x1="36" y1="102" x2="204" y2="102" stroke="#73398B" strokeWidth="0.75" />
-        <line x1="36" y1="138" x2="204" y2="138" stroke="#73398B" strokeWidth="0.75" />
-        <line x1="36" y1="141" x2="204" y2="141" stroke="#6B1F5A" strokeWidth="1.5" />
-
-        {/* Center hero lockup */}
-        <text
-          x="120"
-          y="117.5"
-          textAnchor="middle"
-          fill="#6B1F5A"
-          fontFamily="'Playfair Display', Georgia, serif"
-          fontSize="13.5"
-          fontWeight="700"
-          letterSpacing="2.0"
-        >
-          9TH EDITION
-        </text>
-        <text
-          x="120"
-          y="132.5"
-          textAnchor="middle"
-          fill="#1E1326"
-          fontFamily="'Bodoni Moda', Georgia, serif"
-          fontSize="11.2"
-          fontWeight="700"
-          letterSpacing="1.0"
-          style={{ fontVariantNumeric: 'lining-nums tabular-nums', fontFeatureSettings: '"lnum" 1, "tnum" 1, "onum" 0' }}
-        >
-          29&ndash;30 JAN 2027
-        </text>
-
         {/* Lower inner arc: bold serif — IX — & italic SUMUN '27 */}
         <text
           x="120"
@@ -246,6 +233,40 @@ export default function OfficialStamp({
           letterSpacing="1.2"
         >
           SUMUN &rsquo;27
+        </text>
+      </g>
+
+      {/* Center banner rules & hero lockup (rendered over transparent paper knockout) */}
+      <g mask={`url(#${textMaskId})`}>
+        <line x1="36" y1="99" x2="204" y2="99" stroke="#6B1F5A" strokeWidth="1.5" />
+        <line x1="36" y1="102" x2="204" y2="102" stroke="#73398B" strokeWidth="0.75" />
+        <line x1="36" y1="138" x2="204" y2="138" stroke="#73398B" strokeWidth="0.75" />
+        <line x1="36" y1="141" x2="204" y2="141" stroke="#6B1F5A" strokeWidth="1.5" />
+
+        <text
+          x="120"
+          y="117.5"
+          textAnchor="middle"
+          fill="#6B1F5A"
+          fontFamily="'Playfair Display', Georgia, serif"
+          fontSize="13.5"
+          fontWeight="700"
+          letterSpacing="2.0"
+        >
+          9TH EDITION
+        </text>
+        <text
+          x="120"
+          y="132.5"
+          textAnchor="middle"
+          fill="#1E1326"
+          fontFamily="'Bodoni Moda', Georgia, serif"
+          fontSize="11.2"
+          fontWeight="700"
+          letterSpacing="1.0"
+          style={{ fontVariantNumeric: 'lining-nums tabular-nums', fontFeatureSettings: '"lnum" 1, "tnum" 1, "onum" 0' }}
+        >
+          29&ndash;30 JAN 2027
         </text>
       </g>
     </svg>

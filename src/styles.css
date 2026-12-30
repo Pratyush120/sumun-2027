@@ -374,6 +374,94 @@ a[href] {
   pointer-events: none;
 }
 
+/* Scoped Aged Wisteria Rag-Paper Preloader Surface (zero global bleed) */
+.preloader-surface {
+  background-color: #F1D0FF;
+  background-image:
+    radial-gradient(ellipse 72% 68% at 0% 0%, rgba(79, 59, 92, 0.28) 0%, transparent 56%),
+    radial-gradient(ellipse 72% 68% at 100% 100%, rgba(110, 86, 125, 0.26) 0%, transparent 56%),
+    radial-gradient(ellipse 68% 54% at 88% 12%, rgba(115, 57, 139, 0.11) 0%, transparent 62%),
+    radial-gradient(ellipse 64% 52% at 14% 86%, rgba(107, 31, 90, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 68% 62% at 50% 48%, #F6E1FF 0%, #F1D0FF 54%, #CFB0DD 100%);
+  border-bottom: 2px solid #6B1F5A;
+  box-shadow: 0 18px 40px rgba(17, 9, 26, 0.42);
+}
+
+/* Tactile laid-paper horizontal wire lines + vertical chain lines every 48px */
+.preloader-laid-paper {
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(30, 19, 38, 0.028) 0px,
+      rgba(30, 19, 38, 0.028) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(30, 19, 38, 0.02) 0px,
+      rgba(30, 19, 38, 0.02) 1px,
+      transparent 1px,
+      transparent 48px
+    );
+}
+
+/* Static micro-grain fiber noise tile (zero animated filters) */
+.preloader-fiber-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='%231E1326' fill-opacity='0.55'%3E%3Ccircle cx='8' cy='12' r='0.7'/%3E%3Ccircle cx='29' cy='6' r='0.6'/%3E%3Ccircle cx='54' cy='18' r='0.8'/%3E%3Ccircle cx='81' cy='10' r='0.6'/%3E%3Ccircle cx='16' cy='38' r='0.7'/%3E%3Ccircle cx='44' cy='32' r='0.5'/%3E%3Ccircle cx='72' cy='42' r='0.7'/%3E%3Ccircle cx='90' cy='28' r='0.6'/%3E%3Ccircle cx='12' cy='64' r='0.6'/%3E%3Ccircle cx='36' cy='58' r='0.8'/%3E%3Ccircle cx='63' cy='70' r='0.6'/%3E%3Ccircle cx='86' cy='62' r='0.7'/%3E%3Ccircle cx='24' cy='86' r='0.7'/%3E%3Ccircle cx='52' cy='82' r='0.6'/%3E%3Ccircle cx='76' cy='90' r='0.8'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  opacity: 0.07;
+  mix-blend-mode: multiply;
+}
+
+/* Whisper-subtle center folded letter creases */
+.preloader-crease-h {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  transform: translateY(-1px);
+  background: linear-gradient(
+    180deg,
+    rgba(30, 19, 38, 0.055) 0px,
+    rgba(30, 19, 38, 0.055) 1px,
+    rgba(254, 254, 254, 0.22) 1px,
+    rgba(254, 254, 254, 0.22) 2px
+  );
+  opacity: 0.7;
+}
+
+.preloader-crease-v {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-1px);
+  background: linear-gradient(
+    90deg,
+    rgba(30, 19, 38, 0.055) 0px,
+    rgba(30, 19, 38, 0.055) 1px,
+    rgba(254, 254, 254, 0.22) 1px,
+    rgba(254, 254, 254, 0.22) 2px
+  );
+  opacity: 0.7;
+}
+
+/* Preloader inset engraved folio border */
+.preloader-folio-frame {
+  position: relative;
+  border: 1px solid rgba(107, 31, 90, 0.45);
+}
+.preloader-folio-frame::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(115, 57, 139, 0.3);
+  pointer-events: none;
+}
+
 /* ============================================================
    TOP NAVBAR (Broadsheet Running Header — Zero Frosted Glass)
    ============================================================ */
