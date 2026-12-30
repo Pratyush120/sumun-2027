@@ -61,7 +61,7 @@ export default function TiltPlate({
       if (sheen && sheenOp) {
         sheen.style.background = `radial-gradient(280px circle at ${(px * 100).toFixed(1)}% ${(
           py * 100
-        ).toFixed(1)}%, rgba(241, 232, 212, ${dark ? 0.12 : 0.18}) 0%, transparent 72%)`
+        ).toFixed(1)}%, rgba(254, 254, 254, ${dark ? 0.12 : 0.18}) 0%, transparent 72%)`
         sheenOp(1)
       }
     }

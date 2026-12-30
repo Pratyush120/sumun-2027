@@ -5,7 +5,7 @@ export default function SponsorsSection({ onScrollTo }) {
   return (
     <section
       id="sponsors"
-      className="paper-patina relative overflow-x-clip bg-[#EAE0CC] text-[#1E1813]"
+      className="paper-patina relative overflow-x-clip bg-[#FAEFFF] text-[#1E1326]"
       aria-labelledby="sponsors-heading"
     >
       <span aria-hidden="true" className="folio-rail absolute top-24 left-4 hidden lg:flex">
@@ -19,7 +19,7 @@ export default function SponsorsSection({ onScrollTo }) {
         <span
           data-parallax="-18"
           aria-hidden="true"
-          className="section-numeral absolute top-8 right-[var(--gutter)] text-[6.5rem] text-[#1E1813]/[0.05] sm:text-[10rem] lg:text-[12rem]"
+          className="section-numeral absolute top-8 right-[var(--gutter)] text-[6.5rem] text-[#1E1326]/[0.05] sm:text-[10rem] lg:text-[12rem]"
         >
           VIII
         </span>
@@ -27,8 +27,8 @@ export default function SponsorsSection({ onScrollTo }) {
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>
             <div className="flex items-center gap-3.5" data-reveal="fade">
-              <span className="h-px w-10 bg-[#8F6C3A]" aria-hidden="true" />
-              <span className="eyebrow-label text-[#8F6C3A]">Patrons &amp; Partners of the Edition</span>
+              <span className="h-px w-10 bg-[#73398B]" aria-hidden="true" />
+              <span className="eyebrow-label text-[#73398B]">Patrons &amp; Partners of the Edition</span>
             </div>
             <h2
               id="sponsors-heading"
@@ -53,16 +53,16 @@ export default function SponsorsSection({ onScrollTo }) {
 
       {/* Marquee */}
       <div
-        className="sponsor-marquee rule-double-top rule-double-bottom overflow-hidden bg-[#DED0B4]/65 py-3.5"
+        className="sponsor-marquee rule-double-top rule-double-bottom overflow-hidden bg-[#F1D0FF]/65 py-3.5"
         aria-hidden="true"
       >
         <div className="sponsor-marquee-track items-center gap-10 pr-10">
           {[...marqueeLabels, ...marqueeLabels].map((label, idx) => (
             <div key={`${label}-${idx}`} className="flex shrink-0 items-center gap-10">
-              <span className="font-bodoni text-lg font-bold italic tracking-[0.03em] text-[#1E1813]/65">
+              <span className="font-bodoni text-lg font-bold italic tracking-[0.03em] text-[#1E1326]/65">
                 {label}
               </span>
-              <span className="text-xs text-[#64222A]">&diams;</span>
+              <span className="text-xs text-[#6B1F5A]">&diams;</span>
             </div>
           ))}
         </div>
@@ -70,11 +70,11 @@ export default function SponsorsSection({ onScrollTo }) {
 
       {/* Historic Print Advertisement Plates */}
       <div className="relative z-10 py-14 sm:py-18" style={{ paddingInline: 'var(--gutter)' }}>
-        <div className="divide-y divide-[#1E1813]/20">
+        <div className="divide-y divide-[#1E1326]/20">
           {sponsorTiers.map(({ tier, slots }) => (
             <div key={tier} className="grid items-center gap-6 py-7 md:grid-cols-12 md:gap-8">
               <div className="md:col-span-4">
-                <span className="eyebrow-label text-[0.62rem] text-[#64222A]">{tier}</span>
+                <span className="eyebrow-label text-[0.62rem] text-[#6B1F5A]">{tier}</span>
               </div>
 
               <div
@@ -89,7 +89,7 @@ export default function SponsorsSection({ onScrollTo }) {
                 {slots.map((slot) => (
                   <div
                     key={slot.name}
-                    className="frame-engraved group flex h-24 items-center justify-center bg-[#F1E8D4] px-6 transition-colors hover:bg-[#DED0B4]"
+                    className="frame-engraved group flex h-24 items-center justify-center bg-[#FEFEFE] px-6 transition-colors hover:bg-[#F1D0FF]"
                   >
                     {slot.logo ? (
                       <img
@@ -100,10 +100,10 @@ export default function SponsorsSection({ onScrollTo }) {
                       />
                     ) : (
                       <div className="text-center">
-                        <span className="font-playfair block text-sm font-bold italic text-[#1E1813]/65">
+                        <span className="font-playfair block text-sm font-bold italic text-[#1E1326]/65">
                           Print Advertisement Plate
                         </span>
-                        <span className="font-poppins mt-0.5 block text-[0.58rem] uppercase tracking-[0.18em] text-[#7C6B57]">
+                        <span className="font-poppins mt-0.5 block text-[0.58rem] uppercase tracking-[0.18em] text-[#6E567D]">
                           Emblem Pending
                         </span>
                       </div>
@@ -116,12 +116,12 @@ export default function SponsorsSection({ onScrollTo }) {
         </div>
 
         {/* Vintage Broadsheet Box-Ad CTA */}
-        <div className="frame-engraved mt-10 flex flex-col items-start justify-between gap-4 bg-[#F1E8D4] p-6 sm:flex-row sm:items-center sm:px-8">
+        <div className="frame-engraved mt-10 flex flex-col items-start justify-between gap-4 bg-[#FEFEFE] p-6 sm:flex-row sm:items-center sm:px-8">
           <div>
-            <span className="eyebrow-label block text-[0.58rem] text-[#64222A]">
+            <span className="eyebrow-label block text-[0.58rem] text-[#6B1F5A]">
               PATRONAGE INQUIRIES
             </span>
-            <p className="font-playfair mt-1 text-xl font-bold text-[#1E1813]">
+            <p className="font-playfair mt-1 text-xl font-bold text-[#1E1326]">
               Partner with the <span className="italic">9th Edition</span> of SUMUN 2027
             </p>
           </div>

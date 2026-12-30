@@ -25,7 +25,7 @@ export default function ContactFooterSection({ onScrollTo, onOpenRegister }) {
       const y = e.clientY - rect.top
       lamp.style.background = `radial-gradient(420px circle at ${x.toFixed(0)}px ${y.toFixed(
         0
-      )}px, rgba(176, 139, 82, 0.12) 0%, rgba(176, 139, 82, 0.04) 42%, transparent 72%)`
+      )}px, rgba(221, 136, 255, 0.11) 0%, rgba(221, 136, 255, 0.04) 42%, transparent 72%)`
       lamp.style.opacity = '1'
     }
 
@@ -73,15 +73,15 @@ export default function ContactFooterSection({ onScrollTo, onOpenRegister }) {
     <footer
       id="contact"
       ref={footerRef}
-      className="relative overflow-x-clip bg-[#181310] text-[#EAE0CC]"
+      className="relative overflow-x-clip bg-[#170D21] text-[#FAEFFF]"
       aria-labelledby="contact-heading"
     >
       {/* Banker's Lamp Spotlight Layer */}
       <div ref={lampRef} aria-hidden="true" className="bankers-lamp-glow" />
 
       {/* Tarnished Brass Double Top Rule */}
-      <div className="relative z-10 border-t-2 border-[#B08B52]/75">
-        <div className="mt-[3px] border-t border-[#B08B52]/40" />
+      <div className="relative z-10 border-t-2 border-[#E7ACFF]/75">
+        <div className="mt-[3px] border-t border-[#E7ACFF]/40" />
       </div>
 
       <div
@@ -90,7 +90,7 @@ export default function ContactFooterSection({ onScrollTo, onOpenRegister }) {
       >
         <span
           aria-hidden="true"
-          className="section-numeral absolute top-10 right-[var(--gutter)] text-[7rem] text-[#EAE0CC]/[0.04] sm:text-[11rem] lg:text-[13rem]"
+          className="section-numeral absolute top-10 right-[var(--gutter)] text-[7rem] text-[#FAEFFF]/[0.04] sm:text-[11rem] lg:text-[13rem]"
         >
           XI
         </span>
@@ -98,38 +98,38 @@ export default function ContactFooterSection({ onScrollTo, onOpenRegister }) {
         {/* Heading */}
         <div className="max-w-3xl">
           <div className="flex items-center gap-3.5" data-reveal="fade">
-            <span className="h-px w-10 bg-[#B08B52]" aria-hidden="true" />
-            <span className="eyebrow-label text-[#B08B52]">Telegram Dispatch &amp; Colophon</span>
+            <span className="h-px w-10 bg-[#E7ACFF]" aria-hidden="true" />
+            <span className="eyebrow-label text-[#E7ACFF]">Telegram Dispatch &amp; Colophon</span>
           </div>
           <h2
             id="contact-heading"
             data-reveal="heading"
             className="font-playfair mt-3 text-[clamp(2.2rem,5vw,4.3rem)] font-bold leading-[1.02]"
           >
-            CONTACT THE <span className="italic font-semibold text-[#B08B52]">Secretariat</span>
+            CONTACT THE <span className="italic font-semibold text-[#E7ACFF]">Secretariat</span>
           </h2>
         </div>
 
         {/* Vintage Dashed-Perforation Registration Ticket Stub wrapped in 3D TiltPlate */}
         <TiltPlate maxTilt={4} dark className="mt-10">
-          <div className="border-2 border-dashed border-[#B08B52]/65 bg-[#1F1915] p-6 sm:p-8">
+          <div className="border-2 border-dashed border-[#E7ACFF]/65 bg-[#1F1915] p-6 sm:p-8">
             <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
               <div data-depth-frame="">
-                <span className="eyebrow-label block text-[0.58rem] text-[#B08B52]">
+                <span className="eyebrow-label block text-[0.58rem] text-[#E7ACFF]">
                   ADMIT ONE / TWO DELEGATES &bull; {conference.datesShort}
                 </span>
                 <div className="mt-2 flex flex-wrap items-baseline gap-x-6 gap-y-2">
-                  <span className="font-playfair text-xl font-bold text-[#F1E8D4]">
+                  <span className="font-playfair text-xl font-bold text-[#FEFEFE]">
                     SINGLE DELEGATION &middot;{' '}
-                    <em className="font-bodoni italic text-[#B08B52]">{conference.fees.single}</em>
+                    <em className="font-bodoni italic text-[#E7ACFF]">{conference.fees.single}</em>
                   </span>
-                  <span className="hidden text-[#B08B52]/50 sm:inline">|</span>
-                  <span className="font-playfair text-xl font-bold text-[#F1E8D4]">
+                  <span className="hidden text-[#E7ACFF]/50 sm:inline">|</span>
+                  <span className="font-playfair text-xl font-bold text-[#FEFEFE]">
                     DOUBLE DELEGATION &middot;{' '}
-                    <em className="font-bodoni italic text-[#B08B52]">{conference.fees.double}</em>
+                    <em className="font-bodoni italic text-[#E7ACFF]">{conference.fees.double}</em>
                   </span>
                 </div>
-                <p className="font-poppins mt-1.5 text-xs uppercase tracking-[0.16em] text-[#EAE0CC]/70">
+                <p className="font-poppins mt-1.5 text-xs uppercase tracking-[0.16em] text-[#FAEFFF]/70">
                   OPEN TO ALL &bull; {conference.venue}
                 </p>
               </div>
@@ -154,27 +154,27 @@ export default function ContactFooterSection({ onScrollTo, onOpenRegister }) {
         <div className="mt-14 grid gap-12 lg:grid-cols-12 lg:gap-12">
           <div className="space-y-8 lg:col-span-5">
             <div>
-              <span className="eyebrow-label block text-[0.6rem] text-[#B08B52]">
+              <span className="eyebrow-label block text-[0.6rem] text-[#E7ACFF]">
                 Printed Cable &amp; Telephone Ledger
               </span>
               <ul className="mt-5 space-y-5">
                 {coreSecretariat.map((person) => (
-                  <li key={person.id} className="border-b border-[#B08B52]/20 pb-3.5">
+                  <li key={person.id} className="border-b border-[#E7ACFF]/20 pb-3.5">
                     <div className="flex flex-wrap items-baseline">
-                      <span className="font-playfair text-lg font-bold text-[#F1E8D4]">
+                      <span className="font-playfair text-lg font-bold text-[#FEFEFE]">
                         {person.name}
                       </span>
-                      <span className="mx-2 font-poppins text-[0.62rem] uppercase tracking-[0.14em] text-[#B08B52]">
+                      <span className="mx-2 font-poppins text-[0.62rem] uppercase tracking-[0.14em] text-[#E7ACFF]">
                         ({person.role})
                       </span>
                       <span
-                        className="hidden flex-1 border-b border-dotted border-[#B08B52]/40 sm:block"
+                        className="hidden flex-1 border-b border-dotted border-[#E7ACFF]/40 sm:block"
                         aria-hidden="true"
                       />
                       <a
                         href={person.tel}
                         data-cursor="CALL"
-                        className="mt-1 whitespace-nowrap font-poppins text-sm font-medium tracking-[0.06em] text-[#EAE0CC] transition-colors hover:text-[#B08B52] sm:mt-0 sm:ml-2"
+                        className="mt-1 whitespace-nowrap font-poppins text-sm font-medium tracking-[0.06em] text-[#FAEFFF] transition-colors hover:text-[#E7ACFF] sm:mt-0 sm:ml-2"
                       >
                         {person.phone}
                       </a>
@@ -184,14 +184,14 @@ export default function ContactFooterSection({ onScrollTo, onOpenRegister }) {
               </ul>
             </div>
 
-            <div className="space-y-3 border-t border-[#B08B52]/25 pt-5">
+            <div className="space-y-3 border-t border-[#E7ACFF]/25 pt-5">
               <div className="flex items-start gap-3">
-                <MapPin className="mt-1 h-4 w-4 shrink-0 text-[#B08B52]" strokeWidth={1.6} />
+                <MapPin className="mt-1 h-4 w-4 shrink-0 text-[#E7ACFF]" strokeWidth={1.6} />
                 <div>
-                  <p className="font-playfair text-lg font-bold text-[#F1E8D4]">
+                  <p className="font-playfair text-lg font-bold text-[#FEFEFE]">
                     {conference.venue}
                   </p>
-                  <p className="font-poppins text-xs italic text-[#EAE0CC]/70">
+                  <p className="font-poppins text-xs italic text-[#FAEFFF]/70">
                     Organised by {conference.organiser}
                   </p>
                 </div>
@@ -216,16 +216,16 @@ export default function ContactFooterSection({ onScrollTo, onOpenRegister }) {
             noValidate
             className="frame-engraved-brass bg-[#1F1915] p-6 sm:p-8 lg:col-span-7"
           >
-            <span className="eyebrow-label text-[0.6rem] text-[#B08B52]">
+            <span className="eyebrow-label text-[0.6rem] text-[#E7ACFF]">
               Official Correspondence
             </span>
-            <h3 className="font-playfair mt-1.5 text-2xl font-bold text-[#F1E8D4]">
+            <h3 className="font-playfair mt-1.5 text-2xl font-bold text-[#FEFEFE]">
               Send a <span className="italic font-semibold">Dispatch</span>
             </h3>
 
             <div className="mt-6 grid gap-6 sm:grid-cols-2">
               <label className="block">
-                <span className="font-poppins block text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-[#B08B52]">
+                <span className="font-poppins block text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-[#E7ACFF]">
                   Full Name *
                 </span>
                 <input
@@ -233,12 +233,12 @@ export default function ContactFooterSection({ onScrollTo, onOpenRegister }) {
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   placeholder="Your name"
-                  className="mt-1 w-full rounded-none border-0 border-b border-[#B08B52]/45 bg-transparent py-2 font-poppins text-sm text-[#EAE0CC] placeholder-[#EAE0CC]/35 outline-none transition-colors focus:border-[#EAE0CC]"
+                  className="mt-1 w-full rounded-none border-0 border-b border-[#E7ACFF]/45 bg-transparent py-2 font-poppins text-sm text-[#FAEFFF] placeholder-[#FAEFFF]/35 outline-none transition-colors focus:border-[#FAEFFF]"
                 />
               </label>
 
               <label className="block">
-                <span className="font-poppins block text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-[#B08B52]">
+                <span className="font-poppins block text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-[#E7ACFF]">
                   Email Address *
                 </span>
                 <input
@@ -246,13 +246,13 @@ export default function ContactFooterSection({ onScrollTo, onOpenRegister }) {
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   placeholder="you@domain.com"
-                  className="mt-1 w-full rounded-none border-0 border-b border-[#B08B52]/45 bg-transparent py-2 font-poppins text-sm text-[#EAE0CC] placeholder-[#EAE0CC]/35 outline-none transition-colors focus:border-[#EAE0CC]"
+                  className="mt-1 w-full rounded-none border-0 border-b border-[#E7ACFF]/45 bg-transparent py-2 font-poppins text-sm text-[#FAEFFF] placeholder-[#FAEFFF]/35 outline-none transition-colors focus:border-[#FAEFFF]"
                 />
               </label>
             </div>
 
             <label className="mt-5 block">
-              <span className="font-poppins block text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-[#B08B52]">
+              <span className="font-poppins block text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-[#E7ACFF]">
                 Subject
               </span>
               <input
@@ -260,12 +260,12 @@ export default function ContactFooterSection({ onScrollTo, onOpenRegister }) {
                 value={form.subject}
                 onChange={(e) => setForm({ ...form, subject: e.target.value })}
                 placeholder="Delegation, sponsorship, press, or accommodation"
-                className="mt-1 w-full rounded-none border-0 border-b border-[#B08B52]/45 bg-transparent py-2 font-poppins text-sm text-[#EAE0CC] placeholder-[#EAE0CC]/35 outline-none transition-colors focus:border-[#EAE0CC]"
+                className="mt-1 w-full rounded-none border-0 border-b border-[#E7ACFF]/45 bg-transparent py-2 font-poppins text-sm text-[#FAEFFF] placeholder-[#FAEFFF]/35 outline-none transition-colors focus:border-[#FAEFFF]"
               />
             </label>
 
             <label className="mt-5 block">
-              <span className="font-poppins block text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-[#B08B52]">
+              <span className="font-poppins block text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-[#E7ACFF]">
                 Message *
               </span>
               <textarea
@@ -273,7 +273,7 @@ export default function ContactFooterSection({ onScrollTo, onOpenRegister }) {
                 value={form.message}
                 onChange={(e) => setForm({ ...form, message: e.target.value })}
                 placeholder="Write your correspondence for the Secretariat..."
-                className="mt-1 w-full resize-none rounded-none border-0 border-b border-[#B08B52]/45 bg-transparent py-2 font-poppins text-sm text-[#EAE0CC] placeholder-[#EAE0CC]/35 outline-none transition-colors focus:border-[#EAE0CC]"
+                className="mt-1 w-full resize-none rounded-none border-0 border-b border-[#E7ACFF]/45 bg-transparent py-2 font-poppins text-sm text-[#FAEFFF] placeholder-[#FAEFFF]/35 outline-none transition-colors focus:border-[#FAEFFF]"
               />
             </label>
 
@@ -287,7 +287,7 @@ export default function ContactFooterSection({ onScrollTo, onOpenRegister }) {
                 <p
                   role="status"
                   className={`flex items-center gap-2 font-poppins text-xs ${
-                    status.type === 'error' ? 'text-[#E3A69D]' : 'text-[#B08B52]'
+                    status.type === 'error' ? 'text-[#E3A69D]' : 'text-[#E7ACFF]'
                   }`}
                 >
                   {status.type === 'ok' && <Check className="h-3.5 w-3.5 shrink-0" />}
@@ -299,14 +299,14 @@ export default function ContactFooterSection({ onScrollTo, onOpenRegister }) {
         </div>
 
         {/* Oversized Bodoni Moda Masthead Colophon & Double-Ruled Bottom Footer */}
-        <div className="mt-20 border-t border-[#B08B52]/35 pt-10">
+        <div className="mt-20 border-t border-[#E7ACFF]/35 pt-10">
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 sm:justify-between">
             {sectionIndex.slice(1, 10).map(({ id, label }) => (
               <button
                 key={id}
                 type="button"
                 onClick={() => onScrollTo(`#${id}`)}
-                className="font-poppins text-[0.62rem] uppercase tracking-[0.16em] text-[#EAE0CC]/60 transition-colors hover:text-[#B08B52]"
+                className="font-poppins text-[0.62rem] uppercase tracking-[0.16em] text-[#FAEFFF]/60 transition-colors hover:text-[#E7ACFF]"
               >
                 {label}
               </button>
@@ -316,15 +316,15 @@ export default function ContactFooterSection({ onScrollTo, onOpenRegister }) {
           <div
             data-watermark=""
             aria-hidden="true"
-            className="font-bodoni mt-10 select-none overflow-hidden text-center text-[clamp(3.2rem,14.5vw,13.5rem)] font-bold italic leading-[0.82] tracking-[-0.04em] text-[#EAE0CC]/[0.06]"
+            className="font-bodoni mt-10 select-none overflow-hidden text-center text-[clamp(3.2rem,14.5vw,13.5rem)] font-bold italic leading-[0.82] tracking-[-0.04em] text-[#FAEFFF]/[0.06]"
           >
             SUMUN 2027
           </div>
 
-          <div className="mt-8 border-t-2 border-[#B08B52]/65 pt-1">
-            <div className="flex flex-col items-center justify-between gap-2 border-t border-[#B08B52]/35 pt-4 text-center font-poppins text-[0.68rem] text-[#EAE0CC]/70 sm:flex-row sm:text-left">
+          <div className="mt-8 border-t-2 border-[#E7ACFF]/65 pt-1">
+            <div className="flex flex-col items-center justify-between gap-2 border-t border-[#E7ACFF]/35 pt-4 text-center font-poppins text-[0.68rem] text-[#FAEFFF]/70 sm:flex-row sm:text-left">
               <p>
-                <strong className="font-semibold text-[#F1E8D4]">SUMUN 2027</strong> |{' '}
+                <strong className="font-semibold text-[#FEFEFE]">SUMUN 2027</strong> |{' '}
                 <span className="italic">{conference.motto}</span>
               </p>
               <p>{conference.dates} &bull; Silicon University, Odisha</p>

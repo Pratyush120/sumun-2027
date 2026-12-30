@@ -13,26 +13,26 @@ function ChapterContent({ ch, isMobileLayout, onPrimaryCta, onScrollTo, onSelect
     return (
       <div className="flex flex-col gap-2.5">
         {/* Inline eyebrow row with tiny bold italic Bodoni numeral */}
-        <div className="flex items-center gap-2 font-poppins text-[10px] font-semibold uppercase tracking-[0.18em] text-[#E6B24C]">
-          <span className="font-bodoni text-sm font-bold italic leading-none text-[#FBF6EA]">
+        <div className="flex items-center gap-2 font-poppins text-[10px] font-semibold uppercase tracking-[0.18em] text-[#DD88FF]">
+          <span className="font-bodoni text-sm font-bold italic leading-none text-[#F5E8FF]">
             {ch.numeral}
           </span>
-          <span aria-hidden="true" className="text-[#E6B24C]/65">
+          <span aria-hidden="true" className="text-[#DD88FF]/65">
             &mdash;
           </span>
           <span className="truncate">{ch.eyebrow}</span>
         </div>
 
         {/* Crisp headline (max 2 lines) */}
-        <Heading className="font-playfair text-[clamp(1.6rem,6.4vw,2.35rem)] font-bold leading-[1.06] text-[#FBF6EA] [text-shadow:0_2px_14px_rgba(12,8,6,0.72)]">
+        <Heading className="font-playfair text-[clamp(1.6rem,6.4vw,2.35rem)] font-bold leading-[1.06] text-[#F5E8FF] [text-shadow:0_2px_14px_rgba(12,8,6,0.72)]">
           {ch.headlineParts.map((part, idx) => (
             <span
               key={idx}
               className={
                 part.year
-                  ? 'font-bodoni font-bold italic text-[#E6B24C]'
+                  ? 'font-bodoni font-bold italic text-[#DD88FF]'
                   : part.italic
-                  ? 'italic font-semibold text-[#E6B24C]'
+                  ? 'italic font-semibold text-[#DD88FF]'
                   : 'uppercase font-bold'
               }
             >
@@ -43,7 +43,7 @@ function ChapterContent({ ch, isMobileLayout, onPrimaryCta, onScrollTo, onSelect
         </Heading>
 
         {/* Concise subcopy */}
-        <p className="line-clamp-3 font-poppins text-[12.5px] leading-[1.45] text-[#FBF6EA]/90">
+        <p className="line-clamp-3 font-poppins text-[12.5px] leading-[1.45] text-[#F5E8FF]/90">
           {ch.sub}
         </p>
 
@@ -65,13 +65,13 @@ function ChapterContent({ ch, isMobileLayout, onPrimaryCta, onScrollTo, onSelect
         )}
 
         {ch.metrics && (
-          <div className="grid max-w-[300px] grid-cols-3 divide-x divide-[#FBF6EA]/25 border border-[#FBF6EA]/25 bg-[#14100D]/75">
+          <div className="grid max-w-[300px] grid-cols-3 divide-x divide-[#F5E8FF]/25 border border-[#F5E8FF]/25 bg-[#11091A]/75">
             {ch.metrics.map((m) => (
               <div key={m.label} className="px-2.5 py-1.5 text-left">
-                <span className="font-bodoni block text-base font-bold italic leading-none text-[#E6B24C]">
+                <span className="font-bodoni block text-base font-bold italic leading-none text-[#DD88FF]">
                   {m.value}
                 </span>
-                <span className="mt-0.5 block font-poppins text-[9px] uppercase tracking-[0.14em] text-[#FBF6EA]/82">
+                <span className="mt-0.5 block font-poppins text-[9px] uppercase tracking-[0.14em] text-[#F5E8FF]/82">
                   {m.label}
                 </span>
               </div>
@@ -80,13 +80,13 @@ function ChapterContent({ ch, isMobileLayout, onPrimaryCta, onScrollTo, onSelect
         )}
 
         {ch.tariffs && (
-          <div className="grid max-w-[330px] grid-cols-2 divide-x divide-[#FBF6EA]/25 border border-[#FBF6EA]/25 bg-[#14100D]/75">
+          <div className="grid max-w-[330px] grid-cols-2 divide-x divide-[#F5E8FF]/25 border border-[#F5E8FF]/25 bg-[#11091A]/75">
             {ch.tariffs.map((t) => (
               <div key={t.label} className="px-2.5 py-1.5 text-left">
-                <span className="block font-poppins text-[9px] uppercase tracking-[0.12em] text-[#FBF6EA]/78">
+                <span className="block font-poppins text-[9px] uppercase tracking-[0.12em] text-[#F5E8FF]/78">
                   {t.label.replace(' Delegation', '')}
                 </span>
-                <strong className="font-bodoni text-base font-bold italic leading-none text-[#E6B24C]">
+                <strong className="font-bodoni text-base font-bold italic leading-none text-[#DD88FF]">
                   {t.price}
                 </strong>
               </div>
@@ -110,7 +110,7 @@ function ChapterContent({ ch, isMobileLayout, onPrimaryCta, onScrollTo, onSelect
             <button
               type="button"
               onClick={() => onScrollTo(ch.secondaryLinks[0].target)}
-              className="inline-flex items-center gap-1.5 whitespace-nowrap border-b border-[#FBF6EA]/50 pb-0.5 font-poppins text-[11px] font-semibold text-[#FBF6EA] transition-colors hover:border-[#E6B24C] hover:text-[#E6B24C]"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap border-b border-[#F5E8FF]/50 pb-0.5 font-poppins text-[11px] font-semibold text-[#F5E8FF] transition-colors hover:border-[#DD88FF] hover:text-[#DD88FF]"
             >
               <span>{ch.secondaryLinks[0].label}</span>
               <ArrowRight className="h-3 w-3" strokeWidth={1.8} />
@@ -122,38 +122,38 @@ function ChapterContent({ ch, isMobileLayout, onPrimaryCta, onScrollTo, onSelect
   }
 
   return (
-    <div className="relative border-l-2 border-[#E6B24C]/70 pl-5">
+    <div className="relative border-l-2 border-[#DD88FF]/70 pl-5">
       {/* Giant translucent Bodoni numeral OUT of normal flow, strictly behind content */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -top-[0.45em] -left-[0.06em] z-0 select-none font-bodoni text-[clamp(4.5rem,6.5vw,6.5rem)] font-bold italic leading-none text-[#FBF6EA]/[0.14]"
+        className="pointer-events-none absolute -top-[0.45em] -left-[0.06em] z-0 select-none font-bodoni text-[clamp(4.5rem,6.5vw,6.5rem)] font-bold italic leading-none text-[#F5E8FF]/[0.14]"
       >
         {ch.numeral}
       </span>
 
       <div className="relative z-10 flex flex-col gap-3 xl:gap-3.5">
         {/* 1. Eyebrow */}
-        <div className="font-poppins text-[10.5px] font-semibold uppercase tracking-[0.22em] text-[#E6B24C] xl:text-[11px]">
+        <div className="font-poppins text-[10.5px] font-semibold uppercase tracking-[0.22em] text-[#DD88FF] xl:text-[11px]">
           {ch.eyebrow}
         </div>
 
         {/* 2. Kicker + Headline */}
         <div>
           {ch.kicker && (
-            <div className="mb-1 font-poppins text-[10px] font-bold uppercase tracking-[0.28em] text-[#FBF6EA]/82">
+            <div className="mb-1 font-poppins text-[10px] font-bold uppercase tracking-[0.28em] text-[#F5E8FF]/82">
               {ch.kicker}
             </div>
           )}
-          <Heading className="font-playfair text-[clamp(2rem,3vw,3.25rem)] font-bold leading-[1.03] text-[#FBF6EA] [text-shadow:0_2px_18px_rgba(12,8,6,0.65)]">
+          <Heading className="font-playfair text-[clamp(2rem,3vw,3.25rem)] font-bold leading-[1.03] text-[#F5E8FF] [text-shadow:0_2px_18px_rgba(12,8,6,0.65)]">
             {ch.headlineParts.map((part, idx) => (
               <span key={idx} className="block">
                 <span
                   className={
                     part.year
-                      ? 'font-bodoni font-bold italic text-[#E6B24C]'
+                      ? 'font-bodoni font-bold italic text-[#DD88FF]'
                       : part.italic
-                      ? 'italic font-semibold text-[#E6B24C]'
-                      : 'uppercase font-bold tracking-[0.01em] text-[#FBF6EA]'
+                      ? 'italic font-semibold text-[#DD88FF]'
+                      : 'uppercase font-bold tracking-[0.01em] text-[#F5E8FF]'
                   }
                 >
                   {part.text}
@@ -164,7 +164,7 @@ function ChapterContent({ ch, isMobileLayout, onPrimaryCta, onScrollTo, onSelect
         </div>
 
         {/* 3. Subcopy */}
-        <p className="max-w-[38ch] font-poppins text-[13px] leading-[1.5] text-[#FBF6EA]/90 [text-shadow:0_2px_14px_rgba(12,8,6,0.72)] xl:text-[14px]">
+        <p className="max-w-[38ch] font-poppins text-[13px] leading-[1.5] text-[#F5E8FF]/90 [text-shadow:0_2px_14px_rgba(12,8,6,0.72)] xl:text-[14px]">
           {ch.sub}
         </p>
 
@@ -187,13 +187,13 @@ function ChapterContent({ ch, isMobileLayout, onPrimaryCta, onScrollTo, onSelect
         )}
 
         {ch.metrics && (
-          <div className="grid max-w-[300px] grid-cols-3 divide-x divide-[#FBF6EA]/25 border border-[#FBF6EA]/25 bg-[#14100D]/72">
+          <div className="grid max-w-[300px] grid-cols-3 divide-x divide-[#F5E8FF]/25 border border-[#F5E8FF]/25 bg-[#11091A]/72">
             {ch.metrics.map((m) => (
               <div key={m.label} className="px-3 py-1.5 text-left">
-                <span className="font-bodoni block text-lg font-bold italic leading-none text-[#E6B24C]">
+                <span className="font-bodoni block text-lg font-bold italic leading-none text-[#DD88FF]">
                   {m.value}
                 </span>
-                <span className="mt-0.5 block font-poppins text-[9.5px] uppercase tracking-[0.14em] text-[#FBF6EA]/82">
+                <span className="mt-0.5 block font-poppins text-[9.5px] uppercase tracking-[0.14em] text-[#F5E8FF]/82">
                   {m.label}
                 </span>
               </div>
@@ -202,13 +202,13 @@ function ChapterContent({ ch, isMobileLayout, onPrimaryCta, onScrollTo, onSelect
         )}
 
         {ch.tariffs && (
-          <div className="grid max-w-[330px] grid-cols-2 divide-x divide-[#FBF6EA]/25 border border-[#FBF6EA]/25 bg-[#14100D]/72">
+          <div className="grid max-w-[330px] grid-cols-2 divide-x divide-[#F5E8FF]/25 border border-[#F5E8FF]/25 bg-[#11091A]/72">
             {ch.tariffs.map((t) => (
               <div key={t.label} className="px-3 py-1.5 text-left">
-                <span className="block font-poppins text-[9.5px] uppercase tracking-[0.12em] text-[#FBF6EA]/80">
+                <span className="block font-poppins text-[9.5px] uppercase tracking-[0.12em] text-[#F5E8FF]/80">
                   {t.label.replace(' Delegation', '')}
                 </span>
-                <strong className="font-bodoni text-lg font-bold italic leading-none text-[#E6B24C]">
+                <strong className="font-bodoni text-lg font-bold italic leading-none text-[#DD88FF]">
                   {t.price}
                 </strong>
               </div>
@@ -234,7 +234,7 @@ function ChapterContent({ ch, isMobileLayout, onPrimaryCta, onScrollTo, onSelect
               key={link.label}
               type="button"
               onClick={() => onScrollTo(link.target)}
-              className="inline-flex items-center gap-1.5 whitespace-nowrap border-b border-[#FBF6EA]/45 pb-0.5 font-poppins text-[12px] font-medium text-[#FBF6EA] transition-colors hover:border-[#E6B24C] hover:text-[#E6B24C]"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap border-b border-[#F5E8FF]/45 pb-0.5 font-poppins text-[12px] font-medium text-[#F5E8FF] transition-colors hover:border-[#DD88FF] hover:text-[#DD88FF]"
             >
               <span>{link.label}</span>
               <ArrowRight className="h-3 w-3" strokeWidth={1.8} />
@@ -316,12 +316,12 @@ export default function HeroSection({
     <section
       id="hero"
       ref={heroTrackRef}
-      className="hero-track relative w-full bg-[#14100D]"
+      className="hero-track relative w-full bg-[#11091A]"
       aria-label="SUMUN 2027 Hero Experience"
     >
       <div
         ref={stageRef}
-        className="hero-stage relative flex h-[100svh] w-full flex-col overflow-hidden bg-[#14100D] text-[#FBF6EA]"
+        className="hero-stage relative flex h-[100svh] w-full flex-col overflow-hidden bg-[#11091A] text-[#F5E8FF]"
         data-side={activeChapter % 2 === 1 ? 'right' : 'left'}
         data-chapter={activeChapter}
       >
@@ -375,21 +375,21 @@ export default function HeroSection({
           <div className="relative flex min-h-0 flex-1 px-3 py-3 lg:px-6 lg:py-4">
             <div
               data-hero-frame="true"
-              className="relative mx-auto flex min-h-0 w-full max-w-[1680px] flex-1 border border-[#E6B24C]/40"
+              className="relative mx-auto flex min-h-0 w-full max-w-[1680px] flex-1 border border-[#DD88FF]/40"
             >
               {/* Sharp 2px L-shaped bright brass corner brackets */}
-              <span aria-hidden="true" className="pointer-events-none absolute -top-px -left-px h-4 w-4 border-t-2 border-l-2 border-[#E6B24C]" />
-              <span aria-hidden="true" className="pointer-events-none absolute -top-px -right-px h-4 w-4 border-t-2 border-r-2 border-[#E6B24C]" />
-              <span aria-hidden="true" className="pointer-events-none absolute -bottom-px -left-px h-4 w-4 border-b-2 border-l-2 border-[#E6B24C]" />
-              <span aria-hidden="true" className="pointer-events-none absolute -bottom-px -right-px h-4 w-4 border-b-2 border-r-2 border-[#E6B24C]" />
+              <span aria-hidden="true" className="pointer-events-none absolute -top-px -left-px h-4 w-4 border-t-2 border-l-2 border-[#DD88FF]" />
+              <span aria-hidden="true" className="pointer-events-none absolute -top-px -right-px h-4 w-4 border-t-2 border-r-2 border-[#DD88FF]" />
+              <span aria-hidden="true" className="pointer-events-none absolute -bottom-px -left-px h-4 w-4 border-b-2 border-l-2 border-[#DD88FF]" />
+              <span aria-hidden="true" className="pointer-events-none absolute -bottom-px -right-px h-4 w-4 border-b-2 border-r-2 border-[#DD88FF]" />
 
               {/* Desktop-only top corner micro-labels (zero collision with navbar) */}
               <div
                 data-hero-corner-labels="true"
-                className="pointer-events-none absolute top-3 right-5 left-5 z-20 hidden justify-between font-poppins text-[10px] font-semibold uppercase tracking-[0.24em] text-[#E6B24C]/85 lg:flex"
+                className="pointer-events-none absolute top-3 right-5 left-5 z-20 hidden justify-between font-poppins text-[10px] font-semibold uppercase tracking-[0.24em] text-[#DD88FF]/85 lg:flex"
               >
                 <span>9TH EDITION &middot; SILICON UNIVERSITY</span>
-                <span className="text-[#FBF6EA]/80">29&ndash;30 JANUARY 2027</span>
+                <span className="text-[#F5E8FF]/80">29&ndash;30 JANUARY 2027</span>
               </div>
 
               {/* DESKTOP (lg+): Symmetric 3-Column Grid — col-start-2 is 100% EMPTY sedan corridor */}
@@ -438,7 +438,7 @@ export default function HeroSection({
                   className="pointer-events-none absolute inset-x-0 bottom-0 h-[66%]"
                   style={{
                     background:
-                      'linear-gradient(to top, rgba(16,12,10,0.92) 0%, rgba(16,12,10,0.72) 55%, rgba(16,12,10,0) 100%)',
+                      'linear-gradient(to top, rgba(17, 9, 26,0.92) 0%, rgba(17, 9, 26,0.72) 55%, rgba(17, 9, 26,0) 100%)',
                   }}
                 />
 
@@ -476,7 +476,7 @@ export default function HeroSection({
           {/* BAND C — Dedicated Bottom Dock (zero overlap with chapters or #about) */}
           <div
             data-hero-dock="true"
-            className="relative z-30 h-[58px] shrink-0 border-t border-[#E6B24C]/40 bg-[#14100D]/92 px-2 pb-[env(safe-area-inset-bottom)] sm:px-4 lg:h-[64px] lg:px-10"
+            className="relative z-30 h-[58px] shrink-0 border-t border-[#DD88FF]/40 bg-[#11091A]/92 px-2 pb-[env(safe-area-inset-bottom)] sm:px-4 lg:h-[64px] lg:px-10"
           >
             {/* Mobile top-edge continuous progress bar */}
             <div aria-hidden="true" className="hero-rail-progress-track lg:hidden">
@@ -486,9 +486,9 @@ export default function HeroSection({
             {/* DESKTOP (lg+): 3-Column Grid (Meta | 4-Tab Rail | Compass Reticle) */}
             <div className="mx-auto hidden h-full max-w-[1680px] grid-cols-[1fr_auto_1fr] items-center gap-4 lg:grid">
               {/* Col 1: Micro metadata */}
-              <div className="flex items-center gap-2.5 justify-self-start whitespace-nowrap font-poppins text-[10px] font-medium uppercase tracking-[0.2em] text-[#FBF6EA]/72">
+              <div className="flex items-center gap-2.5 justify-self-start whitespace-nowrap font-poppins text-[10px] font-medium uppercase tracking-[0.2em] text-[#F5E8FF]/72">
                 <span>BHUBANESWAR, ODISHA</span>
-                <span aria-hidden="true" className="hidden h-1 w-1 rounded-full bg-[#E6B24C] xl:inline-block" />
+                <span aria-hidden="true" className="hidden h-1 w-1 rounded-full bg-[#DD88FF] xl:inline-block" />
                 <span className="hidden xl:inline">REVOLUTION THROUGH RESOLUTION</span>
               </div>
 
@@ -503,16 +503,16 @@ export default function HeroSection({
                       data-magnetic=""
                       aria-current={isActive ? 'step' : undefined}
                       onClick={() => goToChapter(i)}
-                      className={`hero-dock-tab relative inline-flex h-full items-center whitespace-nowrap border-x border-[#E6B24C]/12 px-4 font-poppins text-[11px] font-semibold uppercase tracking-[0.16em] transition-colors xl:px-6 ${
+                      className={`hero-dock-tab relative inline-flex h-full items-center whitespace-nowrap border-x border-[#DD88FF]/12 px-4 font-poppins text-[11px] font-semibold uppercase tracking-[0.16em] transition-colors xl:px-6 ${
                         isActive
-                          ? 'bg-[#E6B24C]/12 text-[#E6B24C]'
-                          : 'text-[#FBF6EA]/70 hover:bg-[#E6B24C]/8 hover:text-[#FBF6EA]'
+                          ? 'bg-[#DD88FF]/12 text-[#DD88FF]'
+                          : 'text-[#F5E8FF]/70 hover:bg-[#DD88FF]/8 hover:text-[#F5E8FF]'
                       }`}
                     >
                       {isActive && (
                         <span
                           aria-hidden="true"
-                          className="absolute -top-px right-0 left-0 h-[2px] bg-[#E6B24C]"
+                          className="absolute -top-px right-0 left-0 h-[2px] bg-[#DD88FF]"
                         />
                       )}
                       {ch.railDesktop}
@@ -524,7 +524,7 @@ export default function HeroSection({
               {/* Col 3: Compact inline EDITION IX compass reticle (46x46px) */}
               <div
                 data-hero-dial="true"
-                className="relative grid h-[46px] w-[46px] shrink-0 place-content-center justify-self-end rounded-full bg-[#181310] text-center"
+                className="relative grid h-[46px] w-[46px] shrink-0 place-content-center justify-self-end rounded-full bg-[#170D21] text-center"
                 aria-label={`Chapter ${CHAPTER_FRACTIONS[activeChapter]}`}
               >
                 <svg
@@ -533,12 +533,12 @@ export default function HeroSection({
                   aria-hidden="true"
                   fill="none"
                 >
-                  <circle cx="50" cy="50" r="46" stroke="#E6B24C" opacity="0.4" strokeWidth="1.5" />
+                  <circle cx="50" cy="50" r="46" stroke="#DD88FF" opacity="0.4" strokeWidth="1.5" />
                   <circle
                     cx="50"
                     cy="50"
                     r="39"
-                    stroke="#FBF6EA"
+                    stroke="#F5E8FF"
                     opacity="0.4"
                     strokeWidth="1.6"
                     strokeDasharray="1.5 7"
@@ -555,14 +555,14 @@ export default function HeroSection({
                     cx="50"
                     cy="50"
                     r="46"
-                    stroke="#E6B24C"
+                    stroke="#DD88FF"
                     strokeWidth="3.2"
                     pathLength="1"
                     strokeDasharray="1"
                     strokeDashoffset="1"
                   />
                 </svg>
-                <span className="font-bodoni text-[11px] font-bold italic leading-none text-[#E6B24C]">
+                <span className="font-bodoni text-[11px] font-bold italic leading-none text-[#DD88FF]">
                   {CHAPTER_FRACTIONS[activeChapter]}
                 </span>
               </div>
@@ -583,8 +583,8 @@ export default function HeroSection({
                     onClick={() => goToChapter(i)}
                     className={`flex h-full items-center justify-center whitespace-nowrap px-1 font-poppins text-[10px] font-semibold uppercase tracking-[0.06em] transition-colors sm:text-[11px] ${
                       isActive
-                        ? 'border-t-2 border-[#E6B24C] bg-[#E6B24C]/12 text-[#E6B24C]'
-                        : 'text-[#FBF6EA]/70'
+                        ? 'border-t-2 border-[#DD88FF] bg-[#DD88FF]/12 text-[#DD88FF]'
+                        : 'text-[#F5E8FF]/70'
                     }`}
                   >
                     {ch.railMobile}

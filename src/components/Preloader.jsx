@@ -134,7 +134,7 @@ export default function Preloader({ videoRef, onFinish }) {
     >
       {/* Inset engraved frontispiece border around entire viewport */}
       <div className="frame-engraved flex size-full flex-col items-center justify-center p-6 text-center">
-        <div className="curtain-school eyebrow-label mb-8 text-[0.66rem] text-[#1E1813]">
+        <div className="curtain-school eyebrow-label mb-8 text-[0.66rem] text-[#1E1326]">
           SILICON UNIVERSITY
         </div>
 
@@ -142,7 +142,7 @@ export default function Preloader({ videoRef, onFinish }) {
         <div className="relative grid h-44 w-44 place-items-center sm:h-48 sm:w-48">
           <svg
             viewBox="0 0 160 160"
-            className="absolute inset-0 size-full text-[#1E1813]"
+            className="absolute inset-0 size-full text-[#1E1326]"
             fill="none"
             aria-hidden="true"
           >
@@ -161,13 +161,13 @@ export default function Preloader({ videoRef, onFinish }) {
           <div className="curtain-counter flex flex-col items-center justify-center">
             <span
               ref={romanRef}
-              className="font-bodoni text-6xl font-bold italic leading-none text-[#1E1813]"
+              className="font-bodoni text-6xl font-bold italic leading-none text-[#1E1326]"
             >
               I
             </span>
             <span
               ref={pctRef}
-              className="font-poppins mt-2 text-[0.65rem] font-semibold tracking-[0.2em] text-[#8F6C3A]"
+              className="font-poppins mt-2 text-[0.65rem] font-semibold tracking-[0.2em] text-[#73398B]"
             >
               01%
             </span>
@@ -175,7 +175,7 @@ export default function Preloader({ videoRef, onFinish }) {
 
           {/* Oxblood rubber-stamp seal on reaching IX */}
           <div className="curtain-stamp invisible absolute inset-0 grid place-items-center">
-            <div className="border-2 border-[#64222A] bg-[#EAE0CC]/95 px-3.5 py-2 text-[#64222A]">
+            <div className="border-2 border-[#6B1F5A] bg-[#FAEFFF]/95 px-3.5 py-2 text-[#6B1F5A]">
               <span className="font-poppins block text-[0.62rem] font-bold tracking-[0.22em]">
                 9TH EDITION &bull; 2027
               </span>
@@ -183,7 +183,7 @@ export default function Preloader({ videoRef, onFinish }) {
           </div>
         </div>
 
-        <p className="font-playfair mt-8 text-sm italic tracking-[0.04em] text-[#5A4B3C]">
+        <p className="font-playfair mt-8 text-sm italic tracking-[0.04em] text-[#4F3B5C]">
           Revolution Through Resolution
         </p>
       </div>

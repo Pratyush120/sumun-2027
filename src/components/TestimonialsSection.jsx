@@ -29,7 +29,7 @@ export default function TestimonialsSection() {
   return (
     <section
       id="testimonials"
-      className="paper-patina relative overflow-x-clip bg-[#EAE0CC] text-[#1E1813]"
+      className="paper-patina relative overflow-x-clip bg-[#FAEFFF] text-[#1E1326]"
       aria-labelledby="testimonials-heading"
     >
       <span aria-hidden="true" className="folio-rail absolute top-28 left-4 hidden lg:flex">
@@ -43,7 +43,7 @@ export default function TestimonialsSection() {
         <span
           data-parallax="-20"
           aria-hidden="true"
-          className="section-numeral absolute top-10 right-[var(--gutter)] text-[7rem] text-[#1E1813]/[0.05] sm:text-[11rem] lg:text-[13rem]"
+          className="section-numeral absolute top-10 right-[var(--gutter)] text-[7rem] text-[#1E1326]/[0.05] sm:text-[11rem] lg:text-[13rem]"
         >
           IV
         </span>
@@ -52,8 +52,8 @@ export default function TestimonialsSection() {
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>
             <div className="flex items-center gap-3.5" data-reveal="fade">
-              <span className="h-px w-10 bg-[#8F6C3A]" aria-hidden="true" />
-              <span className="eyebrow-label text-[#8F6C3A]">Archival Press Clippings</span>
+              <span className="h-px w-10 bg-[#73398B]" aria-hidden="true" />
+              <span className="eyebrow-label text-[#73398B]">Archival Press Clippings</span>
             </div>
             <h2
               id="testimonials-heading"
@@ -93,15 +93,15 @@ export default function TestimonialsSection() {
           onPointerDown={handlePointerDown}
           onPointerUp={handlePointerUp}
           data-cursor="DRAG"
-          className="rule-double-top rule-double-bottom photo-mount relative mt-10 select-none bg-[#F1E8D4] px-6 py-10 sm:px-12 sm:py-14"
+          className="rule-double-top rule-double-bottom photo-mount relative mt-10 select-none bg-[#FEFEFE] px-6 py-10 sm:px-12 sm:py-14"
           aria-live="polite"
         >
-          <div className="mb-6 flex items-center justify-between border-b border-[#1E1813]/20 pb-3">
-            <span className="eyebrow-label text-[0.6rem] text-[#64222A]">
+          <div className="mb-6 flex items-center justify-between border-b border-[#1E1326]/20 pb-3">
+            <span className="eyebrow-label text-[0.6rem] text-[#6B1F5A]">
               CLIPPING {current.roman} OF {testimonials.length}
             </span>
             {current.isPlaceholder && (
-              <span className="font-poppins border border-[#64222A]/45 px-2.5 py-0.5 text-[0.58rem] font-semibold uppercase tracking-[0.16em] text-[#64222A]">
+              <span className="font-poppins border border-[#6B1F5A]/45 px-2.5 py-0.5 text-[0.58rem] font-semibold uppercase tracking-[0.16em] text-[#6B1F5A]">
                 Statement Releasing Soon
               </span>
             )}
@@ -111,20 +111,20 @@ export default function TestimonialsSection() {
             <div className="relative md:col-span-8">
               <span
                 aria-hidden="true"
-                className="font-bodoni pointer-events-none block text-6xl font-bold italic leading-[0.6] text-[#8F6C3A]/45"
+                className="font-bodoni pointer-events-none block text-6xl font-bold italic leading-[0.6] text-[#73398B]/45"
               >
                 &ldquo;
               </span>
-              <blockquote className="font-playfair mt-3 text-[clamp(1.3rem,2.5vw,2rem)] font-medium italic leading-[1.45] text-[#1E1813]">
+              <blockquote className="font-playfair mt-3 text-[clamp(1.3rem,2.5vw,2rem)] font-medium italic leading-[1.45] text-[#1E1326]">
                 {current.quote}
               </blockquote>
 
-              <div className="mt-7 flex flex-wrap items-baseline gap-x-4 gap-y-1 border-t border-[#1E1813]/20 pt-4">
-                <span className="font-playfair text-xl font-bold text-[#1E1813]">
+              <div className="mt-7 flex flex-wrap items-baseline gap-x-4 gap-y-1 border-t border-[#1E1326]/20 pt-4">
+                <span className="font-playfair text-xl font-bold text-[#1E1326]">
                   {current.name}
                 </span>
-                <span className="eyebrow-label text-[0.6rem] text-[#64222A]">{current.role}</span>
-                <span className="font-poppins text-xs italic text-[#5A4B3C]">
+                <span className="eyebrow-label text-[0.6rem] text-[#6B1F5A]">{current.role}</span>
+                <span className="font-poppins text-xs italic text-[#4F3B5C]">
                   &bull; {current.edition}
                 </span>
               </div>
@@ -158,8 +158,8 @@ export default function TestimonialsSection() {
                   onClick={() => setIndex(i)}
                   className={`border px-3 py-1 font-bodoni text-sm font-bold italic transition-colors ${
                     active
-                      ? 'border-[#1E1813] bg-[#1E1813] text-[#EAE0CC]'
-                      : 'border-[#1E1813]/25 text-[#5A4B3C] hover:border-[#1E1813]'
+                      ? 'border-[#1E1326] bg-[#1E1326] text-[#FAEFFF]'
+                      : 'border-[#1E1326]/25 text-[#4F3B5C] hover:border-[#1E1326]'
                   }`}
                 >
                   {item.roman}
@@ -167,7 +167,7 @@ export default function TestimonialsSection() {
               )
             })}
           </div>
-          <span className="font-poppins text-[0.68rem] italic text-[#5A4B3C]">
+          <span className="font-poppins text-[0.68rem] italic text-[#4F3B5C]">
             Swipe or use controls
           </span>
         </div>

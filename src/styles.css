@@ -5,16 +5,16 @@
   --font-playfair: 'Playfair Display', Georgia, serif;
   --font-poppins: 'Poppins', system-ui, -apple-system, sans-serif;
 
-  --color-paper: #EAE0CC;
-  --color-foxed: #DED0B4;
-  --color-letter: #F1E8D4;
-  --color-ink: #1E1813;
-  --color-sepia: #5A4B3C;
-  --color-muted: #7C6B57;
-  --color-oxblood: #64222A;
-  --color-brass: #8F6C3A;
-  --color-brass-light: #B08B52;
-  --color-espresso: #181310;
+  --color-paper: #FAEFFF;
+  --color-foxed: #F1D0FF;
+  --color-letter: #FEFEFE;
+  --color-ink: #1E1326;
+  --color-sepia: #4F3B5C;
+  --color-muted: #6E567D;
+  --color-oxblood: #6B1F5A;
+  --color-brass: #73398B;
+  --color-brass-light: #E7ACFF;
+  --color-espresso: #170D21;
 }
 
 .font-bodoni {
@@ -30,16 +30,16 @@
 }
 
 :root {
-  --paper-aged: #EAE0CC;
-  --paper-foxed: #DED0B4;
-  --paper-letter: #F1E8D4;
-  --ink-press: #1E1813;
-  --ink-sepia: #5A4B3C;
-  --ink-muted: #7C6B57;
-  --oxblood: #64222A;
-  --brass: #8F6C3A;
-  --brass-light: #B08B52;
-  --night-espresso: #181310;
+  --paper-aged: #FAEFFF;
+  --paper-foxed: #F1D0FF;
+  --paper-letter: #FEFEFE;
+  --ink-press: #1E1326;
+  --ink-sepia: #4F3B5C;
+  --ink-muted: #6E567D;
+  --oxblood: #6B1F5A;
+  --brass: #73398B;
+  --brass-light: #E7ACFF;
+  --night-espresso: #170D21;
 
   --gutter: clamp(1.15rem, 4.5vw, 6.25rem);
   --nav-height: clamp(3.9rem, 8svh, 4.85rem);
@@ -152,25 +152,25 @@ a[href] {
 /* Engraved Diplomatic Stationery Frame (outer 1px + 4px offset inner 1px) */
 .frame-engraved {
   position: relative;
-  border: 1px solid rgba(30, 24, 19, 0.72);
+  border: 1px solid rgba(30, 19, 38, 0.72);
 }
 .frame-engraved::after {
   content: '';
   position: absolute;
   inset: 4px;
-  border: 1px solid rgba(30, 24, 19, 0.28);
+  border: 1px solid rgba(30, 19, 38, 0.28);
   pointer-events: none;
 }
 
 .frame-engraved-brass {
   position: relative;
-  border: 1px solid rgba(176, 139, 82, 0.65);
+  border: 1px solid rgba(231, 172, 255, 0.65);
 }
 .frame-engraved-brass::after {
   content: '';
   position: absolute;
   inset: 4px;
-  border: 1px solid rgba(176, 139, 82, 0.26);
+  border: 1px solid rgba(231, 172, 255, 0.26);
   pointer-events: none;
 }
 
@@ -179,7 +179,7 @@ a[href] {
   position: relative;
   padding: 6px;
   background: var(--paper-letter);
-  border: 1px solid rgba(30, 24, 19, 0.22);
+  border: 1px solid rgba(30, 19, 38, 0.22);
 }
 .photo-mount::before,
 .photo-mount::after {
@@ -205,12 +205,12 @@ a[href] {
 }
 
 .archival-photo {
-  filter: sepia(0.14) contrast(1.03) brightness(0.98);
+  filter: saturate(0.88) contrast(1.03) brightness(0.99);
   transition: filter 0.5s var(--bezier-editorial), transform 0.7s var(--bezier-editorial);
 }
 .group:hover .archival-photo,
 .archival-photo:hover {
-  filter: sepia(0) contrast(1.02) brightness(1);
+  filter: saturate(1.02) contrast(1.02) brightness(1);
 }
 
 /* Dotted Ledger Leader */
@@ -234,7 +234,7 @@ a[href] {
   content: '';
   flex: 1;
   height: 1px;
-  background: rgba(30, 24, 19, 0.28);
+  background: rgba(30, 19, 38, 0.28);
 }
 
 /* Rectangular Engraved Press Button (0px corners, 3px inner hairline, crisp inversion) */
@@ -293,7 +293,7 @@ a[href] {
 
 /* Letterpress Ink Spread on Display Headings */
 .letterpress-heading {
-  text-shadow: 0 0 0.6px rgba(30, 24, 19, 0.22);
+  text-shadow: 0 0 0.6px rgba(30, 19, 38, 0.22);
 }
 
 /* Typography Utilities */
@@ -381,9 +381,9 @@ a[href] {
   transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 .site-nav[data-theme="hero"] {
-  background: rgba(20, 16, 13, 0.8);
-  color: #FBF6EA;
-  border-bottom: 1px solid rgba(230, 178, 76, 0.35);
+  background: rgba(17, 9, 26, 0.8);
+  color: #F5E8FF;
+  border-bottom: 1px solid rgba(221, 136, 255, 0.35);
 }
 .site-nav[data-theme="paper"] {
   background: var(--paper-aged);
@@ -394,7 +394,7 @@ a[href] {
 .site-nav[data-theme="dark"] {
   background: var(--night-espresso);
   color: var(--paper-aged);
-  border-bottom: 1px solid rgba(176, 139, 82, 0.45);
+  border-bottom: 1px solid rgba(231, 172, 255, 0.45);
 }
 .site-nav[data-theme="hero"] .nav-emblem,
 .site-nav[data-theme="dark"] .nav-emblem {
@@ -447,8 +447,8 @@ a[href] {
   width: 100%;
   height: 100svh;
   min-height: 100dvh;
-  background-color: #14100D;
-  color: #FBF6EA;
+  background-color: #11091A;
+  color: #F5E8FF;
   overflow: hidden;
   isolation: isolate;
   perspective: 1400px;
@@ -525,7 +525,7 @@ a[href] {
 .sunset-edge-vignette {
   background:
     linear-gradient(90deg, var(--edge-color) 0%, transparent 24%, transparent 76%, var(--edge-color) 100%),
-    linear-gradient(0deg, rgba(20, 16, 13, 0.58) 0%, transparent 20%);
+    linear-gradient(0deg, rgba(17, 9, 26, 0.58) 0%, transparent 20%);
 }
 
 /* Tight directional edge scrim hugging ONLY the active text side */
@@ -547,8 +547,8 @@ a[href] {
   left: 0;
   background: linear-gradient(
     to right,
-    rgba(16, 12, 10, 0.82) 0%,
-    rgba(16, 12, 10, 0.44) 58%,
+    rgba(17, 9, 26, 0.82) 0%,
+    rgba(17, 9, 26, 0.44) 58%,
     transparent 100%
   );
   opacity: 1;
@@ -557,8 +557,8 @@ a[href] {
   right: 0;
   background: linear-gradient(
     to left,
-    rgba(16, 12, 10, 0.82) 0%,
-    rgba(16, 12, 10, 0.44) 58%,
+    rgba(17, 9, 26, 0.82) 0%,
+    rgba(17, 9, 26, 0.44) 58%,
     transparent 100%
   );
   opacity: 0;
@@ -574,7 +574,7 @@ a[href] {
 
 /* Clean seamless #hero -> #about edge (zero negative overlap) */
 .about-seam-shadow {
-  box-shadow: 0 -12px 28px rgba(18, 12, 10, 0.28);
+  box-shadow: 0 -12px 28px rgba(23, 13, 33, 0.28);
 }
 
 /* Desktop 3-column chapter plaque transitions (safe rotateX/Y inside grid cell, zero translateZ overflow) */
@@ -589,7 +589,7 @@ a[href] {
   transition: opacity 0.48s 0.06s ease, transform 0.62s var(--bezier-editorial) 0.04s, visibility 0s;
 }
 
-/* Vivid Gold Engraved Primary CTA (#E6B24C fill, #181310 bold text, sharp 0px) */
+/* Vivid Gold Engraved Primary CTA (#DD88FF fill, #170D21 bold text, sharp 0px) */
 .hero-cta-gold {
   position: relative;
   display: inline-flex;
@@ -597,9 +597,9 @@ a[href] {
   justify-content: center;
   gap: 0.55rem;
   border-radius: 0;
-  border: 1px solid #E6B24C;
-  background-color: #E6B24C;
-  color: #181310;
+  border: 1px solid #DD88FF;
+  background-color: #DD88FF;
+  color: #170D21;
   font-family: var(--font-poppins);
   font-weight: 700;
   font-size: 0.68rem;
@@ -617,17 +617,17 @@ a[href] {
   pointer-events: none;
 }
 .hero-cta-gold:hover {
-  background-color: #FBF6EA;
-  border-color: #FBF6EA;
-  color: #181310;
+  background-color: #F5E8FF;
+  border-color: #F5E8FF;
+  color: #170D21;
 }
 
 /* Chapter II: Sharp Brass-Framed Committee Jump Chips */
 .hero-chip {
   border-radius: 0;
-  border: 1px solid rgba(230, 178, 76, 0.65);
-  background: rgba(20, 16, 13, 0.78);
-  color: #FBF6EA;
+  border: 1px solid rgba(221, 136, 255, 0.65);
+  background: rgba(17, 9, 26, 0.78);
+  color: #F5E8FF;
   font-family: var(--font-poppins);
   font-size: 0.62rem;
   font-weight: 600;
@@ -637,9 +637,9 @@ a[href] {
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 .hero-chip:hover {
-  background: #E6B24C;
-  border-color: #E6B24C;
-  color: #181310;
+  background: #DD88FF;
+  border-color: #DD88FF;
+  color: #170D21;
 }
 
 /* Mobile continuous top progress line on dock */
@@ -655,7 +655,7 @@ a[href] {
 .hero-rail-progress-fill {
   height: 100%;
   width: 100%;
-  background: #E6B24C;
+  background: #DD88FF;
   transform-origin: left center;
   transform: scaleX(var(--hero-progress, 0));
   will-change: transform;
@@ -728,7 +728,7 @@ a[href] {
   animation: sheet-enter 0.45s var(--bezier-linen);
 }
 .editorial-sheet::backdrop {
-  background: rgba(24, 19, 16, 0.72);
+  background: rgba(23, 13, 33, 0.72);
 }
 @keyframes sheet-enter {
   from { transform: translateX(100%); }
@@ -808,7 +808,7 @@ html::-webkit-scrollbar {
 
 /* Wax seal / official rubber stamp embossed float */
 .stamp-seal {
-  filter: drop-shadow(0 4px 6px rgba(30, 24, 19, 0.18));
+  filter: drop-shadow(0 4px 6px rgba(30, 19, 38, 0.18));
   will-change: transform;
 }
 
@@ -824,7 +824,7 @@ html::-webkit-scrollbar {
 
 /* Heavy-sheet overlap shadow on Section 2 (#about) sliding over Hero */
 .heavy-sheet-overlap {
-  box-shadow: 0 -18px 40px -12px rgba(24, 19, 16, 0.38);
+  box-shadow: 0 -18px 40px -12px rgba(23, 13, 33, 0.38);
 }
 
 /* Hinged 3D letterhead wrapper */
@@ -878,13 +878,13 @@ html.passport-cursor-active [contenteditable="true"] {
   width: 7px;
   height: 7px;
   transform: rotate(45deg);
-  background-color: #64222A;
-  border: 1px solid #F1E8D4;
+  background-color: #6B1F5A;
+  border: 1px solid #FEFEFE;
   will-change: transform, opacity;
 }
 .passport-nib[data-dark="true"] {
-  background-color: #E6B24C;
-  border-color: #181310;
+  background-color: #DD88FF;
+  border-color: #170D21;
 }
 
 /* Lagged 30x42px mini passport booklet in 3D perspective */
@@ -902,12 +902,12 @@ html.passport-cursor-active [contenteditable="true"] {
   width: 30px;
   height: 42px;
   transform-style: preserve-3d;
-  box-shadow: 0 8px 18px rgba(18, 12, 10, 0.34);
+  box-shadow: 0 8px 18px rgba(23, 13, 33, 0.34);
   border-radius: 2px 0 0 2px;
   will-change: transform;
 }
 .passport-booklet-inner[data-dark="true"] {
-  outline: 1px solid rgba(230, 178, 76, 0.65);
+  outline: 1px solid rgba(221, 136, 255, 0.65);
   outline-offset: -1px;
 }
 
@@ -915,8 +915,8 @@ html.passport-cursor-active [contenteditable="true"] {
 .passport-visa-page {
   position: absolute;
   inset: 0;
-  background-color: #F1E8D4;
-  border: 1px solid #8F6C3A;
+  background-color: #FEFEFE;
+  border: 1px solid #73398B;
   border-radius: 2px 0 0 2px;
   padding: 2px;
   display: flex;
@@ -943,7 +943,7 @@ html.passport-cursor-active [contenteditable="true"] {
   font-size: 4.5px;
   font-weight: 700;
   letter-spacing: 0.16em;
-  color: #8F6C3A;
+  color: #73398B;
   line-height: 1;
 }
 .passport-visa-action {
@@ -952,7 +952,7 @@ html.passport-cursor-active [contenteditable="true"] {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #64222A;
+  color: #6B1F5A;
   line-height: 1.05;
   text-align: center;
   padding-inline: 1px;
@@ -976,7 +976,7 @@ html.passport-cursor-active [contenteditable="true"] {
       transparent 1px,
       transparent 3px
     ),
-    #64222A;
+    #6B1F5A;
   border-radius: 2px 0 0 2px;
   transform-origin: left center;
   backface-visibility: hidden;
@@ -991,22 +991,22 @@ html.passport-cursor-active [contenteditable="true"] {
   bottom: 0;
   left: 0;
   width: 3px;
-  background: #48151B;
-  border-right: 1px dashed rgba(230, 178, 76, 0.4);
+  background: #47113B;
+  border-right: 1px dashed rgba(221, 136, 255, 0.4);
 }
 
 .passport-cover-frame {
   position: absolute;
   inset: 2.5px 2.5px 2.5px 5px;
-  border: 1px solid rgba(230, 178, 76, 0.78);
-  outline: 1px solid rgba(230, 178, 76, 0.28);
+  border: 1px solid rgba(221, 136, 255, 0.78);
+  outline: 1px solid rgba(221, 136, 255, 0.28);
   outline-offset: -2px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
   padding: 3px 1px 2.5px;
-  color: #E6B24C;
+  color: #DD88FF;
   text-align: center;
 }
 
@@ -1029,7 +1029,7 @@ html.passport-cursor-active [contenteditable="true"] {
   position: relative;
   width: 8px;
   height: 4px;
-  border: 0.8px solid rgba(230, 178, 76, 0.85);
+  border: 0.8px solid rgba(221, 136, 255, 0.85);
 }
 .passport-epass::after {
   content: '';
@@ -1039,7 +1039,7 @@ html.passport-cursor-active [contenteditable="true"] {
   width: 2.5px;
   height: 2.5px;
   border-radius: 9999px;
-  border: 0.8px solid rgba(230, 178, 76, 0.85);
+  border: 0.8px solid rgba(221, 136, 255, 0.85);
   transform: translate(-50%, -50%);
 }
 
@@ -1075,16 +1075,16 @@ html.passport-cursor-active [contenteditable="true"] {
   top: 0;
   left: 0;
   pointer-events: none;
-  color: #64222A;
-  border: 1.5px solid #64222A;
+  color: #6B1F5A;
+  border: 1.5px solid #6B1F5A;
   padding: 2px;
-  background: rgba(241, 232, 212, 0.08);
+  background: rgba(254, 254, 254, 0.08);
   will-change: transform, opacity;
 }
 .passport-visa-stamp[data-dark="true"] {
-  color: #E6B24C;
-  border-color: #E6B24C;
-  background: rgba(24, 19, 16, 0.18);
+  color: #DD88FF;
+  border-color: #DD88FF;
+  background: rgba(23, 13, 33, 0.18);
 }
 .passport-visa-stamp-inner {
   border: 1px dashed currentColor;
