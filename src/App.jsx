@@ -23,6 +23,7 @@ export default function App({ reduced, isMobile }) {
   const [loading, setLoading] = useState(!reduced)
   const [registerOpen, setRegisterOpen] = useState(false)
   const [expandedCommitteeId, setExpandedCommitteeId] = useState('ipc')
+  const [ebFilterTab, setEbFilterTab] = useState('All')
 
   const {
     activeChapter,
@@ -47,6 +48,12 @@ export default function App({ reduced, isMobile }) {
   const handleSelectCommittee = (committeeId) => {
     setExpandedCommitteeId(committeeId)
     scrollToTarget('#committees')
+  }
+
+  // Direct jump from Committee Dossier -> pre-select that committee filter in Executive Board
+  const handleViewEbCommittee = (committeeAbbr) => {
+    setEbFilterTab(committeeAbbr)
+    scrollToTarget('#executive-board')
   }
 
   // Ensure reduced-motion never leaves preloader stuck
@@ -102,8 +109,12 @@ export default function App({ reduced, isMobile }) {
             expandedId={expandedCommitteeId}
             onToggle={setExpandedCommitteeId}
             onOpenRegister={() => setRegisterOpen(true)}
+            onViewEbCommittee={handleViewEbCommittee}
           />
-          <ExecutiveBoardSection />
+          <ExecutiveBoardSection
+            selectedTab={ebFilterTab}
+            onSelectTab={setEbFilterTab}
+          />
           <SecretariatSection />
           <SponsorsSection onScrollTo={scrollToTarget} />
           <GallerySection />

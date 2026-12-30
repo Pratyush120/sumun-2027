@@ -1,15 +1,44 @@
-import { useState } from 'react'
-import { ebFilterTabs, executiveBoard } from '../data/sumunData'
+import { useEffect, useState } from 'react'
+import { committees, ebFilterTabs, executiveBoard, executiveBoardStats } from '../data/sumunData'
 import ArchivalPortrait from './ArchivalPortrait'
 import TiltPlate from './TiltPlate'
 
-export default function ExecutiveBoardSection() {
-  const [selected, setSelected] = useState('All')
+export default function ExecutiveBoardSection({ selectedTab, onSelectTab }) {
+  const [localTab, setLocalTab] = useState('All')
+  const [inspected, setInspected] = useState(null)
+
+  const selected = selectedTab !== undefined ? selectedTab : localTab
+  const setSelected = onSelectTab || setLocalTab
+
+  useEffect(() => {
+    if (!inspected) return
+    const onKey = (e) => {
+      if (e.key === 'Escape') setInspected(null)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [inspected])
 
   const filtered =
     selected === 'All'
       ? executiveBoard
       : executiveBoard.filter((member) => member.committee === selected)
+
+  const countFor = (tab) =>
+    tab === 'All'
+      ? executiveBoard.length
+      : executiveBoard.filter((m) => m.committee === tab).length
+
+  const handleInspect = (member) => {
+    const comm = committees.find((c) => c.abbr === member.committee)
+    setInspected({
+      ...member,
+      committeeFullName: comm?.name || member.committee,
+      agenda: comm?.agenda || null,
+    })
+  }
+
+  const isFiltered = selected !== 'All'
 
   return (
     <section
@@ -37,7 +66,10 @@ export default function ExecutiveBoardSection() {
           <div>
             <div className="flex items-center gap-3.5" data-reveal="fade">
               <span className="h-px w-10 bg-[#8F6C3A]" aria-hidden="true" />
-              <span className="eyebrow-label text-[#8F6C3A]">Cabinet-Card Portrait Plates</span>
+              <span className="eyebrow-label text-[#8F6C3A]">
+                {executiveBoardStats.confirmedMembers} Confirmed Officers &bull;{' '}
+                {executiveBoardStats.committeesCovered} Committees
+              </span>
             </div>
             <h2
               id="eb-heading"
@@ -49,14 +81,14 @@ export default function ExecutiveBoardSection() {
           </div>
 
           <p data-reveal="fade" className="font-poppins max-w-md text-xs italic leading-relaxed text-[#5A4B3C]">
-            Official Chairperson, Vice-Chairperson, Rapporteur, and Editor-in-Chief plates will be
-            unveiled prior to allotments.
+            Click any cabinet card to view the officer&rsquo;s full dais details and committee
+            agenda.
           </p>
         </div>
 
-        {/* Underline-ruled Filter Ledger Tabs */}
+        {/* Underline-ruled Filter Ledger Tabs with counts */}
         <div
-          className="mt-10 flex items-center gap-5 overflow-x-auto border-b border-[#1E1813]/25 pb-px sm:gap-8"
+          className="mt-10 flex items-center gap-5 overflow-x-auto border-b border-[#1E1813]/25 pb-px sm:gap-7"
           role="tablist"
           aria-label="Filter Executive Board by committee"
         >
@@ -69,11 +101,11 @@ export default function ExecutiveBoardSection() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setSelected(tab)}
-                className={`relative shrink-0 pb-3 font-poppins text-[0.68rem] font-bold uppercase tracking-[0.18em] transition-colors ${
+                className={`relative shrink-0 pb-3 font-poppins text-[0.66rem] font-bold uppercase tracking-[0.16em] transition-colors ${
                   active ? 'text-[#64222A]' : 'text-[#5A4B3C] hover:text-[#1E1813]'
                 }`}
               >
-                {tab}
+                {tab} ({countFor(tab)})
                 <span
                   aria-hidden="true"
                   className={`absolute inset-x-0 bottom-0 h-[2px] bg-[#64222A] transition-transform duration-300 ${
@@ -85,43 +117,128 @@ export default function ExecutiveBoardSection() {
           })}
         </div>
 
-        {/* Compact 19th-Century Cabinet-Card Plates (max 175px wide) */}
+        {/* Compact Centered Cabinet-Card Plates (flex-center when filtered so single cards stay balanced) */}
         <div
           key={selected}
-          className="mt-10 grid grid-cols-2 justify-items-center gap-4 sm:grid-cols-3 lg:grid-cols-5 lg:gap-5"
+          className={
+            isFiltered
+              ? 'mt-10 flex flex-wrap justify-center gap-5 lg:gap-7'
+              : 'mt-10 grid grid-cols-2 justify-items-center gap-4 sm:grid-cols-3 lg:grid-cols-5 lg:gap-5'
+          }
         >
           {filtered.map((member, idx) => (
-            <TiltPlate key={member.id} maxTilt={5} className="w-full max-w-[175px]">
-              <article className="group flex flex-col">
-                <div data-depth-bg="">
+            <TiltPlate
+              key={member.id}
+              maxTilt={5}
+              className="w-full max-w-[175px]"
+            >
+              <button
+                type="button"
+                data-cursor="VIEW"
+                onClick={() => handleInspect(member)}
+                className="group flex w-full flex-col text-left"
+              >
+                <div
+                  data-depth-bg=""
+                  className="relative border border-[#8F6C3A]/65 bg-[#F1E8D4] p-[3px]"
+                >
+                  {/* Sharp L-shaped corner brackets */}
+                  <span aria-hidden="true" className="pointer-events-none absolute -top-px -left-px h-2.5 w-2.5 border-t border-l border-[#1E1813]" />
+                  <span aria-hidden="true" className="pointer-events-none absolute -top-px -right-px h-2.5 w-2.5 border-t border-r border-[#1E1813]" />
+                  <span aria-hidden="true" className="pointer-events-none absolute -bottom-px -left-px h-2.5 w-2.5 border-b border-l border-[#1E1813]" />
+                  <span aria-hidden="true" className="pointer-events-none absolute -bottom-px -right-px h-2.5 w-2.5 border-b border-r border-[#1E1813]" />
+
                   <ArchivalPortrait
                     src={member.photo}
-                    name={member.committee}
-                    alt={`${member.role} — ${member.committee}`}
-                    label={member.isPlaceholder ? 'FORTHCOMING' : member.role}
+                    name={member.name}
+                    alt={`${member.name} — ${member.role}, ${member.committee}`}
                     aspectClass="aspect-[4/5]"
+                    compact
                   />
                 </div>
 
                 <div data-depth-frame="" className="mt-2.5 border-t border-[#1E1813]/25 pt-2">
-                  <div className="flex flex-col items-start gap-0.5">
-                    <span className="font-poppins text-[9px] font-bold uppercase tracking-[0.14em] text-[#64222A]">
-                      FIG. {String(idx + 1).padStart(2, '0')} &bull; {member.committee}
-                    </span>
-                    <span className="font-poppins text-[10px] italic text-[#8F6C3A]">
-                      {member.role}
-                    </span>
-                  </div>
-
-                  <h3 className="font-playfair mt-1 text-sm font-bold leading-snug text-[#1E1813]">
-                    {member.isPlaceholder ? 'Announcement Forthcoming' : member.name}
+                  <span className="font-poppins block text-[9px] font-bold uppercase tracking-[0.14em] text-[#64222A]">
+                    FIG. {String(idx + 1).padStart(2, '0')} &bull;{' '}
+                    <em className="normal-case italic text-[#5A4B3C]">{member.committee}</em>
+                  </span>
+                  <h3 className="font-playfair mt-0.5 text-[15px] font-bold leading-snug text-[#1E1813] transition-colors group-hover:text-[#64222A]">
+                    {member.name}
                   </h3>
+                  <span className="mt-0.5 block font-poppins text-[9.5px] font-semibold uppercase tracking-[0.1em] text-[#8F6C3A]">
+                    {member.role}
+                  </span>
                 </div>
-              </article>
+              </button>
             </TiltPlate>
           ))}
         </div>
+
+        {/* Clean Muted Colophon Note */}
+        <p className="mt-12 border-t border-[#1E1813]/15 pt-5 text-center font-poppins text-xs italic text-[#7C6B57]">
+          Further Executive Board announcements, if any, will be updated here.
+        </p>
       </div>
+
+      {/* Click-to-Enlarge Vintage Inspection Card Modal */}
+      {inspected && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#181310]/88 p-5"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Executive Board — ${inspected.name}`}
+          data-lenis-prevent=""
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setInspected(null)
+          }}
+        >
+          <div className="frame-engraved-brass relative w-full max-w-[420px] bg-[#181310] p-6 text-center text-[#EAE0CC]">
+            <div className="mb-4 flex items-center justify-between border-b border-[#B08B52]/30 pb-3">
+              <span className="eyebrow-label text-[9.5px] text-[#B08B52]">
+                EXECUTIVE BOARD &bull; {inspected.committee}
+              </span>
+              <button
+                type="button"
+                onClick={() => setInspected(null)}
+                className="btn-press btn-press-dark py-1 px-3 text-[9.5px]"
+              >
+                CLOSE &times;
+              </button>
+            </div>
+
+            <div className="mx-auto w-full max-w-[260px] border border-[#B08B52]/55 bg-[#1F1915] p-1.5">
+              <ArchivalPortrait
+                src={inspected.photo}
+                name={inspected.name}
+                alt={inspected.name}
+                aspectClass="aspect-[4/5]"
+                dark
+              />
+            </div>
+
+            <h3 className="font-playfair mt-5 text-2xl font-bold text-[#F1E8D4]">
+              {inspected.name}
+            </h3>
+            <p className="mt-1 font-poppins text-[11px] font-semibold uppercase tracking-[0.16em] text-[#E6B24C]">
+              {inspected.role}
+            </p>
+            <p className="mt-0.5 font-poppins text-xs italic text-[#EAE0CC]/72">
+              {inspected.committeeFullName}
+            </p>
+
+            {inspected.agenda && (
+              <div className="mt-5 border-t border-[#B08B52]/25 pt-4 text-left">
+                <span className="eyebrow-label block text-[8.5px] text-[#B08B52]">
+                  Official Agenda
+                </span>
+                <p className="mt-1.5 font-playfair text-sm italic leading-relaxed text-[#F1E8D4]/90">
+                  {inspected.agenda}
+                </p>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
     </section>
   )
 }

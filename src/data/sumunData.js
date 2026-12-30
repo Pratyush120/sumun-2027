@@ -360,7 +360,7 @@ export const testimonials = [
   },
 ]
 
-// Section 5 — All 5 Official Committees (verbatim brochure text)
+// Section 5 — All 5 Official Committees (verbatim brochure text + released official agendas)
 export const committees = [
   {
     id: 'ipc',
@@ -371,7 +371,9 @@ export const committees = [
     description:
       'The International Press Corps (IPC) serves as the independent media body of the conference, responsible for reporting, analysis and dissemination of accurate, balanced and timely information. It upholds the principles of press freedom, editorial integrity and informed public dialogue on global issues.',
     focusTags: ['Journalism', 'Editorial Integrity', 'Press Freedom'],
-    agendaStatus: 'Coming Soon',
+    agenda: null,
+    agendaStatus: 'Press Mandate Forthcoming',
+    studyGuideStatus: 'Forthcoming',
     agendaUrl: '',
     studyGuideUrl: '',
   },
@@ -384,7 +386,10 @@ export const committees = [
     description:
       "The United Nations Commission on the Status of Women (UNCSW) is a global inter-governmental body dedicated to promoting gender equality and the empowerment of women and girls. It provides a key platform for policy dialogue, review of progress and the development of concrete actions to advance women's rights worldwide.",
     focusTags: ['Gender Equality', 'Policy Dialogue', 'Global Rights'],
-    agendaStatus: 'Coming Soon',
+    agenda:
+      'Ensuring and Strengthening Access to Justice for All Women and Girls: Eliminating Discriminatory Laws and Structural Legal Barriers',
+    agendaStatus: 'Released',
+    studyGuideStatus: 'Forthcoming',
     agendaUrl: '',
     studyGuideUrl: '',
   },
@@ -397,7 +402,10 @@ export const committees = [
     description:
       "The United Nations General Assembly Plenary is the main deliberative, policy-making and representative organ of the United Nations, providing a unique forum for all Member States to discuss a broad range of global issues, share perspectives and develop collective solutions to the world's most pressing challenges.",
     focusTags: ['Multilateralism', 'Member States', 'Global Policy'],
-    agendaStatus: 'Coming Soon',
+    agenda:
+      'Question of Equitable Representation on and Increase in the Membership of the Security Council, Veto Accountability, and Revitalization of the General Assembly',
+    agendaStatus: 'Released',
+    studyGuideStatus: 'Forthcoming',
     agendaUrl: '',
     studyGuideUrl: '',
   },
@@ -410,7 +418,10 @@ export const committees = [
     description:
       'The International Renewable Energy Agency is an inter-governmental organization that supports countries in their transition to a sustainable energy future, promotes the wider adoption of renewable energy and facilitates international cooperation to accelerate the global clean energy transition.',
     focusTags: ['Clean Energy', 'Sustainability', 'Energy Transition'],
-    agendaStatus: 'Coming Soon',
+    agenda:
+      'Enhancing Energy Security and Transition Resilience Through Variable Renewable Integration, Grid Modernization, and Diversified Critical Mineral Supply Chains',
+    agendaStatus: 'Released',
+    studyGuideStatus: 'Forthcoming',
     agendaUrl: '',
     studyGuideUrl: '',
   },
@@ -423,105 +434,108 @@ export const committees = [
     description:
       'The Group of Twenty (G20) is a premier forum for international economic cooperation, bringing together the world’s major developed and emerging economies to address key global challenges. The G20 works to build a stronger, more stable, and inclusive global economy by promoting sustainable growth, financial stability, and equitable development. It provides a platform for dialogue and coordinated action on critical issues such as economic resilience, climate change, energy security, food sustainability, and digital transformation. By fostering collaboration and shared responsibility, the G20 seeks to create a more prosperous and sustainable future for all.',
     focusTags: ['Economic Cooperation', 'Climate & Energy', 'Digital Transformation'],
-    agendaStatus: 'Coming Soon',
+    agenda:
+      'Deliberating on Conflict Resolution and Situations Contributing to the Global Displacement Crisis Arising Post-2025',
+    agendaStatus: 'Released',
+    studyGuideStatus: 'Forthcoming',
     agendaUrl: '',
     studyGuideUrl: '',
   },
 ]
 
-// Section 6 — Executive Board Members (structured reveal slots — NO fabricated names)
+// Section 6 — Executive Board Members (10 confirmed members across 5 committees)
 export const ebFilterTabs = ['All', 'IPC', 'UNCSW', 'UNGA Plenary', 'IRENA', 'G20']
 
+export const executiveBoardStats = {
+  confirmedMembers: 10,
+  committeesCovered: 5,
+}
+
 export const executiveBoard = [
-  {
-    id: 'ipc-eic',
-    committee: 'IPC',
-    role: 'Editor-in-Chief',
-    name: 'Executive Board Reveal',
-    bio: 'Official announcement releasing soon ahead of committee allotments.',
-    photo: '',
-    isPlaceholder: true,
-  },
-  {
-    id: 'ipc-head',
-    committee: 'IPC',
-    role: 'Head of Photography',
-    name: 'Executive Board Reveal',
-    bio: 'Official announcement releasing soon ahead of committee allotments.',
-    photo: '',
-    isPlaceholder: true,
-  },
-  {
-    id: 'uncsw-chair',
-    committee: 'UNCSW',
-    role: 'Chairperson',
-    name: 'Executive Board Reveal',
-    bio: 'Official announcement releasing soon ahead of committee allotments.',
-    photo: '',
-    isPlaceholder: true,
-  },
-  {
-    id: 'uncsw-vc',
-    committee: 'UNCSW',
-    role: 'Vice-Chairperson',
-    name: 'Executive Board Reveal',
-    bio: 'Official announcement releasing soon ahead of committee allotments.',
-    photo: '',
-    isPlaceholder: true,
-  },
+  // UNGA Plenary
   {
     id: 'unga-chair',
-    committee: 'UNGA Plenary',
+    name: 'Sarthak Mishra',
     role: 'Chairperson',
-    name: 'Executive Board Reveal',
-    bio: 'Official announcement releasing soon ahead of committee allotments.',
-    photo: '',
-    isPlaceholder: true,
-  },
-  {
-    id: 'unga-vc',
     committee: 'UNGA Plenary',
-    role: 'Vice-Chairperson',
-    name: 'Executive Board Reveal',
-    bio: 'Official announcement releasing soon ahead of committee allotments.',
-    photo: '',
-    isPlaceholder: true,
+    committeeKey: 'unga-plenary',
+    photo: '/eb/sarthak-mishra.jpg',
+  },
+  // UNCSW
+  {
+    id: 'uncsw-pres',
+    name: 'Namarata Mishra',
+    role: 'President',
+    committee: 'UNCSW',
+    committeeKey: 'uncsw',
+    photo: '/eb/namarata-mishra.jpg',
   },
   {
-    id: 'irena-chair',
-    committee: 'IRENA',
-    role: 'Chairperson',
-    name: 'Executive Board Reveal',
-    bio: 'Official announcement releasing soon ahead of committee allotments.',
-    photo: '',
-    isPlaceholder: true,
+    id: 'uncsw-vp',
+    name: 'Abhirupak Chattopadhyay',
+    role: 'Vice-President',
+    committee: 'UNCSW',
+    committeeKey: 'uncsw',
+    photo: '/eb/abhirupak-chattopadhyay.jpg',
   },
   {
-    id: 'irena-rapp',
-    committee: 'IRENA',
+    id: 'uncsw-rapp',
+    name: 'Piyush Swain',
     role: 'Rapporteur',
-    name: 'Executive Board Reveal',
-    bio: 'Official announcement releasing soon ahead of committee allotments.',
-    photo: '',
-    isPlaceholder: true,
+    committee: 'UNCSW',
+    committeeKey: 'uncsw',
+    photo: '/eb/piyush-swain.jpg',
+  },
+  // IRENA
+  {
+    id: 'irena-pres',
+    name: 'Devnandan Mahapatra',
+    role: 'President',
+    committee: 'IRENA',
+    committeeKey: 'irena',
+    photo: '/eb/devnandan-mahapatra.jpg',
   },
   {
-    id: 'g20-chair',
+    id: 'irena-copres',
+    name: 'Samresh Mahapatra',
+    role: 'Co-President',
+    committee: 'IRENA',
+    committeeKey: 'irena',
+    photo: '/eb/samresh-mahapatra.jpg',
+  },
+  // G20
+  {
+    id: 'g20-pres',
+    name: 'Aditya Kiran',
+    role: 'President',
     committee: 'G20',
-    role: 'Chairperson',
-    name: 'Executive Board Reveal',
-    bio: 'Official announcement releasing soon ahead of committee allotments.',
-    photo: '',
-    isPlaceholder: true,
+    committeeKey: 'g20',
+    photo: '/eb/aditya-kiran.jpg',
   },
   {
-    id: 'g20-vc',
+    id: 'g20-vp',
+    name: 'Abhisek Khuntia',
+    role: 'Vice-President',
     committee: 'G20',
-    role: 'Vice-Chairperson',
-    name: 'Executive Board Reveal',
-    bio: 'Official announcement releasing soon ahead of committee allotments.',
-    photo: '',
-    isPlaceholder: true,
+    committeeKey: 'g20',
+    photo: '/eb/abhisek-khuntia.jpg',
+  },
+  // IPC
+  {
+    id: 'ipc-eic',
+    name: 'Arunav Hazarika',
+    role: 'Editor-in-Chief (EIC)',
+    committee: 'IPC',
+    committeeKey: 'ipc',
+    photo: '/eb/arunav-hazarika.jpg',
+  },
+  {
+    id: 'ipc-pic',
+    name: 'Anish Aniket',
+    role: 'Photographer-in-Chief',
+    committee: 'IPC',
+    committeeKey: 'ipc',
+    photo: '/eb/anish-aniket.jpg',
   },
 ]
 

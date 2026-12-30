@@ -1,9 +1,14 @@
 import { useState } from 'react'
-import { ArrowUpRight } from 'lucide-react'
-import { committees } from '../data/sumunData'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import { committees, executiveBoard } from '../data/sumunData'
 import TiltPlate from './TiltPlate'
 
-export default function CommitteesSection({ expandedId, onToggle, onOpenRegister }) {
+export default function CommitteesSection({
+  expandedId,
+  onToggle,
+  onOpenRegister,
+  onViewEbCommittee,
+}) {
   const [localExpanded, setLocalExpanded] = useState('ipc')
   const activeId = expandedId !== undefined ? expandedId : localExpanded
 
@@ -39,7 +44,9 @@ export default function CommitteesSection({ expandedId, onToggle, onOpenRegister
           <div className="max-w-3xl">
             <div className="flex items-center gap-3.5" data-reveal="fade">
               <span className="h-px w-10 bg-[#8F6C3A]" aria-hidden="true" />
-              <span className="eyebrow-label text-[#8F6C3A]">Table of Chambers &bull; Dossier Index</span>
+              <span className="eyebrow-label text-[#8F6C3A]">
+                Table of Chambers &bull; Official Agendas Released
+              </span>
             </div>
             <h2
               id="committees-heading"
@@ -51,7 +58,8 @@ export default function CommitteesSection({ expandedId, onToggle, onOpenRegister
           </div>
 
           <p data-reveal="fade" className="font-poppins max-w-md text-xs italic leading-relaxed text-[#5A4B3C]">
-            Select any chamber row below to unfold its official diplomatic dossier.
+            Select any chamber row below to unfold its full dossier, official agenda, and confirmed
+            Executive Board.
           </p>
         </div>
 
@@ -59,6 +67,8 @@ export default function CommitteesSection({ expandedId, onToggle, onOpenRegister
         <div className="rule-double-top rule-double-bottom mt-10 divide-y divide-[#1E1813]/25 bg-[#EAE0CC]">
           {committees.map((committee) => {
             const isOpen = activeId === committee.id
+            const boardMembers = executiveBoard.filter((m) => m.committee === committee.abbr)
+            const hasAgenda = Boolean(committee.agenda)
 
             return (
               <article key={committee.id} className="transition-colors hover:bg-[#F1E8D4]/75">
@@ -68,22 +78,44 @@ export default function CommitteesSection({ expandedId, onToggle, onOpenRegister
                   onClick={() => toggle(committee.id)}
                   aria-expanded={isOpen}
                   aria-controls={`dossier-${committee.id}`}
-                  className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left sm:px-8 sm:py-6"
+                  className="flex w-full items-start justify-between gap-4 px-5 py-5 text-left sm:px-8 sm:py-6"
                 >
-                  <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
-                    <span className="font-bodoni w-8 text-2xl font-bold italic text-[#64222A]">
-                      {committee.roman}
-                    </span>
-                    <span className="font-bodoni text-2xl font-bold tracking-[-0.02em] text-[#1E1813] sm:text-3xl">
-                      {committee.abbr}
-                    </span>
-                    <span className="hidden text-[#7C6B57] sm:inline">&mdash;</span>
-                    <span className="font-playfair text-base font-semibold text-[#5A4B3C] sm:text-xl">
-                      {committee.name}
-                    </span>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                      <span className="font-bodoni w-7 shrink-0 text-2xl font-bold italic text-[#64222A]">
+                        {committee.roman}
+                      </span>
+                      <span className="font-bodoni text-2xl font-bold tracking-[-0.02em] text-[#1E1813] sm:text-3xl">
+                        {committee.abbr}
+                      </span>
+                      <span className="hidden text-[#7C6B57] sm:inline">&mdash;</span>
+                      <span className="font-playfair text-base font-semibold text-[#5A4B3C] sm:text-xl">
+                        {committee.name}
+                      </span>
+                    </div>
+
+                    {/* Collapsed inline agenda preview line */}
+                    {!isOpen && (
+                      <div className="mt-2 flex flex-wrap items-center gap-2.5 sm:pl-11">
+                        {hasAgenda ? (
+                          <>
+                            <span className="shrink-0 border border-[#64222A]/60 bg-[#64222A]/[0.06] px-2 py-0.5 font-poppins text-[9px] font-bold uppercase tracking-[0.16em] text-[#64222A]">
+                              AGENDA RELEASED
+                            </span>
+                            <span className="hidden max-w-2xl truncate font-poppins text-xs italic text-[#5A4B3C] md:inline">
+                              {committee.agenda}
+                            </span>
+                          </>
+                        ) : (
+                          <span className="shrink-0 border border-[#5A4B3C]/45 px-2 py-0.5 font-poppins text-[9px] font-bold uppercase tracking-[0.16em] text-[#5A4B3C]">
+                            PRESS BODY
+                          </span>
+                        )}
+                      </div>
+                    )}
                   </div>
 
-                  <span className="font-bodoni shrink-0 border border-[#1E1813]/40 px-2.5 py-0.5 text-lg font-bold text-[#1E1813]">
+                  <span className="font-bodoni mt-1 shrink-0 border border-[#1E1813]/40 px-2.5 py-0.5 text-lg font-bold text-[#1E1813]">
                     {isOpen ? '−' : '+'}
                   </span>
                 </button>
@@ -112,30 +144,67 @@ export default function CommitteesSection({ expandedId, onToggle, onOpenRegister
                         </div>
 
                         <div className="lg:col-span-9">
-                          <p className="font-playfair text-lg font-semibold italic text-[#64222A]">
+                          {/* Framed Official Agenda Diplomatic Dispatch Block */}
+                          {hasAgenda ? (
+                            <div className="mb-6 border border-[#1E1813]/20 border-l-2 border-l-[#64222A] bg-[#EAE0CC]/55 px-5 py-4">
+                              <span className="mb-1.5 inline-block border border-[#64222A]/50 px-2 py-0.5 font-poppins text-[9px] font-bold uppercase tracking-[0.18em] text-[#64222A]">
+                                OFFICIAL AGENDA
+                              </span>
+                              <p className="font-playfair text-[1.05rem] font-semibold italic leading-relaxed text-[#1E1813] sm:text-lg">
+                                {committee.agenda}
+                              </p>
+                            </div>
+                          ) : (
+                            <div className="mb-6 border border-dashed border-[#5A4B3C]/45 bg-[#EAE0CC]/45 px-5 py-3.5">
+                              <span className="eyebrow-label block text-[9px] text-[#5A4B3C]">
+                                Press Mandate &amp; Coverage Brief &mdash; Forthcoming
+                              </span>
+                            </div>
+                          )}
+
+                          <p className="font-playfair text-base font-semibold italic text-[#64222A]">
                             {committee.tagline}
                           </p>
-                          <p className="font-poppins mt-3 text-[0.92rem] leading-[1.82] text-[#1E1813]/90">
+                          <p className="font-poppins mt-2.5 text-[0.92rem] leading-[1.82] text-[#1E1813]/90">
                             {committee.description}
                           </p>
 
-                          {/* Sharp Stamped Tags & Action */}
-                          <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-[#1E1813]/18 pt-5">
-                            {committee.agendaUrl ? (
-                              <a
-                                href={committee.agendaUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="btn-press py-2 px-4 text-[0.62rem]"
-                              >
-                                Agenda
-                              </a>
-                            ) : (
-                              <span className="border border-[#64222A]/45 px-3 py-1.5 font-poppins text-[0.62rem] font-bold uppercase tracking-[0.18em] text-[#64222A]">
-                                AGENDA &middot; PENDING
+                          {/* Inline Executive Board Row (jumps smoothly to #executive-board filtered!) */}
+                          {boardMembers.length > 0 && (
+                            <div className="mt-5 flex flex-wrap items-baseline gap-x-4 gap-y-2 border-t border-[#1E1813]/15 pt-4">
+                              <span className="eyebrow-label shrink-0 text-[9.5px] text-[#8F6C3A]">
+                                Executive Board:
                               </span>
-                            )}
+                              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                                {boardMembers.map((m) => (
+                                  <button
+                                    key={m.id}
+                                    type="button"
+                                    onClick={() => onViewEbCommittee?.(committee.abbr)}
+                                    className="group/eb inline-flex items-baseline gap-1.5 font-poppins text-xs text-[#1E1813] transition-colors hover:text-[#64222A]"
+                                  >
+                                    <span className="font-playfair font-bold underline decoration-[#8F6C3A]/50 underline-offset-2 group-hover/eb:decoration-[#64222A]">
+                                      {m.name}
+                                    </span>
+                                    <span className="text-[10px] italic text-[#5A4B3C]">
+                                      ({m.role})
+                                    </span>
+                                  </button>
+                                ))}
+                              </div>
+                              <button
+                                type="button"
+                                onClick={() => onViewEbCommittee?.(committee.abbr)}
+                                className="ml-auto inline-flex items-center gap-1 font-poppins text-[10px] font-semibold uppercase tracking-[0.14em] text-[#64222A] hover:underline"
+                              >
+                                <span>View Dais</span>
+                                <ArrowRight className="h-3 w-3" />
+                              </button>
+                            </div>
+                          )}
 
+                          {/* Action Bar */}
+                          <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-[#1E1813]/18 pt-5">
                             {committee.studyGuideUrl ? (
                               <a
                                 href={committee.studyGuideUrl}
@@ -147,13 +216,14 @@ export default function CommitteesSection({ expandedId, onToggle, onOpenRegister
                               </a>
                             ) : (
                               <span className="border border-[#5A4B3C]/45 px-3 py-1.5 font-poppins text-[0.62rem] font-bold uppercase tracking-[0.18em] text-[#5A4B3C]">
-                                STUDY GUIDE &middot; PENDING
+                                STUDY GUIDE &middot; FORTHCOMING
                               </span>
                             )}
 
                             <button
                               type="button"
                               data-magnetic=""
+                              data-cursor="REGISTER"
                               onClick={onOpenRegister}
                               className="btn-press btn-press-oxblood ml-auto py-2 px-4 text-[0.62rem]"
                             >
