@@ -1,124 +1,112 @@
-import { useLayoutEffect, useRef, useState } from 'react'
-import { ArrowUpRight } from 'lucide-react'
-import { chapters } from './content'
-import { useJourney } from './useJourney'
-import Curtain from './Curtain'
-import { Navbar, Footer } from './Chrome'
-import Panel from './Panel'
-import SunsetAtmosphere from './SunsetAtmosphere'
-
-function renderInlineSegments(segments) {
-  return segments.map((seg, idx) => {
-    if (seg.year) {
-      return (
-        <span key={idx} className="inline-year font-bodoni font-bold italic">
-          {seg.text}
-        </span>
-      )
-    }
-    if (seg.italic) {
-      return (
-        <em key={idx} className="font-poppins italic font-medium">
-          {seg.text}
-        </em>
-      )
-    }
-    return <span key={idx}>{seg.text}</span>
-  })
-}
+import { useEffect, useRef, useState } from 'react'
+import { useJourney } from './hooks/useJourney'
+import { useScrollReveals } from './hooks/useScrollReveals'
+import Preloader from './components/Preloader'
+import Navbar from './components/Navbar'
+import HeroSection from './components/HeroSection'
+import AboutSection from './components/AboutSection'
+import MessageSection from './components/MessageSection'
+import TestimonialsSection from './components/TestimonialsSection'
+import CommitteesSection from './components/CommitteesSection'
+import ExecutiveBoardSection from './components/ExecutiveBoardSection'
+import SecretariatSection from './components/SecretariatSection'
+import SponsorsSection from './components/SponsorsSection'
+import GallerySection from './components/GallerySection'
+import FaqSection from './components/FaqSection'
+import ContactFooterSection from './components/ContactFooterSection'
+import RegistrationDrawer from './components/RegistrationDrawer'
 
 export default function App({ reduced, isMobile }) {
-  const container = useRef(null)
-  const [panel, setPanel] = useState(null)
+  const heroTrackRef = useRef(null)
+  const editorialRef = useRef(null)
   const [loading, setLoading] = useState(!reduced)
-  const { active, stage, video, ring, atmosphere, goTo, lenis, useStill, onVideoError } = useJourney(container, reduced, isMobile)
-  const intro = loading && !reduced
-  const locked = Boolean(panel || intro)
+  const [registerOpen, setRegisterOpen] = useState(false)
 
-  useLayoutEffect(() => {
-    if (reduced) setLoading(false)
-    if (!lenis || !locked) return
-    lenis.stop()
-    return () => lenis.start()
-  }, [lenis, locked, reduced])
+  const {
+    activeChapter,
+    activeSection,
+    navTheme,
+    stageRef,
+    videoRef,
+    ringRef,
+    atmosphereRef,
+    useStill,
+    onVideoError,
+    goToChapter,
+    scrollToTarget,
+    lenis,
+  } = useJourney(heroTrackRef, reduced, isMobile)
+
+  useScrollReveals(editorialRef, reduced)
+
+  const showPreloader = loading && !reduced
+
+  // Ensure reduced-motion never leaves preloader stuck
+  useEffect(() => {
+    if (reduced && loading) setLoading(false)
+  }, [reduced, loading])
+
+  // Pause Lenis cleanly only when Registration modal drawer is open (never permanently lock body overflow)
+  useEffect(() => {
+    if (!lenis) return
+    if (registerOpen) {
+      lenis.stop()
+      return () => lenis.start()
+    }
+    lenis.start()
+  }, [lenis, registerOpen])
 
   return (
     <>
-      <div inert={intro}>
-        <Navbar active={active} goTo={goTo} open={setPanel} />
-        <main ref={container} aria-label="SUMUN 2027">
-          <div
-            ref={stage}
-            className="stage grain relative isolate overflow-hidden bg-ink text-paper"
-            data-side={active % 2 ? 'right' : 'left'}
-            data-chapter={active}
-          >
-            {useStill ? (
-              <div className="still-stack absolute inset-0" aria-hidden="true">
-                {chapters.map(({ numeral, still }, i) => (
-                  <img
-                    key={numeral}
-                    className="stage-still absolute inset-0 size-full object-cover"
-                    data-active={active === i}
-                    src={still}
-                    alt=""
-                    decoding={i === 0 ? 'sync' : 'async'}
-                    fetchPriority={i === 0 ? 'high' : 'auto'}
-                  />
-                ))}
-              </div>
-            ) : (
-              <video ref={video} className="absolute inset-0 size-full object-cover" src="/hero-master.mp4"
-                poster="/hero-poster.jpg" muted playsInline preload="auto" aria-hidden="true" onError={onVideoError} />
-            )}
-            <SunsetAtmosphere ref={atmosphere} />
-            <div className="shading absolute inset-0" />
-            {chapters.map(({ numeral, eyebrow, title, body, bodySecond, committeesLine, action, panel: destination }, i) => {
-              const Heading = i === 0 ? 'h1' : 'h2'
-              return (
-                <section className="chapter absolute" data-chapter={i} key={numeral} aria-hidden={active !== i} inert={active !== i}>
-                  <span className="chapter-numeral font-bodoni font-bold italic" aria-hidden="true">{numeral}</span>
-                  <div className="eyebrow metadata font-poppins flex items-center">
-                    <span className="eyebrow-text">
-                      {eyebrow.map((seg, idx) => (
-                        <span key={idx} className={seg.year ? 'inline-year font-bodoni font-bold italic' : seg.italic ? 'italic font-medium' : ''}>
-                          {seg.text}{idx < eyebrow.length - 1 ? ' ' : ''}
-                        </span>
-                      ))}
-                    </span>
-                  </div>
-                  <Heading className="headline font-playfair font-bold uppercase">
-                    {title.map((parts, lineIdx) => (
-                      <span key={lineIdx} className="headline-line block" style={{ '--line-index': lineIdx }}>
-                        <span className="headline-inner block">
-                          {parts.map((part, partIdx) => (
-                            <span key={partIdx} className={part.italic ? 'italic font-bold headline-accent' : 'font-bold'}>
-                              {part.text}{partIdx < parts.length - 1 ? ' ' : ''}
-                            </span>
-                          ))}
-                        </span>
-                      </span>
-                    ))}
-                  </Heading>
-                  <div className="chapter-copy font-poppins">
-                    {body && <p>{renderInlineSegments(body)}</p>}
-                    {committeesLine && (
-                      <p className="committees-line font-poppins font-semibold">{committeesLine}</p>
-                    )}
-                    {bodySecond && <p className={body || committeesLine ? 'mt-1' : ''}>{bodySecond}</p>}
-                  </div>
-                  <button className="pill hero-cta font-poppins" onClick={() => setPanel(destination)}>
-                    {action}<ArrowUpRight />
-                  </button>
-                </section>
-              )
-            })}
-            <Footer active={active} goTo={goTo} ring={ring} open={setPanel} />
-          </div>
-        </main>
-      </div>
-      {intro && <Curtain video={video} onFinish={() => setLoading(false)} />}
-      {panel && <Panel panel={panel} close={() => setPanel(null)} open={setPanel} goTo={goTo} />}
+      {/* Subtle 3% tactile CSS paper grain overlay */}
+      <div className="global-grain" aria-hidden="true" />
+
+      <Navbar
+        activeSection={activeSection}
+        navTheme={navTheme}
+        onNavigate={scrollToTarget}
+        onOpenRegister={() => setRegisterOpen(true)}
+      />
+
+      <main aria-label="SUMUN 2027 — 9th Edition">
+        {/* Section 1 — Pinned 400vh Hero Experience */}
+        <HeroSection
+          heroTrackRef={heroTrackRef}
+          stageRef={stageRef}
+          videoRef={videoRef}
+          ringRef={ringRef}
+          atmosphereRef={atmosphereRef}
+          activeChapter={activeChapter}
+          useStill={useStill}
+          onVideoError={onVideoError}
+          goToChapter={goToChapter}
+          onScrollTo={scrollToTarget}
+          onOpenRegister={() => setRegisterOpen(true)}
+        />
+
+        {/* Sections 2–11 — Grand Editorial Print-Magazine Bands */}
+        <div ref={editorialRef}>
+          <AboutSection />
+          <MessageSection />
+          <TestimonialsSection />
+          <CommitteesSection onOpenRegister={() => setRegisterOpen(true)} />
+          <ExecutiveBoardSection />
+          <SecretariatSection />
+          <SponsorsSection onScrollTo={scrollToTarget} />
+          <GallerySection />
+          <FaqSection />
+          <ContactFooterSection
+            onScrollTo={scrollToTarget}
+            onOpenRegister={() => setRegisterOpen(true)}
+          />
+        </div>
+      </main>
+
+      {showPreloader && (
+        <Preloader videoRef={videoRef} onFinish={() => setLoading(false)} />
+      )}
+
+      <RegistrationDrawer open={registerOpen} onClose={() => setRegisterOpen(false)} />
     </>
   )
 }

@@ -1,0 +1,172 @@
+import { useRef, useState } from 'react'
+import { testimonials } from '../data/sumunData'
+import ArchivalPortrait from './ArchivalPortrait'
+
+export default function TestimonialsSection() {
+  const [index, setIndex] = useState(0)
+  const dragStartX = useRef(null)
+
+  const total = testimonials.length
+  const current = testimonials[index]
+
+  const goPrev = () => setIndex((i) => (i - 1 + total) % total)
+  const goNext = () => setIndex((i) => (i + 1) % total)
+
+  const handlePointerDown = (e) => {
+    dragStartX.current = e.clientX
+  }
+
+  const handlePointerUp = (e) => {
+    if (dragStartX.current === null) return
+    const delta = e.clientX - dragStartX.current
+    dragStartX.current = null
+    if (Math.abs(delta) > 48) {
+      if (delta < 0) goNext()
+      else goPrev()
+    }
+  }
+
+  return (
+    <section
+      id="testimonials"
+      className="paper-patina relative overflow-x-clip bg-[#EAE0CC] text-[#1E1813]"
+      aria-labelledby="testimonials-heading"
+    >
+      <span aria-hidden="true" className="folio-rail absolute top-28 left-4 hidden lg:flex">
+        FOLIO IV &mdash; CLIPPINGS
+      </span>
+
+      <div
+        className="relative z-10 py-16 sm:py-24 lg:py-28"
+        style={{ paddingInline: 'var(--gutter)' }}
+      >
+        <span
+          data-parallax="-20"
+          aria-hidden="true"
+          className="section-numeral absolute top-10 right-[var(--gutter)] text-[7rem] text-[#1E1813]/[0.05] sm:text-[11rem] lg:text-[13rem]"
+        >
+          IV
+        </span>
+
+        {/* Header & Sharp Hairline Controls */}
+        <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+          <div>
+            <div className="flex items-center gap-3.5" data-reveal="fade">
+              <span className="h-px w-10 bg-[#8F6C3A]" aria-hidden="true" />
+              <span className="eyebrow-label text-[#8F6C3A]">Archival Press Clippings</span>
+            </div>
+            <h2
+              id="testimonials-heading"
+              data-reveal="heading"
+              className="font-playfair letterpress-heading mt-3 text-[clamp(2rem,4.2vw,3.4rem)] font-bold leading-[1.04]"
+            >
+              VOICES OF THE <span className="italic font-semibold">Secretariat</span>
+            </h2>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={goPrev}
+              className="btn-press py-2 px-4 text-[0.64rem]"
+              aria-label="Previous clipping"
+            >
+              &larr; PREV
+            </button>
+            <button
+              type="button"
+              onClick={goNext}
+              className="btn-press py-2 px-4 text-[0.64rem]"
+              aria-label="Next clipping"
+            >
+              NEXT &rarr;
+            </button>
+          </div>
+        </div>
+
+        {/* Cut-and-mounted Press Dispatch framed between double horizontal rules */}
+        <div
+          onPointerDown={handlePointerDown}
+          onPointerUp={handlePointerUp}
+          className="rule-double-top rule-double-bottom photo-mount relative mt-10 select-none bg-[#F1E8D4] px-6 py-10 sm:px-12 sm:py-14"
+          aria-live="polite"
+        >
+          <div className="mb-6 flex items-center justify-between border-b border-[#1E1813]/20 pb-3">
+            <span className="eyebrow-label text-[0.6rem] text-[#64222A]">
+              CLIPPING {current.roman} OF {testimonials.length}
+            </span>
+            {current.isPlaceholder && (
+              <span className="font-poppins border border-[#64222A]/45 px-2.5 py-0.5 text-[0.58rem] font-semibold uppercase tracking-[0.16em] text-[#64222A]">
+                Statement Releasing Soon
+              </span>
+            )}
+          </div>
+
+          <div key={current.id} className="grid items-center gap-8 md:grid-cols-12 md:gap-12">
+            <div className="relative md:col-span-8">
+              <span
+                aria-hidden="true"
+                className="font-bodoni pointer-events-none block text-6xl font-bold italic leading-[0.6] text-[#8F6C3A]/45"
+              >
+                &ldquo;
+              </span>
+              <blockquote className="font-playfair mt-3 text-[clamp(1.3rem,2.5vw,2rem)] font-medium italic leading-[1.45] text-[#1E1813]">
+                {current.quote}
+              </blockquote>
+
+              <div className="mt-7 flex flex-wrap items-baseline gap-x-4 gap-y-1 border-t border-[#1E1813]/20 pt-4">
+                <span className="font-playfair text-xl font-bold text-[#1E1813]">
+                  {current.name}
+                </span>
+                <span className="eyebrow-label text-[0.6rem] text-[#64222A]">{current.role}</span>
+                <span className="font-poppins text-xs italic text-[#5A4B3C]">
+                  &bull; {current.edition}
+                </span>
+              </div>
+            </div>
+
+            <div className="md:col-span-4 md:justify-self-end">
+              <div className="w-36 sm:w-44">
+                <ArchivalPortrait
+                  src={current.photo}
+                  name={current.name}
+                  alt={current.name}
+                  label="Core Secretariat"
+                  aspectClass="aspect-[3/4]"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Folio Clipping Index */}
+        <div className="mt-6 flex items-center justify-between">
+          <div className="flex items-center gap-3" role="tablist" aria-label="Select press clipping">
+            {testimonials.map((item, i) => {
+              const active = i === index
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setIndex(i)}
+                  className={`border px-3 py-1 font-bodoni text-sm font-bold italic transition-colors ${
+                    active
+                      ? 'border-[#1E1813] bg-[#1E1813] text-[#EAE0CC]'
+                      : 'border-[#1E1813]/25 text-[#5A4B3C] hover:border-[#1E1813]'
+                  }`}
+                >
+                  {item.roman}
+                </button>
+              )
+            })}
+          </div>
+          <span className="font-poppins text-[0.68rem] italic text-[#5A4B3C]">
+            Swipe or use controls
+          </span>
+        </div>
+      </div>
+    </section>
+  )
+}
