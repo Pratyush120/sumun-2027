@@ -21,7 +21,7 @@ export default function CommitteesSection({
   return (
     <section
       id="committees"
-      className="paper-patina relative overflow-x-clip border-y border-[#1E1326]/25 bg-[#F1D0FF] text-[#1E1326]"
+      className="paper-patina relative overflow-x-clip border-y border-[#1E1326]/25 bg-[color-mix(in_srgb,#F1D0FF_58%,#FAEFFF)] text-[#1E1326]"
       aria-labelledby="committees-heading"
     >
       <span aria-hidden="true" className="folio-rail absolute top-28 right-4 hidden lg:flex">

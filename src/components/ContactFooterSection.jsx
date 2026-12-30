@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Check, Instagram, MapPin } from 'lucide-react'
 import { conference, coreSecretariat, sectionIndex } from '../data/sumunData'
+import { useCountdown } from '../hooks/useCountdown'
 import TiltPlate from './TiltPlate'
 
 export default function ContactFooterSection({ onScrollTo, onOpenRegister }) {
@@ -8,6 +9,16 @@ export default function ContactFooterSection({ onScrollTo, onOpenRegister }) {
   const [status, setStatus] = useState(null)
   const footerRef = useRef(null)
   const lampRef = useRef(null)
+  const { days, hours, minutes, seconds, phase } = useCountdown()
+  const tickerText =
+    phase === 'CONCLUDED'
+      ? 'CONCLUDED · 00D 00H 00M 00S'
+      : `${phase === 'UPCOMING' ? 'DEPARTING IN' : 'CLOSING IN'} · ${String(days).padStart(
+          2,
+          '0'
+        )}D ${String(hours).padStart(2, '0')}H ${String(minutes).padStart(2, '0')}M ${String(
+          seconds
+        ).padStart(2, '0')}S`
 
   // Banker's Lamp Spotlight (desktop fine-pointer only; pure radial gradient, zero filter: blur)
   useEffect(() => {
@@ -134,7 +145,13 @@ export default function ContactFooterSection({ onScrollTo, onOpenRegister }) {
                 </p>
               </div>
 
-              <div data-depth-front="" className="shrink-0">
+              <div data-depth-front="" className="flex shrink-0 flex-col items-start gap-2 lg:items-end">
+                <span
+                  className="font-poppins text-[10px] font-semibold uppercase tracking-[0.18em] text-[#DD88FF]"
+                  style={{ fontVariantNumeric: 'lining-nums tabular-nums' }}
+                >
+                  {tickerText}
+                </span>
                 <button
                   type="button"
                   data-magnetic=""

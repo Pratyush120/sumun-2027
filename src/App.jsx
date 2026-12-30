@@ -16,6 +16,7 @@ import FaqSection from './components/FaqSection'
 import ContactFooterSection from './components/ContactFooterSection'
 import RegistrationDrawer from './components/RegistrationDrawer'
 import PassportCursor from './components/PassportCursor'
+import DispatchCountdown from './components/DispatchCountdown'
 
 export default function App({ reduced, isMobile }) {
   const heroTrackRef = useRef(null)
@@ -100,6 +101,9 @@ export default function App({ reduced, isMobile }) {
           onSelectCommittee={handleSelectCommittee}
         />
 
+        {/* Mechanical Split-Flap Diplomatic Dispatch Chronometer */}
+        <DispatchCountdown reduced={reduced} />
+
         {/* Sections 2–11 — Grand Editorial Print-Magazine Bands (paper grain scoped strictly below #hero) */}
         <div ref={editorialRef} className="editorial-grain-scope relative">
           <AboutSection />
@@ -127,7 +131,7 @@ export default function App({ reduced, isMobile }) {
       </main>
 
       {showPreloader && (
-        <Preloader videoRef={videoRef} onFinish={() => setLoading(false)} />
+        <Preloader videoRef={videoRef} reduced={reduced} onFinish={() => setLoading(false)} />
       )}
 
       <RegistrationDrawer open={registerOpen} onClose={() => setRegisterOpen(false)} />

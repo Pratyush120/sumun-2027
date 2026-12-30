@@ -48,6 +48,15 @@ export const getSecretariatPhoto = (name) => secretariatPhotos[name] || null
 // Update links, portraits, bios, sponsors, and gallery items here.
 // ============================================================
 
+export const conferenceTiming = {
+  // Opening ceremony & closing gavel in IST (UTC+05:30)
+  startISO: '2027-01-29T09:00:00+05:30',
+  dayTwoStartISO: '2027-01-30T09:00:00+05:30',
+  endISO: '2027-01-30T18:00:00+05:30',
+  displayLabel: '29–30 JANUARY 2027 · 09:00 IST',
+  venue: 'Silicon University, Bhubaneswar, Odisha',
+}
+
 export const conference = {
   shortName: "SUMUN '27",
   name: 'Silicon University Model United Nations',
