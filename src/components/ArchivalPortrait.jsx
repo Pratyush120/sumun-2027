@@ -1,15 +1,18 @@
 import { useState } from 'react'
 
 /**
- * 19th-century cabinet-card / archival portrait plate.
- * Zero rounded corners, crisp engraved frame, sepia warmth.
+ * Compact 4:5 archival portrait plate.
+ * - Preserves natural color with only a subtle warm resting tint that warms to natural on hover.
+ * - Cleanly hides missing/errored <img> tags and shows an engraved Bodoni Moda initials monogram.
+ * - Supports `compact` mode for passport-ID mini holders (64x80px to 92x115px).
  */
 export default function ArchivalPortrait({
   src,
   alt = '',
   name = '',
-  label = 'Portrait forthcoming',
-  aspectClass = 'aspect-[3/4]',
+  label = 'Portrait pending',
+  aspectClass = 'aspect-[4/5]',
+  compact = false,
   dark = false,
   className = '',
 }) {
@@ -28,10 +31,8 @@ export default function ArchivalPortrait({
 
   return (
     <div
-      className={`group relative overflow-hidden ${
-        dark
-          ? 'frame-engraved-brass bg-[#1F1915]'
-          : 'frame-engraved bg-[#DED0B4]'
+      className={`group photo-window relative overflow-hidden ${
+        dark ? 'border border-[#B08B52]/55 bg-[#1F1915]' : 'border border-[#1E1813]/45 bg-[#DED0B4]'
       } ${aspectClass} ${className}`}
     >
       {hasImage ? (
@@ -43,14 +44,34 @@ export default function ArchivalPortrait({
           onError={() => setFailed(true)}
           className="archival-photo size-full object-cover object-top"
         />
-      ) : (
+      ) : compact ? (
         <div
-          className={`flex size-full flex-col items-center justify-between p-5 text-center ${
+          className={`flex size-full flex-col items-center justify-center p-1.5 text-center ${
             dark ? 'bg-[#1F1915] text-[#EAE0CC]/75' : 'bg-[#DED0B4] text-[#5A4B3C]'
           }`}
         >
           <span
-            className={`eyebrow-label text-[0.56rem] tracking-[0.24em] ${
+            className={`font-bodoni font-bold italic leading-none tracking-tight ${
+              dark ? 'text-[#E6B24C]/80' : 'text-[#64222A]/85'
+            } text-xl`}
+          >
+            {initials}
+          </span>
+          <span
+            className={`mt-1 block h-px w-5 ${
+              dark ? 'bg-[#B08B52]/45' : 'bg-[#1E1813]/25'
+            }`}
+            aria-hidden="true"
+          />
+        </div>
+      ) : (
+        <div
+          className={`flex size-full flex-col items-center justify-between p-3 text-center ${
+            dark ? 'bg-[#1F1915] text-[#EAE0CC]/75' : 'bg-[#DED0B4] text-[#5A4B3C]'
+          }`}
+        >
+          <span
+            className={`eyebrow-label text-[0.48rem] tracking-[0.2em] ${
               dark ? 'text-[#B08B52]' : 'text-[#64222A]'
             }`}
           >
@@ -58,23 +79,9 @@ export default function ArchivalPortrait({
           </span>
 
           <div className="relative flex flex-col items-center justify-center">
-            <svg
-              viewBox="0 0 120 140"
-              className={`w-24 opacity-25 transition-transform duration-700 group-hover:scale-105 ${
-                dark ? 'text-[#EAE0CC]' : 'text-[#1E1813]'
-              }`}
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.2"
-              aria-hidden="true"
-            >
-              <circle cx="60" cy="44" r="22" />
-              <path d="M18 128c0-28 19-46 42-46s42 18 42 46" />
-              <path d="M60 12v8M12 68h96" opacity="0.4" />
-            </svg>
             <span
-              className={`font-bodoni absolute inset-0 flex items-center justify-center pt-5 text-2xl font-bold italic tracking-tight ${
-                dark ? 'text-[#EAE0CC]/55' : 'text-[#1E1813]/50'
+              className={`font-bodoni text-3xl font-bold italic leading-none tracking-tight ${
+                dark ? 'text-[#E6B24C]/75' : 'text-[#64222A]/80'
               }`}
             >
               {initials}
@@ -82,7 +89,7 @@ export default function ArchivalPortrait({
           </div>
 
           <span
-            className={`font-poppins text-[0.6rem] italic tracking-[0.06em] ${
+            className={`font-poppins text-[0.52rem] italic leading-tight ${
               dark ? 'text-[#EAE0CC]/50' : 'text-[#7C6B57]'
             }`}
           >

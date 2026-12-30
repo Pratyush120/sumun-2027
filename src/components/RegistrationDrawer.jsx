@@ -121,12 +121,13 @@ export default function RegistrationDrawer({ open, onClose }) {
               href={conference.fallbackRegisterUrl}
               target="_blank"
               rel="noopener noreferrer"
+              data-magnetic=""
               className="btn-press btn-press-oxblood"
             >
               Visit sumun.live
               <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
-            <a href={conference.calendarUrl} download className="btn-press">
+            <a href={conference.calendarUrl} download data-magnetic="" className="btn-press">
               <CalendarPlus className="h-3.5 w-3.5" strokeWidth={1.6} />
               Save Dates (.ics)
             </a>

@@ -41,6 +41,7 @@ export default function SponsorsSection({ onScrollTo }) {
 
           <button
             type="button"
+            data-magnetic=""
             onClick={() => onScrollTo('#contact')}
             className="btn-press py-2.5 px-5 text-[0.66rem]"
           >
@@ -126,6 +127,7 @@ export default function SponsorsSection({ onScrollTo }) {
           </div>
           <button
             type="button"
+            data-magnetic=""
             onClick={() => onScrollTo('#contact')}
             className="btn-press btn-press-oxblood py-2.5 px-5 text-[0.64rem]"
           >

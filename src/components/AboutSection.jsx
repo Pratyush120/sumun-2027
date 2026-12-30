@@ -4,7 +4,7 @@ export default function AboutSection() {
   return (
     <section
       id="about"
-      className="paper-patina relative overflow-x-clip bg-[#EAE0CC] text-[#1E1813]"
+      className="paper-patina about-seam-shadow relative z-20 mt-0 overflow-x-clip bg-[#EAE0CC] text-[#1E1813]"
       aria-labelledby="about-heading"
     >
       {/* Bound-volume vertical margin folio */}
@@ -90,12 +90,12 @@ export default function AboutSection() {
             ))}
           </div>
 
-          {/* Right Column: .photo-mount Archival Sepia Plates */}
-          <div className="flex flex-col gap-7 lg:col-span-4">
+          {/* Right Column: .photo-mount Archival Sepia Plates (capped at 320px) */}
+          <div className="flex flex-col items-center gap-7 lg:col-span-4 lg:items-end">
             {aboutData.editorialPhotos.map((photo, idx) => (
-              <figure key={photo.caption} className="group">
+              <figure key={photo.caption} className="group w-full max-w-[320px]">
                 <div className="photo-mount">
-                  <div className="overflow-hidden aspect-[4/3]">
+                  <div className="photo-window aspect-[4/3]">
                     <img
                       src={photo.src}
                       alt={photo.alt}

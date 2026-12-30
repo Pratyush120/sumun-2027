@@ -1,3 +1,48 @@
+// Shared lowercase kebab-case photo map for all 39 unique Secretariat members
+export const secretariatPhotos = {
+  'Abhipsa Mohanty': '/secretariat/abhipsa-mohanty.jpg',
+  'Adarsh Agrawalla': '/secretariat/adarsh-agrawalla.jpg',
+  'Aditi Pandey': '/secretariat/aditi-pandey.jpg',
+  'Adyasha Anuska Sahu': '/secretariat/adyasha-anuska-sahu.jpg',
+  'Adyasha Panda': '/secretariat/adyasha-panda.jpg',
+  'Ajay Sinha': '/secretariat/ajay-sinha.jpg',
+  'Amit Mohanty': '/secretariat/amit-mohanty.jpg',
+  'Anjali Panigrahi': '/secretariat/anjali-panigrahi.jpg',
+  'Anurag Mohanty': '/secretariat/anurag-mohanty.jpg',
+  'Anushka Sahu': '/secretariat/anushka-sahu.jpg',
+  'Archit Pati': '/secretariat/archit-pati.jpg',
+  'Aryaman Das': '/secretariat/aryaman-das.jpg',
+  'Aryan Panda': '/secretariat/aryan-panda.jpg',
+  'Ashutosh Dalai': '/secretariat/ashutosh-dalai.jpg',
+  'CH Tanisha': '/secretariat/ch-tanisha.jpg',
+  'Debanshi Swain': '/secretariat/debanshi-swain.jpg',
+  'Dhanurjaya Jena': '/secretariat/dhanurjaya-jena.jpg',
+  'Digdarshan Mohanty': '/secretariat/digdarshan-mohanty.jpg',
+  'Diptesh Ku. Maharaj': '/secretariat/diptesh-ku-maharaj.jpg',
+  'Mayank Mohapatra': '/secretariat/mayank-mohapatra.jpg',
+  'Muskan Padhiary': '/secretariat/muskan-padhiary.jpg',
+  'Nishan Mishra': '/secretariat/nishan-mishra.jpg',
+  'Nishit Ram': '/secretariat/nishit-ram.jpg',
+  'Pratikshya Paramita': '/secretariat/pratikshya-paramita.jpg',
+  'Pratyush Bebabrata': '/secretariat/pratyush-bebabrata.jpg',
+  'Pratyush Mohanty': '/secretariat/pratyush-mohanty.jpg',
+  'Prishita Sahoo': '/secretariat/prishita-sahoo.jpg',
+  'Priyanshu Das': '/secretariat/priyanshu-das.jpg',
+  'Samparna Routray': '/secretariat/samparna-routray.jpg',
+  'Sanjana Mohanta': '/secretariat/sanjana-mohanta.jpg',
+  'Saphalya Mohanty': '/secretariat/saphalya-mohanty.jpg',
+  'Satyam Pattnaik': '/secretariat/satyam-pattnaik.jpg',
+  'Shreya Sahu': '/secretariat/shreya-sahu.jpg',
+  'Subhendu Gupta': '/secretariat/subhendu-gupta.jpg',
+  'Suvankshya Nayak': '/secretariat/suvankshya-nayak.jpg',
+  'Swoyamshree Mohanty': '/secretariat/swoyamshree-mohanty.jpg',
+  'Tejaswini Dash': '/secretariat/tejaswini-dash.jpg',
+  'Titiksha Sahu': '/secretariat/titiksha-sahu.jpg',
+  Utkarsh: '/secretariat/utkarsh.jpg',
+}
+
+export const getSecretariatPhoto = (name) => secretariatPhotos[name] || null
+
 // ============================================================
 // SUMUN 2027 — Single Source of Truth Data Module
 // Update links, portraits, bios, sponsors, and gallery items here.
@@ -67,59 +112,95 @@ export const desktopNavLinks = [
   { id: 'contact', label: 'Contact' },
 ]
 
-// Section 1 — Hero 4 alternating chapters (verified stills in /public/)
+// Section 1 — Hero 4 crystal-clear chapters with direct routing & committee auto-open
 export const heroChapters = [
   {
     numeral: 'I',
-    name: 'SUMUN 2027',
-    eyebrow: 'Silicon University • Bhubaneswar',
+    railDesktop: 'I · OVERVIEW',
+    railMobile: 'I Home',
+    name: 'Overview',
+    kicker: 'SILICON UNIVERSITY',
+    eyebrow: '9TH EDITION · 29–30 JANUARY 2027 · SILICON UNIVERSITY, ODISHA',
     headlineParts: [
       { text: 'MODEL UNITED', italic: false },
       { text: 'Nations', italic: true },
       { text: '2027', italic: true, year: true },
     ],
-    sub: '9th Edition • 29–30 January 2027. Revolution Through Resolution.',
-    ctaLabel: 'Register Now',
-    ctaAction: { type: 'register' },
+    sub: 'Revolution Through Resolution — two days of global diplomacy, rigorous debate, and community hosted by Silicon Meta Academics Cell.',
+    primaryCta: { label: 'Register Now', action: { type: 'register' } },
+    secondaryLinks: [
+      { label: 'Committees', target: '#committees' },
+      { label: 'Secretariat', target: '#secretariat' },
+    ],
+    microCue: 'Scroll down to explore the journey, or use the tabs below.',
     still: '/hero-poster.jpg',
   },
   {
     numeral: 'II',
-    name: 'The Chambers',
-    eyebrow: 'Five Committees. One Voice.',
+    railDesktop: 'II · COMMITTEES',
+    railMobile: 'II Comms',
+    name: 'Committees',
+    eyebrow: 'FIVE COMMITTEES · FIRST-TIMERS & VETERANS WELCOME',
     headlineParts: [
-      { text: 'THE', italic: false },
-      { text: 'Chambers', italic: true },
+      { text: 'FIVE GLOBAL', italic: false },
+      { text: 'Committees', italic: true },
     ],
-    sub: 'UNGA Plenary • UNCSW • G20 • IRENA • IPC — diplomacy meets rigorous policy.',
-    ctaLabel: 'Explore Committees',
-    ctaAction: { type: 'scroll', target: '#committees' },
+    sub: 'Debate journalism, gender equity, global policy, clean energy, and international economics across five curated chambers.',
+    committeeChips: [
+      { id: 'ipc', label: 'IPC' },
+      { id: 'uncsw', label: 'UNCSW' },
+      { id: 'unga', label: 'UNGA Plenary' },
+      { id: 'irena', label: 'IRENA' },
+      { id: 'g20', label: 'G20' },
+    ],
+    primaryCta: { label: 'Explore All Committees', action: { type: 'scroll', target: '#committees' } },
+    secondaryLinks: [{ label: 'Delegate Kit & Cash Awards', target: '#about' }],
     still: '/chapter-2.jpg',
   },
   {
     numeral: 'III',
-    name: 'The Secretariat',
-    eyebrow: 'Silicon Meta Academics Cell',
+    railDesktop: 'III · SECRETARIAT',
+    railMobile: 'III Team',
+    name: 'Secretariat',
+    eyebrow: 'CORE SECRETARIAT · FINANCE · 7 DEPARTMENTS',
     headlineParts: [
-      { text: 'THE', italic: false },
+      { text: 'MEET THE', italic: false },
       { text: 'Secretariat', italic: true },
     ],
-    sub: 'Two days of dialogue, scrutiny, and lasting community in Bhubaneswar.',
-    ctaLabel: 'Meet the Secretariat',
-    ctaAction: { type: 'scroll', target: '#secretariat' },
+    sub: "Continuing an eight-edition legacy from SITMUN, led by Silicon University's organising officers and Core Secretariat.",
+    metrics: [
+      { value: '39', label: 'Officers' },
+      { value: '7', label: 'Departments' },
+      { value: '9th', label: 'Edition' },
+    ],
+    primaryCta: { label: 'Meet the Secretariat', action: { type: 'scroll', target: '#secretariat' } },
+    secondaryLinks: [
+      { label: "Secretary General's Letter", target: '#message' },
+      { label: 'Executive Board', target: '#executive-board' },
+    ],
     still: '/chapter-3.jpg',
   },
   {
     numeral: 'IV',
-    name: 'Take Your Seat',
-    eyebrow: '29–30 January 2027',
+    railDesktop: 'IV · REGISTER',
+    railMobile: 'IV Register',
+    name: 'Register',
+    eyebrow: 'OPEN TO ALL · NO ELIGIBILITY CONSTRAINTS',
     headlineParts: [
       { text: 'TAKE YOUR', italic: false },
       { text: 'Seat', italic: true },
+      { text: 'IN 2027', italic: false, year: true },
     ],
-    sub: 'Open to all without eligibility constraints. Single ₹1,300 • Double ₹2,600.',
-    ctaLabel: 'View Registration Details',
-    ctaAction: { type: 'register' },
+    sub: 'Includes official Delegate Kit, hospitality (accommodation, meals & local transport), recognition & cash awards, and official certification.',
+    tariffs: [
+      { label: 'Single Delegation', price: '₹1,300' },
+      { label: 'Double Delegation', price: '₹2,600' },
+    ],
+    primaryCta: { label: 'Register as a Delegate', action: { type: 'register' } },
+    secondaryLinks: [
+      { label: 'FAQs & Guidelines', target: '#faq' },
+      { label: 'Contact Secretariat', target: '#contact' },
+    ],
     still: '/chapter-4.jpg',
   },
 ]
@@ -202,10 +283,10 @@ export const secretaryGeneralMessage = {
   ],
   author: 'Adarsh Agrawalla',
   role: 'Secretary General, Silicon University Model United Nations 2027',
-  photo: '', // Drop path e.g. '/team/adarsh-agrawalla.jpg'
+  photo: getSecretariatPhoto('Adarsh Agrawalla'),
 }
 
-// Section 4 — Core Secretariat Testimonials (NO fabricated quotes; replace when finalised)
+// Section 4 — Core Secretariat Testimonials (all 7 real members; NO fabricated quotes)
 export const testimonials = [
   {
     id: 'digdarshan',
@@ -213,7 +294,7 @@ export const testimonials = [
     name: 'Digdarshan Mohanty',
     role: 'Advisor',
     edition: 'SUMUN 2027 • 9th Edition',
-    photo: '', // Drop path e.g. '/team/digdarshan-mohanty.jpg'
+    photo: '/secretariat/digdarshan-mohanty.jpg',
     isPlaceholder: true,
     quote: 'Official statement from the Advisor will be published ahead of the 9th Edition.',
   },
@@ -223,7 +304,7 @@ export const testimonials = [
     name: 'Adarsh Agrawalla',
     role: 'Secretary General',
     edition: 'SUMUN 2027 • 9th Edition',
-    photo: '', // Drop path e.g. '/team/adarsh-agrawalla.jpg'
+    photo: '/secretariat/adarsh-agrawalla.jpg',
     isPlaceholder: true,
     quote: 'Official reflection from the Secretary General will be published shortly.',
   },
@@ -233,19 +314,49 @@ export const testimonials = [
     name: 'Pratyush Mohanty',
     role: 'Deputy Secretary General',
     edition: 'SUMUN 2027 • 9th Edition',
-    photo: '', // Drop path e.g. '/team/pratyush-mohanty.jpg'
+    photo: '/secretariat/pratyush-mohanty.jpg',
     isPlaceholder: true,
     quote: 'Official statement from the Deputy Secretary General will be published shortly.',
   },
   {
-    id: 'core-slot',
+    id: 'nishan',
     roman: 'IV',
-    name: 'Core Secretariat',
-    role: 'Editorial Note',
-    edition: 'Silicon Meta Academics Cell',
-    photo: '',
+    name: 'Nishan Mishra',
+    role: 'Director General',
+    edition: 'SUMUN 2027 • 9th Edition',
+    photo: '/secretariat/nishan-mishra.jpg',
     isPlaceholder: true,
-    quote: 'Additional perspectives from the Core Secretariat will be added as announcements go live.',
+    quote: 'Official statement from the Director General will be published shortly.',
+  },
+  {
+    id: 'abhipsa',
+    roman: 'V',
+    name: "Abhipsa Mohanty",
+    role: "Chargé d'Affaires",
+    edition: 'SUMUN 2027 • 9th Edition',
+    photo: '/secretariat/abhipsa-mohanty.jpg',
+    isPlaceholder: true,
+    quote: "Official statement from the Chargé d'Affaires will be published shortly.",
+  },
+  {
+    id: 'sanjana',
+    roman: 'VI',
+    name: 'Sanjana Mohanta',
+    role: 'Chef des Affaires',
+    edition: 'SUMUN 2027 • 9th Edition',
+    photo: '/secretariat/sanjana-mohanta.jpg',
+    isPlaceholder: true,
+    quote: 'Official statement from the Chef des Affaires will be published shortly.',
+  },
+  {
+    id: 'ch-tanisha',
+    roman: 'VII',
+    name: 'CH Tanisha',
+    role: 'Director, OIOS',
+    edition: 'SUMUN 2027 • 9th Edition',
+    photo: '/secretariat/ch-tanisha.jpg',
+    isPlaceholder: true,
+    quote: 'Official statement from the Director, OIOS will be published shortly.',
   },
 ]
 
@@ -414,8 +525,14 @@ export const executiveBoard = [
   },
 ]
 
-// Section 7 — The Secretariat (Tier 1 confirmed from brochure; Tier 2 ready to populate)
-export const coreSecretariat = [
+// Section 7 — The Secretariat (39 unique members, 45 total role assignments, 7 departments)
+export const secretariatStats = {
+  uniqueMembers: 39,
+  totalRoles: 45,
+  departments: 7,
+}
+
+export const coreSecretariatLead = [
   {
     id: 'digdarshan',
     roman: 'I',
@@ -423,7 +540,7 @@ export const coreSecretariat = [
     role: 'Advisor',
     phone: '+91 8144523394',
     tel: 'tel:+918144523394',
-    photo: '', // e.g. '/team/digdarshan-mohanty.jpg'
+    photo: getSecretariatPhoto('Digdarshan Mohanty'),
   },
   {
     id: 'adarsh',
@@ -432,7 +549,7 @@ export const coreSecretariat = [
     role: 'Secretary General',
     phone: '+91 7848023993',
     tel: 'tel:+917848023993',
-    photo: '', // e.g. '/team/adarsh-agrawalla.jpg'
+    photo: getSecretariatPhoto('Adarsh Agrawalla'),
   },
   {
     id: 'pratyush',
@@ -441,54 +558,146 @@ export const coreSecretariat = [
     role: 'Deputy Secretary General',
     phone: '+91 8144112398',
     tel: 'tel:+918144112398',
-    photo: '', // e.g. '/team/pratyush-mohanty.jpg'
+    photo: getSecretariatPhoto('Pratyush Mohanty'),
   },
 ]
 
-export const secretariatDepartments = [
+// Backwards-compatible alias used by ContactFooterSection
+export const coreSecretariat = coreSecretariatLead
+
+export const coreSecretariatExecutive = [
+  { name: 'Nishan Mishra', role: 'Director General', photo: getSecretariatPhoto('Nishan Mishra') },
+  { name: 'Abhipsa Mohanty', role: "Chargé d'Affaires", photo: getSecretariatPhoto('Abhipsa Mohanty') },
+  { name: 'Sanjana Mohanta', role: 'Chef des Affaires', photo: getSecretariatPhoto('Sanjana Mohanta') },
+  { name: 'CH Tanisha', role: 'Director, OIOS', photo: getSecretariatPhoto('CH Tanisha') },
+]
+
+export const financeOffice = [
+  { name: 'Adyasha Panda', role: 'Auditor', photo: getSecretariatPhoto('Adyasha Panda') },
+  { name: 'Archit Pati', role: 'Associate Auditor', note: 'Also Logistics', photo: getSecretariatPhoto('Archit Pati') },
+]
+
+const rawDepartments = [
   {
-    id: 'delegate-affairs',
-    num: '01',
-    department: 'Delegate Affairs',
-    lead: 'Announcement Pending',
-    members: 'Allotments, country matrices & delegate support desk',
+    roman: 'I',
+    name: 'Design & Tech',
+    usg: [],
+    directors: [
+      { name: 'Shreya Sahu', tag: 'Tech' },
+      { name: 'Anjali Panigrahi', tag: 'Design' },
+    ],
+    deputyDirectors: [
+      { name: 'Pratikshya Paramita', tag: 'Design', note: 'Also Hospitality' },
+      { name: 'Tejaswini Dash', tag: 'Design', note: 'Also Hospitality' },
+      { name: 'Utkarsh', tag: 'Design' },
+      { name: 'Titiksha Sahu', tag: 'Tech', note: 'Also Hospitality' },
+    ],
   },
   {
-    id: 'pr-outreach',
-    num: '02',
-    department: 'Public Relations & Outreach',
-    lead: 'Announcement Pending',
-    members: 'Institutional delegations, media liaison & collaborations',
+    roman: 'II',
+    name: 'Delegate Affairs',
+    usg: [{ name: 'Anushka Sahu' }],
+    directors: [
+      { name: 'Priyanshu Das' },
+      { name: 'Aditi Pandey' },
+    ],
+    deputyDirectors: [
+      { name: 'Dhanurjaya Jena' },
+      { name: 'Adyasha Anuska Sahu' },
+      { name: 'Suvankshya Nayak', note: 'Also Hospitality' },
+      { name: 'Prishita Sahoo', note: 'Also Drafting' },
+    ],
   },
   {
-    id: 'logistics-ops',
-    num: '03',
-    department: 'Logistics & Operations',
-    lead: 'Announcement Pending',
-    members: 'Committee halls, dais setup & conference scheduling',
+    roman: 'III',
+    name: 'PR & Content',
+    usg: [{ name: 'Anurag Mohanty' }],
+    directors: [
+      { name: 'Debanshi Swain', tag: 'PR' },
+      { name: 'Samparna Routray', tag: 'Content' },
+    ],
+    deputyDirectors: [
+      { name: 'Diptesh Ku. Maharaj' },
+      { name: 'Ashutosh Dalai', tag: 'Video · SSMC' },
+      { name: 'Pratyush Bebabrata', tag: 'Video' },
+    ],
   },
   {
-    id: 'design-media',
-    num: '04',
-    department: 'Design & Media',
-    lead: 'Announcement Pending',
-    members: 'Visual identity, editorial press & archival coverage',
+    roman: 'IV',
+    name: 'Sponsorship',
+    usg: [{ name: 'Aryan Panda' }],
+    directors: [{ name: 'Saphalya Mohanty' }],
+    deputyDirectors: [{ name: 'Aryaman Das' }],
   },
   {
-    id: 'finance-sponsorship',
-    num: '05',
-    department: 'Finance & Sponsorship',
-    lead: 'Announcement Pending',
-    members: 'Partner relations, budgeting & awards stewardship',
+    roman: 'V',
+    name: 'Hospitality',
+    usg: [{ name: 'Muskan Padhiary' }],
+    directors: [],
+    deputyDirectors: [
+      { name: 'Pratikshya Paramita', note: 'Also Design & Tech' },
+      { name: 'Suvankshya Nayak', tag: 'EB', note: 'Also Delegate Affairs' },
+      { name: 'Tejaswini Dash', note: 'Also Design & Tech' },
+      { name: 'Titiksha Sahu', note: 'Also Design & Tech' },
+    ],
   },
   {
-    id: 'hospitality',
-    num: '06',
-    department: 'Hospitality',
-    lead: 'Announcement Pending',
-    members: 'Accommodation, catering & local campus transport',
+    roman: 'VI',
+    name: 'Logistics',
+    usg: [{ name: 'Nishit Ram' }],
+    directors: [{ name: 'Amit Mohanty' }],
+    deputyDirectors: [
+      { name: 'Archit Pati', note: 'Also Finance' },
+      { name: 'Satyam Pattnaik' },
+      { name: 'Subhendu Gupta' },
+    ],
+  },
+  {
+    roman: 'VII',
+    name: 'Drafting',
+    usg: [{ name: 'Mayank Mohapatra' }],
+    directors: [
+      { name: 'Swoyamshree Mohanty' },
+      { name: 'Ajay Sinha' },
+    ],
+    deputyDirectors: [{ name: 'Prishita Sahoo', note: 'Also Delegate Affairs' }],
   },
 ]
+
+const withPhoto = (member) => ({ ...member, photo: getSecretariatPhoto(member.name) })
+
+export const secretariatDepartments = rawDepartments.map((dept) => ({
+  ...dept,
+  usg: dept.usg.map(withPhoto),
+  directors: dept.directors.map(withPhoto),
+  deputyDirectors: dept.deputyDirectors.map(withPhoto),
+}))
+
+/** Collects every Secretariat role held by a member (supports dual-role ID modal display). */
+export function getMemberRoles(name) {
+  const roles = []
+  for (const m of coreSecretariatLead) {
+    if (m.name === name) roles.push(`${m.role} · Principal Officers`)
+  }
+  for (const m of coreSecretariatExecutive) {
+    if (m.name === name) roles.push(`${m.role} · Core Secretariat`)
+  }
+  for (const m of financeOffice) {
+    if (m.name === name) roles.push(`${m.role} · Office of Finance`)
+  }
+  for (const dept of secretariatDepartments) {
+    for (const m of dept.usg) {
+      if (m.name === name) roles.push(`USG${m.tag ? ` (${m.tag})` : ''} · ${dept.name}`)
+    }
+    for (const m of dept.directors) {
+      if (m.name === name) roles.push(`Director${m.tag ? ` (${m.tag})` : ''} · ${dept.name}`)
+    }
+    for (const m of dept.deputyDirectors) {
+      if (m.name === name) roles.push(`Deputy Dir.${m.tag ? ` (${m.tag})` : ''} · ${dept.name}`)
+    }
+  }
+  return roles
+}
 
 // Section 8 — Previous Sponsors (NO invented brands; drop SVG/PNG logos in public/sponsors/)
 export const sponsorTiers = [

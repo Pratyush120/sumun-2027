@@ -67,6 +67,8 @@ export default function TestimonialsSection() {
           <div className="flex items-center gap-2">
             <button
               type="button"
+              data-magnetic=""
+              data-cursor="PREV"
               onClick={goPrev}
               className="btn-press py-2 px-4 text-[0.64rem]"
               aria-label="Previous clipping"
@@ -75,6 +77,8 @@ export default function TestimonialsSection() {
             </button>
             <button
               type="button"
+              data-magnetic=""
+              data-cursor="NEXT"
               onClick={goNext}
               className="btn-press py-2 px-4 text-[0.64rem]"
               aria-label="Next clipping"
@@ -88,6 +92,7 @@ export default function TestimonialsSection() {
         <div
           onPointerDown={handlePointerDown}
           onPointerUp={handlePointerUp}
+          data-cursor="DRAG"
           className="rule-double-top rule-double-bottom photo-mount relative mt-10 select-none bg-[#F1E8D4] px-6 py-10 sm:px-12 sm:py-14"
           aria-live="polite"
         >
@@ -126,13 +131,13 @@ export default function TestimonialsSection() {
             </div>
 
             <div className="md:col-span-4 md:justify-self-end">
-              <div className="w-36 sm:w-44">
+              <div className="h-[95px] w-[76px] sm:h-[105px] sm:w-[84px]">
                 <ArchivalPortrait
                   src={current.photo}
                   name={current.name}
                   alt={current.name}
-                  label="Core Secretariat"
-                  aspectClass="aspect-[3/4]"
+                  aspectClass="aspect-[4/5] size-full"
+                  compact
                 />
               </div>
             </div>

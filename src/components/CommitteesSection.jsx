@@ -1,11 +1,17 @@
 import { useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { committees } from '../data/sumunData'
+import TiltPlate from './TiltPlate'
 
-export default function CommitteesSection({ onOpenRegister }) {
-  const [expandedId, setExpandedId] = useState('ipc')
+export default function CommitteesSection({ expandedId, onToggle, onOpenRegister }) {
+  const [localExpanded, setLocalExpanded] = useState('ipc')
+  const activeId = expandedId !== undefined ? expandedId : localExpanded
 
-  const toggle = (id) => setExpandedId((prev) => (prev === id ? null : id))
+  const toggle = (id) => {
+    const next = activeId === id ? null : id
+    if (onToggle) onToggle(next)
+    else setLocalExpanded(next)
+  }
 
   return (
     <section
@@ -52,12 +58,13 @@ export default function CommitteesSection({ onOpenRegister }) {
         {/* Full-Width Stacked Table-of-Chambers Dossier Ledger */}
         <div className="rule-double-top rule-double-bottom mt-10 divide-y divide-[#1E1813]/25 bg-[#EAE0CC]">
           {committees.map((committee) => {
-            const isOpen = expandedId === committee.id
+            const isOpen = activeId === committee.id
 
             return (
               <article key={committee.id} className="transition-colors hover:bg-[#F1E8D4]/75">
                 <button
                   type="button"
+                  data-cursor="OPEN"
                   onClick={() => toggle(committee.id)}
                   aria-expanded={isOpen}
                   aria-controls={`dossier-${committee.id}`}
@@ -85,18 +92,23 @@ export default function CommitteesSection({ onOpenRegister }) {
                   <div className="accordion-inner">
                     <div className="border-t border-[#1E1813]/18 bg-[#F1E8D4] px-5 py-7 sm:px-10 sm:py-9">
                       <div className="grid gap-8 lg:grid-cols-12">
-                        {/* Embossed Committee Acronym Seal */}
+                        {/* Embossed Committee Acronym Seal wrapped in 3D TiltPlate */}
                         <div className="flex items-start gap-4 lg:col-span-3">
-                          <div className="frame-engraved grid h-24 w-24 shrink-0 place-items-center bg-[#EAE0CC] text-center">
-                            <div>
-                              <span className="font-bodoni block text-lg font-bold italic text-[#64222A]">
-                                {committee.roman}
-                              </span>
-                              <span className="font-poppins block text-[0.58rem] font-bold uppercase tracking-[0.16em] text-[#1E1813]">
-                                {committee.abbr}
-                              </span>
+                          <TiltPlate maxTilt={7}>
+                            <div
+                              data-depth-frame=""
+                              className="frame-engraved grid h-24 w-24 shrink-0 place-items-center bg-[#EAE0CC] text-center"
+                            >
+                              <div data-depth-front="">
+                                <span className="font-bodoni block text-lg font-bold italic text-[#64222A]">
+                                  {committee.roman}
+                                </span>
+                                <span className="font-poppins block text-[0.58rem] font-bold uppercase tracking-[0.16em] text-[#1E1813]">
+                                  {committee.abbr}
+                                </span>
+                              </div>
                             </div>
-                          </div>
+                          </TiltPlate>
                         </div>
 
                         <div className="lg:col-span-9">
@@ -141,6 +153,7 @@ export default function CommitteesSection({ onOpenRegister }) {
 
                             <button
                               type="button"
+                              data-magnetic=""
                               onClick={onOpenRegister}
                               className="btn-press btn-press-oxblood ml-auto py-2 px-4 text-[0.62rem]"
                             >

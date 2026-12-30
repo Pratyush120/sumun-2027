@@ -1,10 +1,45 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Check, Instagram, MapPin } from 'lucide-react'
 import { conference, coreSecretariat, sectionIndex } from '../data/sumunData'
+import TiltPlate from './TiltPlate'
 
 export default function ContactFooterSection({ onScrollTo, onOpenRegister }) {
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' })
   const [status, setStatus] = useState(null)
+  const footerRef = useRef(null)
+  const lampRef = useRef(null)
+
+  // Banker's Lamp Spotlight (desktop fine-pointer only; pure radial gradient, zero filter: blur)
+  useEffect(() => {
+    const footer = footerRef.current
+    const lamp = lampRef.current
+    if (!footer || !lamp) return
+
+    const pointerQuery = window.matchMedia('(hover: hover) and (pointer: fine)')
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+    if (!pointerQuery.matches || motionQuery.matches) return
+
+    const onMove = (e) => {
+      const rect = footer.getBoundingClientRect()
+      const x = e.clientX - rect.left
+      const y = e.clientY - rect.top
+      lamp.style.background = `radial-gradient(420px circle at ${x.toFixed(0)}px ${y.toFixed(
+        0
+      )}px, rgba(176, 139, 82, 0.12) 0%, rgba(176, 139, 82, 0.04) 42%, transparent 72%)`
+      lamp.style.opacity = '1'
+    }
+
+    const onLeave = () => {
+      lamp.style.opacity = '0'
+    }
+
+    footer.addEventListener('pointermove', onMove, { passive: true })
+    footer.addEventListener('pointerleave', onLeave)
+    return () => {
+      footer.removeEventListener('pointermove', onMove)
+      footer.removeEventListener('pointerleave', onLeave)
+    }
+  }, [])
 
   const handleSubmit = (e) => {
     e.preventDefault()
@@ -37,11 +72,15 @@ export default function ContactFooterSection({ onScrollTo, onOpenRegister }) {
   return (
     <footer
       id="contact"
+      ref={footerRef}
       className="relative overflow-x-clip bg-[#181310] text-[#EAE0CC]"
       aria-labelledby="contact-heading"
     >
+      {/* Banker's Lamp Spotlight Layer */}
+      <div ref={lampRef} aria-hidden="true" className="bankers-lamp-glow" />
+
       {/* Tarnished Brass Double Top Rule */}
-      <div className="border-t-2 border-[#B08B52]/75">
+      <div className="relative z-10 border-t-2 border-[#B08B52]/75">
         <div className="mt-[3px] border-t border-[#B08B52]/40" />
       </div>
 
@@ -71,39 +110,45 @@ export default function ContactFooterSection({ onScrollTo, onOpenRegister }) {
           </h2>
         </div>
 
-        {/* Vintage Dashed-Perforation Registration Ticket Stub */}
-        <div className="mt-10 border-2 border-dashed border-[#B08B52]/65 bg-[#1F1915] p-6 sm:p-8">
-          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
-            <div>
-              <span className="eyebrow-label block text-[0.58rem] text-[#B08B52]">
-                ADMIT ONE / TWO DELEGATES &bull; {conference.datesShort}
-              </span>
-              <div className="mt-2 flex flex-wrap items-baseline gap-x-6 gap-y-2">
-                <span className="font-playfair text-xl font-bold text-[#F1E8D4]">
-                  SINGLE DELEGATION &middot;{' '}
-                  <em className="font-bodoni italic text-[#B08B52]">{conference.fees.single}</em>
+        {/* Vintage Dashed-Perforation Registration Ticket Stub wrapped in 3D TiltPlate */}
+        <TiltPlate maxTilt={4} dark className="mt-10">
+          <div className="border-2 border-dashed border-[#B08B52]/65 bg-[#1F1915] p-6 sm:p-8">
+            <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+              <div data-depth-frame="">
+                <span className="eyebrow-label block text-[0.58rem] text-[#B08B52]">
+                  ADMIT ONE / TWO DELEGATES &bull; {conference.datesShort}
                 </span>
-                <span className="hidden text-[#B08B52]/50 sm:inline">|</span>
-                <span className="font-playfair text-xl font-bold text-[#F1E8D4]">
-                  DOUBLE DELEGATION &middot;{' '}
-                  <em className="font-bodoni italic text-[#B08B52]">{conference.fees.double}</em>
-                </span>
+                <div className="mt-2 flex flex-wrap items-baseline gap-x-6 gap-y-2">
+                  <span className="font-playfair text-xl font-bold text-[#F1E8D4]">
+                    SINGLE DELEGATION &middot;{' '}
+                    <em className="font-bodoni italic text-[#B08B52]">{conference.fees.single}</em>
+                  </span>
+                  <span className="hidden text-[#B08B52]/50 sm:inline">|</span>
+                  <span className="font-playfair text-xl font-bold text-[#F1E8D4]">
+                    DOUBLE DELEGATION &middot;{' '}
+                    <em className="font-bodoni italic text-[#B08B52]">{conference.fees.double}</em>
+                  </span>
+                </div>
+                <p className="font-poppins mt-1.5 text-xs uppercase tracking-[0.16em] text-[#EAE0CC]/70">
+                  OPEN TO ALL &bull; {conference.venue}
+                </p>
               </div>
-              <p className="font-poppins mt-1.5 text-xs uppercase tracking-[0.16em] text-[#EAE0CC]/70">
-                OPEN TO ALL &bull; {conference.venue}
-              </p>
-            </div>
 
-            <button
-              type="button"
-              onClick={onOpenRegister}
-              className="btn-press btn-press-dark shrink-0"
-            >
-              REGISTER AS A DELEGATE
-              <ArrowUpRight className="h-4 w-4" strokeWidth={1.8} />
-            </button>
+              <div data-depth-front="" className="shrink-0">
+                <button
+                  type="button"
+                  data-magnetic=""
+                  data-cursor="REGISTER"
+                  onClick={onOpenRegister}
+                  className="btn-press btn-press-dark"
+                >
+                  REGISTER AS A DELEGATE
+                  <ArrowUpRight className="h-4 w-4" strokeWidth={1.8} />
+                </button>
+              </div>
+            </div>
           </div>
-        </div>
+        </TiltPlate>
 
         {/* Printed Cable/Telegram Ledger for Secretariat Contacts + Inquiry Form */}
         <div className="mt-14 grid gap-12 lg:grid-cols-12 lg:gap-12">
@@ -128,7 +173,8 @@ export default function ContactFooterSection({ onScrollTo, onOpenRegister }) {
                       />
                       <a
                         href={person.tel}
-                        className="mt-1 w-full font-poppins text-sm font-medium tracking-[0.06em] text-[#EAE0CC] transition-colors hover:text-[#B08B52] sm:mt-0 sm:ml-2 sm:w-auto"
+                        data-cursor="CALL"
+                        className="mt-1 whitespace-nowrap font-poppins text-sm font-medium tracking-[0.06em] text-[#EAE0CC] transition-colors hover:text-[#B08B52] sm:mt-0 sm:ml-2"
                       >
                         {person.phone}
                       </a>
@@ -155,6 +201,7 @@ export default function ContactFooterSection({ onScrollTo, onOpenRegister }) {
                 href={conference.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-magnetic=""
                 className="btn-press btn-press-dark mt-2 py-2 px-4 text-[0.64rem]"
               >
                 <Instagram className="h-3.5 w-3.5" strokeWidth={1.7} />
@@ -231,7 +278,7 @@ export default function ContactFooterSection({ onScrollTo, onOpenRegister }) {
             </label>
 
             <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-              <button type="submit" className="btn-press btn-press-dark">
+              <button type="submit" data-magnetic="" data-cursor="SIGN" className="btn-press btn-press-dark">
                 DISPATCH MESSAGE
                 <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.8} />
               </button>
@@ -267,6 +314,7 @@ export default function ContactFooterSection({ onScrollTo, onOpenRegister }) {
           </div>
 
           <div
+            data-watermark=""
             aria-hidden="true"
             className="font-bodoni mt-10 select-none overflow-hidden text-center text-[clamp(3.2rem,14.5vw,13.5rem)] font-bold italic leading-[0.82] tracking-[-0.04em] text-[#EAE0CC]/[0.06]"
           >

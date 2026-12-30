@@ -24,9 +24,10 @@ export default function Navbar({ activeSection, navTheme, onNavigate, onOpenRegi
   return (
     <>
       <header
-        className="site-nav fixed inset-x-0 top-0 z-30 flex items-center justify-between gap-3"
+        className="site-nav fixed inset-x-0 top-0 z-30 h-[56px] lg:h-[64px] px-4 sm:px-6 lg:px-10"
         data-theme={navTheme}
       >
+        <div className="mx-auto flex h-full max-w-[1680px] items-center justify-between gap-3 whitespace-nowrap">
         {/* Left Masthead */}
         <button
           type="button"
@@ -93,6 +94,8 @@ export default function Navbar({ activeSection, navTheme, onNavigate, onOpenRegi
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <button
             type="button"
+            data-magnetic=""
+            data-cursor="REGISTER"
             onClick={onOpenRegister}
             className={`btn-press py-2 px-3 text-[0.64rem] sm:py-2.5 sm:px-4 sm:text-[0.68rem] ${
               isLightNav ? '' : 'btn-press-dark'
@@ -115,6 +118,7 @@ export default function Navbar({ activeSection, navTheme, onNavigate, onOpenRegi
           >
             <Menu className="h-4 w-4" strokeWidth={1.6} />
           </button>
+        </div>
         </div>
       </header>
 

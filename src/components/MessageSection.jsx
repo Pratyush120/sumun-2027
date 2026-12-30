@@ -19,12 +19,13 @@ export default function MessageSection() {
         className="relative z-10 py-16 sm:py-24 lg:py-28"
         style={{ paddingInline: 'var(--gutter)' }}
       >
-        {/* Cotton Letterhead Sheet resting inside .frame-engraved over desk parchment */}
-        <div className="frame-engraved relative mx-auto max-w-5xl bg-[#F1E8D4] p-6 sm:p-12 lg:p-16">
-          {/* Angled Oxblood Official Seal Stamp overlapping top-right */}
+        {/* Cotton Letterhead Sheet with 3D hinged desk unfold */}
+        <div className="letterhead-perspective">
+        <div className="letterhead-hinge frame-engraved relative mx-auto max-w-5xl bg-[#F1E8D4] p-6 sm:p-12 lg:p-16">
+          {/* Angled Oxblood Official Seal Stamp overlapping top-right (counter-parallax) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute top-5 right-5 z-10 hidden rotate-[6deg] opacity-80 sm:block"
+            className="stamp-seal pointer-events-none absolute top-5 right-5 z-10 hidden rotate-[6deg] opacity-85 sm:block"
           >
             <div className="grid h-24 w-24 place-items-center rounded-full border-2 border-[#64222A] p-1 text-center text-[#64222A]">
               <div className="flex size-full flex-col items-center justify-center rounded-full border border-dashed border-[#64222A]/75 px-1">
@@ -58,7 +59,7 @@ export default function MessageSection() {
           {/* Letter Body + Portrait Dispatch Column */}
           <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-12">
             {/* Oxblood 1px vertical margin rule */}
-            <div className="border-l border-[#64222A]/65 pl-5 sm:pl-8 lg:col-span-8">
+            <div data-cursor="READ" className="border-l border-[#64222A]/65 pl-5 sm:pl-8 lg:col-span-8">
               <div className="space-y-5" data-reveal="fade">
                 {paragraphs.map((para, idx) => (
                   <p
@@ -75,28 +76,31 @@ export default function MessageSection() {
 
             {/* Cabinet-Card Portrait & Italic Signature */}
             <div className="flex flex-col justify-between lg:col-span-4">
-              <div className="max-w-[15rem]">
-                <ArchivalPortrait
-                  src={photo}
-                  name={author}
-                  alt={`${author} — ${role}`}
-                  label="Official portrait"
-                  aspectClass="aspect-[3/4]"
-                />
-                <div className="mt-4 border-t border-[#1E1813]/30 pt-3">
-                  <span className="eyebrow-label block text-[0.56rem] text-[#8F6C3A]">
+              <div className="flex items-start gap-4">
+                <div className="h-[95px] w-[76px] shrink-0 sm:h-[105px] sm:w-[84px]">
+                  <ArchivalPortrait
+                    src={photo}
+                    name={author}
+                    alt={`${author} — ${role}`}
+                    aspectClass="aspect-[4/5] size-full"
+                    compact
+                  />
+                </div>
+                <div className="border-t border-[#1E1813]/30 pt-2">
+                  <span className="eyebrow-label block text-[0.54rem] text-[#8F6C3A]">
                     Signed &amp; Sealed
                   </span>
-                  <p className="font-playfair mt-1 text-xl font-bold italic text-[#1E1813]">
+                  <p className="font-playfair mt-0.5 text-lg font-bold italic text-[#1E1813]">
                     {author}
                   </p>
-                  <p className="font-poppins mt-0.5 text-[0.72rem] italic leading-relaxed text-[#5A4B3C]">
+                  <p className="font-poppins mt-0.5 text-[0.7rem] italic leading-snug text-[#5A4B3C]">
                     {role}
                   </p>
                 </div>
               </div>
             </div>
           </div>
+        </div>
         </div>
       </div>
     </section>

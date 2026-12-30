@@ -102,20 +102,21 @@ a[href] {
   }
 }
 
-.global-grain {
-  position: fixed;
+.editorial-grain-scope::after {
+  content: '';
+  position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: 40;
+  z-index: 4;
   background-image: url('/grain.svg');
   background-repeat: repeat;
-  opacity: 0.048;
+  opacity: 0.042;
   mix-blend-mode: multiply;
 }
 
 @media (max-width: 768px) {
-  .global-grain {
-    opacity: 0.032;
+  .editorial-grain-scope::after {
+    opacity: 0.028;
     mix-blend-mode: normal;
   }
 }
@@ -204,12 +205,12 @@ a[href] {
 }
 
 .archival-photo {
-  filter: sepia(0.28) contrast(1.06) brightness(0.95);
-  transition: filter 0.65s var(--bezier-editorial), transform 0.8s var(--bezier-editorial);
+  filter: sepia(0.14) contrast(1.03) brightness(0.98);
+  transition: filter 0.5s var(--bezier-editorial), transform 0.7s var(--bezier-editorial);
 }
 .group:hover .archival-photo,
 .archival-photo:hover {
-  filter: sepia(0.06) contrast(1.03) brightness(1);
+  filter: sepia(0) contrast(1.02) brightness(1);
 }
 
 /* Dotted Ledger Leader */
@@ -377,14 +378,12 @@ a[href] {
    TOP NAVBAR (Broadsheet Running Header — Zero Frosted Glass)
    ============================================================ */
 .site-nav {
-  height: var(--nav-height);
-  padding-inline: var(--gutter);
   transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 .site-nav[data-theme="hero"] {
-  background: rgba(24, 19, 16, 0.86);
-  color: var(--paper-aged);
-  border-bottom: 1px solid rgba(176, 139, 82, 0.55);
+  background: rgba(20, 16, 13, 0.8);
+  color: #FBF6EA;
+  border-bottom: 1px solid rgba(230, 178, 76, 0.35);
 }
 .site-nav[data-theme="paper"] {
   background: var(--paper-aged);
@@ -435,373 +434,247 @@ a[href] {
 }
 
 /* ============================================================
-   SECTION 1 — PINNED HERO & 35MM SUNSET ATMOSPHERE
+   SECTION 1 — CRYSTAL-CLEAR 5-PLANE 3D HERO (KODACHROME GRADE)
    ============================================================ */
 .hero-track {
   position: relative;
   width: 100%;
   overflow-x: clip;
 }
+
 .hero-stage {
   position: relative;
   width: 100%;
   height: 100svh;
   min-height: 100dvh;
-  background-color: var(--night-espresso);
-  color: var(--paper-aged);
+  background-color: #14100D;
+  color: #FBF6EA;
   overflow: hidden;
   isolation: isolate;
+  perspective: 1400px;
+  transform-style: preserve-3d;
+  --hero-dolly-scale: 1.07;
+  --hero-dial-rot: 0deg;
+  --hero-progress: 0;
 }
 
-.hero-celluloid {
-  filter: sepia(0.18) contrast(1.06) brightness(0.96);
+/* PLANE 0 — Back Video Stage (translateZ -40px, scroll-dolly zoom 1.07 -> 1.15) */
+.hero-plane-media {
+  z-index: 0;
+  transform: translateZ(-40px);
+  will-change: transform;
+}
+
+.hero-dolly-wrap {
+  transform: scale(var(--hero-dolly-scale, 1.07)) translate3d(0, 0, 0);
+  transform-origin: center center;
+  will-change: transform;
+}
+
+/* Crisp 35mm Kodachrome high-contrast grading — ZERO sepia, ZERO haze */
+.hero-kodachrome {
+  filter: contrast(1.12) saturate(1.26) brightness(1.03);
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
 }
 
 .stage-still {
   opacity: 0;
-  transform: scale(1.04);
-  transition: opacity 0.7s cubic-bezier(0.22, 0.61, 0.36, 1), transform 5.5s cubic-bezier(0.22, 0.61, 0.36, 1);
-  will-change: opacity, transform;
+  transition: opacity 0.65s cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: opacity;
 }
 .stage-still[data-active="true"] {
   opacity: 1;
-  transform: scale(1);
 }
 
-/* Scroll-linked Sunset Atmosphere */
-.sunset-atmosphere {
+/* PLANE 1 — Sky-only saturated Sunset Atmosphere (ZERO center blur blob) */
+.hero-plane-sky {
   z-index: 2;
-  --sky-top: rgba(242, 236, 224, 0.24);
-  --sky-mid: rgba(228, 214, 190, 0.14);
-  --bloom-rgb: 255, 246, 226;
-  --bloom-opacity: 0.28;
-  --bloom-x: 60%;
-  --bloom-y: 14%;
-  --bloom-scale: 1;
-  --ember-opacity: 0;
-  --tint-side: rgba(18, 16, 12, 0);
-  overflow: hidden;
-}
-.sunset-wash {
-  background:
-    linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 36%, transparent 64%),
-    radial-gradient(ellipse 90% 60% at 50% 0%, var(--tint-side) 0%, transparent 72%);
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 44%, rgba(0, 0, 0, 0.28) 62%, transparent 76%);
-  mask-image: linear-gradient(180deg, #000 0%, #000 44%, rgba(0, 0, 0, 0.28) 62%, transparent 76%);
-  mix-blend-mode: soft-light;
-}
-.sunset-sun-orb {
-  width: clamp(18rem, 42vw, 42rem);
-  aspect-ratio: 1;
-  left: var(--bloom-x);
-  top: var(--bloom-y);
-  transform: translate3d(-50%, -50%, 0) scale(var(--bloom-scale));
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(var(--bloom-rgb), 0.78) 0%,
-    rgba(var(--bloom-rgb), 0.4) 26%,
-    rgba(var(--bloom-rgb), 0.14) 50%,
-    transparent 72%
-  );
-  filter: blur(28px);
-  opacity: var(--bloom-opacity);
-  mix-blend-mode: screen;
-  will-change: transform, opacity;
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 62%, transparent 94%);
-  mask-image: linear-gradient(180deg, #000 0%, #000 62%, transparent 94%);
-}
-.sunset-ember {
-  top: 26%;
-  height: 36%;
-  background: radial-gradient(
-    ellipse 62% 50% at 50% 72%,
-    rgba(218, 108, 56, 0.58) 0%,
-    rgba(182, 78, 42, 0.2) 48%,
-    transparent 76%
-  );
-  filter: blur(22px);
-  opacity: var(--ember-opacity);
-  mix-blend-mode: screen;
-  will-change: opacity;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 45%, #000 72%, transparent 96%);
-  mask-image: linear-gradient(180deg, transparent 0%, #000 45%, #000 72%, transparent 96%);
-}
-
-@media (max-width: 768px) {
-  .sunset-wash {
-    mix-blend-mode: normal;
-  }
-  .sunset-sun-orb {
-    width: clamp(16rem, 68vw, 24rem);
-    filter: none;
-    mix-blend-mode: normal;
-    background: radial-gradient(
-      circle,
-      rgba(var(--bloom-rgb), 0.62) 0%,
-      rgba(var(--bloom-rgb), 0.34) 24%,
-      rgba(var(--bloom-rgb), 0.14) 48%,
-      transparent 72%
-    );
-  }
-  .sunset-ember {
-    filter: none;
-    mix-blend-mode: normal;
-    background: radial-gradient(
-      ellipse 78% 54% at 50% 72%,
-      rgba(218, 108, 56, 0.44) 0%,
-      rgba(182, 78, 42, 0.16) 46%,
-      transparent 72%
-    );
-  }
-}
-
-/* Directional reading scrims */
-.hero-shading {
-  z-index: 3;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 70% 72% at 50% 54%, transparent 38%, rgba(24, 19, 16, 0.38) 100%),
-    linear-gradient(0deg, rgba(24, 19, 16, 0.88) 0%, rgba(24, 19, 16, 0.4) 14%, transparent 28%);
-}
-.hero-shading::before,
-.hero-shading::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(24, 19, 16, 0.84) 0%,
-    rgba(24, 19, 16, 0.62) 24%,
-    rgba(24, 19, 16, 0.25) 40%,
-    transparent 55%
-  );
-  transition: opacity 0.65s ease;
-}
-.hero-shading::after {
-  transform: scaleX(-1);
-  opacity: 0;
-}
-[data-side="right"] .hero-shading::after { opacity: 1; }
-[data-side="right"] .hero-shading::before { opacity: 0; }
-
-/* Hero Chapters */
-.hero-chapter {
-  z-index: 6;
-  --direction: -1;
-  left: var(--gutter);
-  width: min(41%, 38rem);
-  top: calc(50% + var(--nav-height) * 0.22);
-  transform: translate3d(calc(18px * var(--direction)), calc(-47% + var(--headline-drift)), 0);
-  visibility: hidden;
-  opacity: 0;
-  transition: opacity 0.26s ease, transform 0.48s ease, visibility 0s 0.48s;
-}
-.hero-chapter[data-chapter="1"],
-.hero-chapter[data-chapter="3"] {
-  --direction: 1;
-  left: auto;
-  right: var(--gutter);
-  text-align: right;
-}
-.hero-chapter[data-active="true"] {
-  opacity: 1;
-  visibility: visible;
-  transform: translate3d(0, calc(-50% + var(--headline-drift)), 0);
-  transition: opacity 0.52s 0.1s ease, transform 0.72s var(--bezier-editorial) 0.06s, visibility 0s;
-}
-
-.hero-numeral {
-  position: absolute;
-  top: calc(-0.62 * clamp(5.2rem, 11vw, 10.5rem));
-  left: -0.05em;
-  font-size: clamp(5.2rem, 11vw, 10.5rem);
-  line-height: 0.82;
-  letter-spacing: -0.04em;
-  color: rgba(234, 224, 204, 0.14);
-  pointer-events: none;
-  user-select: none;
-  z-index: -1;
-  transform: translate3d(0, var(--numeral-drift), 0);
+  transform: translateZ(0px);
   will-change: transform;
 }
-.hero-chapter[data-chapter="1"] .hero-numeral,
-.hero-chapter[data-chapter="3"] .hero-numeral {
-  left: auto;
-  right: -0.03em;
+
+.sunset-atmosphere {
+  --sky-top: rgba(255, 224, 148, 0.16);
+  --sky-mid: rgba(255, 232, 174, 0.08);
+  --rim-color: rgba(245, 185, 66, 0.22);
+  --edge-color: rgba(20, 14, 10, 0.06);
 }
 
-.hero-eyebrow {
-  gap: 0.85rem;
-  font-size: clamp(0.62rem, 0.78vw, 0.8rem);
-  letter-spacing: 0.2em;
-  text-shadow: 0 1px 10px rgba(24, 19, 16, 0.7);
-}
-.hero-eyebrow::before {
-  content: '';
-  width: clamp(1.75rem, 3.2vw, 3.4rem);
-  height: 1px;
-  background: var(--brass-light);
-  flex-shrink: 0;
-}
-.hero-chapter[data-chapter="1"] .hero-eyebrow,
-.hero-chapter[data-chapter="3"] .hero-eyebrow {
-  flex-direction: row-reverse;
+.sunset-sky-band {
+  background: linear-gradient(
+    180deg,
+    var(--sky-top) 0%,
+    var(--sky-mid) 52%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 45%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 45%, transparent 100%);
 }
 
-.hero-headline {
-  margin: clamp(0.85rem, 2.2svh, 1.65rem) 0;
-  font-size: min(4.35vw, 7.8svh);
-  line-height: 0.96;
-  letter-spacing: -0.025em;
-  text-shadow: 0 2px 16px rgba(24, 19, 16, 0.48);
-}
-.hero-chapter[data-chapter="1"] .hero-headline,
-.hero-chapter[data-chapter="2"] .hero-headline,
-.hero-chapter[data-chapter="3"] .hero-headline {
-  font-size: min(4.9vw, 9svh);
-}
-.hero-headline-line {
-  overflow: hidden;
-  display: block;
-  padding: 0.06em 0.16em 0.06em 0.04em;
-  margin: -0.06em -0.16em -0.06em -0.04em;
-}
-.hero-headline-inner {
-  display: block;
-  transform: translate3d(0, 108%, 0);
-  opacity: 0;
-  transition: transform 0.42s cubic-bezier(0.55, 0, 0.85, 0.3), opacity 0.28s ease;
-  will-change: transform, opacity;
-}
-.hero-chapter[data-active="true"] .hero-headline-inner {
-  transform: translate3d(0, 0, 0);
-  opacity: 1;
-  transition:
-    transform 0.72s var(--bezier-editorial) calc(0.08s + var(--line-index, 0) * 0.07s),
-    opacity 0.5s ease calc(0.08s + var(--line-index, 0) * 0.07s);
+/* Razor-thin horizon sun rim tucked at top sky line */
+.sunset-horizon-rim {
+  background: radial-gradient(
+    ellipse 72% 48% at 50% 0%,
+    var(--rim-color) 0%,
+    transparent 74%
+  );
 }
 
-.hero-copy {
-  font-size: clamp(0.88rem, 1vw, 1.08rem);
-  line-height: 1.65;
-  max-width: 28rem;
-  text-shadow: 0 1px 10px rgba(24, 19, 16, 0.72);
-}
-.hero-chapter[data-chapter="1"] .hero-copy,
-.hero-chapter[data-chapter="3"] .hero-copy {
-  margin-left: auto;
+/* Outer side margins only — leaves center 40-65% sedan & road wide open */
+.sunset-edge-vignette {
+  background:
+    linear-gradient(90deg, var(--edge-color) 0%, transparent 24%, transparent 76%, var(--edge-color) 100%),
+    linear-gradient(0deg, rgba(20, 16, 13, 0.58) 0%, transparent 20%);
 }
 
-.hero-chrome {
-  padding: 0 var(--gutter) max(var(--hero-bottom), env(safe-area-inset-bottom));
-}
-
-/* Sharp brass-ruled folio index tabs */
-.chapter-tab {
-  position: relative;
-  min-width: 34px;
-  height: 32px;
-  padding-inline: 0.45rem;
-  display: inline-grid;
-  place-items: center;
-  border: 1px solid rgba(234, 224, 204, 0.45);
-  background: rgba(24, 19, 16, 0.68);
-  color: var(--paper-aged);
-  font-family: var(--font-bodoni);
-  font-weight: 700;
-  font-size: 0.88rem;
-  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
-}
-.chapter-tab[aria-current="step"] {
-  background: var(--paper-aged);
-  color: var(--ink-press);
-  border-color: var(--paper-aged);
-}
-.chapter-tab[aria-current="step"]::after {
-  content: '';
-  position: absolute;
-  inset: -4px;
-  border: 1px solid var(--brass-light);
+/* Tight directional edge scrim hugging ONLY the active text side */
+.hero-edge-scrim {
+  z-index: 4;
   pointer-events: none;
 }
+.hero-edge-scrim::before,
+.hero-edge-scrim::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 46%;
+  pointer-events: none;
+  transition: opacity 0.55s ease;
+}
+.hero-edge-scrim::before {
+  left: 0;
+  background: linear-gradient(
+    to right,
+    rgba(16, 12, 10, 0.82) 0%,
+    rgba(16, 12, 10, 0.44) 58%,
+    transparent 100%
+  );
+  opacity: 1;
+}
+.hero-edge-scrim::after {
+  right: 0;
+  background: linear-gradient(
+    to left,
+    rgba(16, 12, 10, 0.82) 0%,
+    rgba(16, 12, 10, 0.44) 58%,
+    transparent 100%
+  );
+  opacity: 0;
+}
+[data-side="right"] .hero-edge-scrim::before { opacity: 0; }
+[data-side="right"] .hero-edge-scrim::after { opacity: 1; }
 
-/* Vintage pocket-watch compass reticle */
-.edition-ring {
-  width: clamp(4.2rem, 5.4vw, 5.3rem);
-  aspect-ratio: 1;
-  border-radius: 9999px;
-  background: rgba(24, 19, 16, 0.68);
+/* PLANE 2 — Floating Brass Viewfinder Frame (translateZ 26px) */
+.hero-plane-frame {
+  transform: translateZ(26px);
+  will-change: transform;
 }
 
-@media (max-width: 900px), (max-aspect-ratio: 11/10) {
-  .hero-stage > :is(video, .still-stack) img,
-  .hero-stage > video {
-    object-position: 48.5% center;
-  }
-  .hero-shading {
-    background: linear-gradient(
-      180deg,
-      rgba(24, 19, 16, 0.84) 0%,
-      rgba(24, 19, 16, 0.66) 30%,
-      rgba(24, 19, 16, 0.3) 46%,
-      transparent 60%,
-      transparent 72%,
-      rgba(24, 19, 16, 0.9) 100%
-    );
-  }
-  .hero-shading::before,
-  .hero-shading::after {
+/* Clean seamless #hero -> #about edge (zero negative overlap) */
+.about-seam-shadow {
+  box-shadow: 0 -12px 28px rgba(18, 12, 10, 0.28);
+}
+
+/* Desktop 3-column chapter plaque transitions (safe rotateX/Y inside grid cell, zero translateZ overflow) */
+.hero-grid-plaque {
+  transform-origin: center center;
+  transform: translate3d(0, 14px, 0) rotateX(-5deg);
+  transition: opacity 0.42s ease, transform 0.58s var(--bezier-editorial), visibility 0s 0.42s;
+  will-change: transform, opacity;
+}
+.hero-grid-plaque[data-active="true"] {
+  transform: translate3d(0, 0, 0) rotateX(0deg);
+  transition: opacity 0.48s 0.06s ease, transform 0.62s var(--bezier-editorial) 0.04s, visibility 0s;
+}
+
+/* Vivid Gold Engraved Primary CTA (#E6B24C fill, #181310 bold text, sharp 0px) */
+.hero-cta-gold {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border-radius: 0;
+  border: 1px solid #E6B24C;
+  background-color: #E6B24C;
+  color: #181310;
+  font-family: var(--font-poppins);
+  font-weight: 700;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+}
+.hero-cta-gold::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 1px solid currentColor;
+  opacity: 0.32;
+  pointer-events: none;
+}
+.hero-cta-gold:hover {
+  background-color: #FBF6EA;
+  border-color: #FBF6EA;
+  color: #181310;
+}
+
+/* Chapter II: Sharp Brass-Framed Committee Jump Chips */
+.hero-chip {
+  border-radius: 0;
+  border: 1px solid rgba(230, 178, 76, 0.65);
+  background: rgba(20, 16, 13, 0.78);
+  color: #FBF6EA;
+  font-family: var(--font-poppins);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.hero-chip:hover {
+  background: #E6B24C;
+  border-color: #E6B24C;
+  color: #181310;
+}
+
+/* Mobile continuous top progress line on dock */
+.hero-rail-progress-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 2px;
+  pointer-events: none;
+  overflow: hidden;
+}
+.hero-rail-progress-fill {
+  height: 100%;
+  width: 100%;
+  background: #E6B24C;
+  transform-origin: left center;
+  transform: scaleX(var(--hero-progress, 0));
+  will-change: transform;
+}
+
+.hero-dial-ticks {
+  transform: rotate(var(--hero-dial-rot, 0deg));
+  transform-origin: center center;
+  will-change: transform;
+}
+
+/* Hide side-only desktop scrim on mobile/tablet where unified bottom scrim handles legibility */
+@media (max-width: 1023px) {
+  .hero-edge-scrim {
     display: none;
   }
-  .hero-chapter,
-  .hero-chapter[data-chapter="1"],
-  .hero-chapter[data-chapter="3"],
-  .hero-chapter[data-active="true"] {
-    left: var(--gutter);
-    right: var(--gutter);
-    width: auto;
-    max-width: none;
-    text-align: left;
-    top: calc(var(--nav-height) + 4.2svh);
-    transform: translate3d(0, calc(var(--headline-drift) * 0.35), 0);
-  }
-  .hero-chapter[data-chapter="1"] .hero-eyebrow,
-  .hero-chapter[data-chapter="3"] .hero-eyebrow {
-    flex-direction: row;
-  }
-  .hero-chapter[data-chapter="1"] .hero-copy,
-  .hero-chapter[data-chapter="3"] .hero-copy {
-    margin-left: 0;
-  }
-  .hero-chapter[data-chapter="1"] .hero-numeral,
-  .hero-chapter[data-chapter="3"] .hero-numeral {
-    left: -0.04em;
-    right: auto;
-  }
-  .hero-numeral {
-    font-size: clamp(3.3rem, 15vw, 4.6rem);
-    top: -0.26em;
-  }
-  .hero-headline,
-  .hero-chapter[data-chapter="1"] .hero-headline,
-  .hero-chapter[data-chapter="2"] .hero-headline,
-  .hero-chapter[data-chapter="3"] .hero-headline {
-    font-size: min(9.2vw, 5.2svh);
-    margin-block: 1.2svh;
-  }
-  .hero-copy {
-    font-size: clamp(0.84rem, 1.8svh, 0.98rem);
-    line-height: 1.5;
-    max-width: 24rem;
-  }
-  .chapter-tab {
-    min-width: 30px;
-    height: 28px;
-    font-size: 0.8rem;
-  }
-  .edition-ring {
-    width: 3.5rem;
+  .hero-plane-media img,
+  .hero-plane-media video {
+    object-position: 48.5% center;
   }
 }
 
@@ -883,4 +756,359 @@ html {
 }
 html::-webkit-scrollbar {
   display: none;
+}
+
+/* ============================================================
+   3D TILT PLATE, LAYERED DEPTH & ARCHIVAL CURSOR SYSTEM
+   ============================================================ */
+.tilt-plate-root {
+  position: relative;
+  perspective: 1100px;
+}
+
+.tilt-plate-shadow {
+  position: absolute;
+  inset: 8px 6px -6px 6px;
+  background: rgba(58, 43, 28, 0.24);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform, opacity;
+}
+.tilt-plate-shadow.is-dark {
+  background: rgba(10, 7, 5, 0.58);
+}
+
+.tilt-plate-inner {
+  position: relative;
+  z-index: 1;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.tilt-plate-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 20;
+  transform: translateZ(34px);
+}
+
+/* Layered Z-depth slots inside TiltPlate */
+.tilt-plate-inner [data-depth-bg] {
+  transform: translateZ(0px);
+}
+.tilt-plate-inner [data-depth-frame] {
+  transform: translateZ(18px);
+}
+.tilt-plate-inner [data-depth-front] {
+  transform: translateZ(32px);
+}
+
+/* Wax seal / official rubber stamp embossed float */
+.stamp-seal {
+  filter: drop-shadow(0 4px 6px rgba(30, 24, 19, 0.18));
+  will-change: transform;
+}
+
+/* Counter-parallax photo window */
+.photo-window {
+  overflow: hidden;
+  position: relative;
+}
+.photo-window > img,
+.photo-window .archival-photo {
+  will-change: transform;
+}
+
+/* Heavy-sheet overlap shadow on Section 2 (#about) sliding over Hero */
+.heavy-sheet-overlap {
+  box-shadow: 0 -18px 40px -12px rgba(24, 19, 16, 0.38);
+}
+
+/* Hinged 3D letterhead wrapper */
+.letterhead-perspective {
+  perspective: 1200px;
+}
+.letterhead-hinge {
+  transform-origin: top center;
+  will-change: transform;
+}
+
+/* Banker's lamp radial glow inside dark espresso footer (#contact) */
+.bankers-lamp-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+/* ============================================================
+   DIPLOMATIC PASSPORT (LAISSEZ-PASSER) CURSOR SYSTEM
+   ============================================================ */
+html.passport-cursor-active,
+html.passport-cursor-active body,
+html.passport-cursor-active a,
+html.passport-cursor-active button,
+html.passport-cursor-active [role="tab"],
+html.passport-cursor-active [data-cursor] {
+  cursor: none !important;
+}
+html.passport-cursor-active input,
+html.passport-cursor-active textarea,
+html.passport-cursor-active select,
+html.passport-cursor-active [contenteditable="true"],
+html.passport-cursor-active a[data-native-cursor] {
+  cursor: auto !important;
+}
+html.passport-cursor-active input,
+html.passport-cursor-active textarea,
+html.passport-cursor-active [contenteditable="true"] {
+  cursor: text !important;
+}
+
+/* Pinpoint 7px diamond nib at exact (x, y) */
+.passport-nib {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  background-color: #64222A;
+  border: 1px solid #F1E8D4;
+  will-change: transform, opacity;
+}
+.passport-nib[data-dark="true"] {
+  background-color: #E6B24C;
+  border-color: #181310;
+}
+
+/* Lagged 30x42px mini passport booklet in 3D perspective */
+.passport-booklet-wrap {
+  position: fixed;
+  top: 0;
+  left: 0;
+  perspective: 320px;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+.passport-booklet-inner {
+  position: relative;
+  width: 30px;
+  height: 42px;
+  transform-style: preserve-3d;
+  box-shadow: 0 8px 18px rgba(18, 12, 10, 0.34);
+  border-radius: 2px 0 0 2px;
+  will-change: transform;
+}
+.passport-booklet-inner[data-dark="true"] {
+  outline: 1px solid rgba(230, 178, 76, 0.65);
+  outline-offset: -1px;
+}
+
+/* Inner Aged Cotton Visa Spread */
+.passport-visa-page {
+  position: absolute;
+  inset: 0;
+  background-color: #F1E8D4;
+  border: 1px solid #8F6C3A;
+  border-radius: 2px 0 0 2px;
+  padding: 2px;
+  display: flex;
+}
+.passport-visa-border {
+  width: 100%;
+  height: 100%;
+  border: 1px dotted rgba(100, 34, 42, 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3px 1px;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 4px,
+    rgba(143, 108, 58, 0.12) 4px,
+    rgba(143, 108, 58, 0.12) 5px
+  );
+}
+.passport-visa-micro {
+  font-family: var(--font-poppins);
+  font-size: 4.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #8F6C3A;
+  line-height: 1;
+}
+.passport-visa-action {
+  font-family: var(--font-poppins);
+  font-size: 5.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #64222A;
+  line-height: 1.05;
+  text-align: center;
+  padding-inline: 1px;
+  word-break: break-word;
+}
+.passport-visa-lines {
+  width: 18px;
+  height: 1px;
+  background: rgba(100, 34, 42, 0.4);
+}
+
+/* Oxblood Leather Front Cover (hinges around left spine fold) */
+.passport-cover {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      135deg,
+      rgba(255, 232, 174, 0.04) 0px,
+      rgba(255, 232, 174, 0.04) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    #64222A;
+  border-radius: 2px 0 0 2px;
+  transform-origin: left center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.passport-spine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  background: #48151B;
+  border-right: 1px dashed rgba(230, 178, 76, 0.4);
+}
+
+.passport-cover-frame {
+  position: absolute;
+  inset: 2.5px 2.5px 2.5px 5px;
+  border: 1px solid rgba(230, 178, 76, 0.78);
+  outline: 1px solid rgba(230, 178, 76, 0.28);
+  outline-offset: -2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3px 1px 2.5px;
+  color: #E6B24C;
+  text-align: center;
+}
+
+.passport-cover-title {
+  font-family: var(--font-bodoni);
+  font-size: 5px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+}
+
+.passport-crest {
+  width: 11px;
+  height: 11px;
+  opacity: 0.92;
+}
+
+/* Classic miniature e-passport biometric emblem */
+.passport-epass {
+  position: relative;
+  width: 8px;
+  height: 4px;
+  border: 0.8px solid rgba(230, 178, 76, 0.85);
+}
+.passport-epass::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2.5px;
+  height: 2.5px;
+  border-radius: 9999px;
+  border: 0.8px solid rgba(230, 178, 76, 0.85);
+  transform: translate(-50%, -50%);
+}
+
+/* Dynamic Foil-Sheen Sweep */
+.passport-foil-sheen {
+  position: absolute;
+  inset: -4px -18px;
+  background: linear-gradient(
+    115deg,
+    transparent 25%,
+    rgba(255, 232, 174, 0.42) 50%,
+    transparent 75%
+  );
+  pointer-events: none;
+  opacity: 0.14;
+  will-change: transform, opacity;
+}
+
+/* Pooled Dotted Atlas Flight-Route Trail */
+.passport-trail-dash {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 1.5px;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Pooled Section-Aware Rubber Visa Stamps */
+.passport-visa-stamp {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  color: #64222A;
+  border: 1.5px solid #64222A;
+  padding: 2px;
+  background: rgba(241, 232, 212, 0.08);
+  will-change: transform, opacity;
+}
+.passport-visa-stamp[data-dark="true"] {
+  color: #E6B24C;
+  border-color: #E6B24C;
+  background: rgba(24, 19, 16, 0.18);
+}
+.passport-visa-stamp-inner {
+  border: 1px dashed currentColor;
+  padding: 4px 8px;
+  white-space: nowrap;
+}
+.passport-visa-text {
+  font-family: var(--font-poppins);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+/* Disable 3D tilt hover depth on coarse touch / reduced motion */
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .tilt-plate-shadow,
+  .tilt-plate-sheen {
+    display: none !important;
+  }
+  .tilt-plate-inner [data-depth-bg],
+  .tilt-plate-inner [data-depth-frame],
+  .tilt-plate-inner [data-depth-front] {
+    transform: none !important;
+  }
 }

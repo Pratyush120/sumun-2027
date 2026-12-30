@@ -96,6 +96,17 @@ export function useJourney(heroTrackRef, reduced, isMobile) {
         // Keep sunset atmosphere running on both mobile and desktop
         applySunsetProgress(atmosphereRef.current, target)
 
+        // Drive Plane 0 scroll-dolly zoom (1.07 -> 1.15), rail progress & compass reticle rotation (0 -> 360deg)
+        if (!reduced) {
+          const dollyScale = 1.07 + target * 0.08
+          stage.style.setProperty('--hero-dolly-scale', dollyScale.toFixed(4))
+          stage.style.setProperty('--hero-dial-rot', `${(target * 360).toFixed(2)}deg`)
+        } else {
+          stage.style.setProperty('--hero-dolly-scale', '1.07')
+          stage.style.setProperty('--hero-dial-rot', '0deg')
+        }
+        stage.style.setProperty('--hero-progress', target.toFixed(4))
+
         const index = Math.min(Math.floor(target * heroChapters.length), heroChapters.length - 1)
         if (!reduced) {
           const segStart = index / heroChapters.length
@@ -125,6 +136,7 @@ export function useJourney(heroTrackRef, reduced, isMobile) {
       const scene = ScrollTrigger.create({
         trigger: track,
         pin: stage,
+        pinSpacing: true,
         start: 'top top',
         end: () => '+=' + Math.round(window.innerHeight * 3.15),
         scrub: 0.4,
@@ -134,6 +146,13 @@ export function useJourney(heroTrackRef, reduced, isMobile) {
       })
       triggerRef.current = scene
       syncVisuals(scene.progress)
+
+      let cancelled = false
+      if (document.fonts?.ready) {
+        document.fonts.ready.then(() => {
+          if (!cancelled) ScrollTrigger.refresh()
+        })
+      }
 
       const scrubVideo = (_, delta) => {
         if (useStill || !duration || !media || media.error) return
@@ -149,6 +168,7 @@ export function useJourney(heroTrackRef, reduced, isMobile) {
       gsap.ticker.add(scrubVideo)
 
       return () => {
+        cancelled = true
         gsap.ticker.remove(scrubVideo)
         media?.removeEventListener('loadedmetadata', handleMetadata)
         triggerRef.current = null

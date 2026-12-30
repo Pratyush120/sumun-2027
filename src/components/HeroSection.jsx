@@ -1,6 +1,250 @@
-import { ArrowDown, ArrowUpRight } from 'lucide-react'
+import { useEffect, useRef } from 'react'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import { gsap } from 'gsap'
 import { heroChapters } from '../data/sumunData'
 import SunsetAtmosphere from './SunsetAtmosphere'
+
+const CHAPTER_FRACTIONS = ['I/IV', 'II/IV', 'III/IV', 'IV/IV']
+
+function ChapterContent({ ch, isMobileLayout, onPrimaryCta, onScrollTo, onSelectCommittee }) {
+  const Heading = ch.numeral === 'I' ? 'h1' : 'h2'
+
+  if (isMobileLayout) {
+    return (
+      <div className="flex flex-col gap-2.5">
+        {/* Inline eyebrow row with tiny bold italic Bodoni numeral */}
+        <div className="flex items-center gap-2 font-poppins text-[10px] font-semibold uppercase tracking-[0.18em] text-[#E6B24C]">
+          <span className="font-bodoni text-sm font-bold italic leading-none text-[#FBF6EA]">
+            {ch.numeral}
+          </span>
+          <span aria-hidden="true" className="text-[#E6B24C]/65">
+            &mdash;
+          </span>
+          <span className="truncate">{ch.eyebrow}</span>
+        </div>
+
+        {/* Crisp headline (max 2 lines) */}
+        <Heading className="font-playfair text-[clamp(1.6rem,6.4vw,2.35rem)] font-bold leading-[1.06] text-[#FBF6EA] [text-shadow:0_2px_14px_rgba(12,8,6,0.72)]">
+          {ch.headlineParts.map((part, idx) => (
+            <span
+              key={idx}
+              className={
+                part.year
+                  ? 'font-bodoni font-bold italic text-[#E6B24C]'
+                  : part.italic
+                  ? 'italic font-semibold text-[#E6B24C]'
+                  : 'uppercase font-bold'
+              }
+            >
+              {part.text}
+              {idx < ch.headlineParts.length - 1 ? ' ' : ''}
+            </span>
+          ))}
+        </Heading>
+
+        {/* Concise subcopy */}
+        <p className="line-clamp-3 font-poppins text-[12.5px] leading-[1.45] text-[#FBF6EA]/90">
+          {ch.sub}
+        </p>
+
+        {/* Chapter-specific strip */}
+        {ch.committeeChips && (
+          <div className="flex flex-wrap gap-1.5 pt-0.5">
+            {ch.committeeChips.map((chip) => (
+              <button
+                key={chip.id}
+                type="button"
+                data-cursor={chip.id === 'unga' ? 'UNGA' : chip.label}
+                onClick={() => onSelectCommittee(chip.id)}
+                className="hero-chip h-[28px] px-2.5 text-[10px]"
+              >
+                {chip.label}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {ch.metrics && (
+          <div className="grid max-w-[300px] grid-cols-3 divide-x divide-[#FBF6EA]/25 border border-[#FBF6EA]/25 bg-[#14100D]/75">
+            {ch.metrics.map((m) => (
+              <div key={m.label} className="px-2.5 py-1.5 text-left">
+                <span className="font-bodoni block text-base font-bold italic leading-none text-[#E6B24C]">
+                  {m.value}
+                </span>
+                <span className="mt-0.5 block font-poppins text-[9px] uppercase tracking-[0.14em] text-[#FBF6EA]/82">
+                  {m.label}
+                </span>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {ch.tariffs && (
+          <div className="grid max-w-[330px] grid-cols-2 divide-x divide-[#FBF6EA]/25 border border-[#FBF6EA]/25 bg-[#14100D]/75">
+            {ch.tariffs.map((t) => (
+              <div key={t.label} className="px-2.5 py-1.5 text-left">
+                <span className="block font-poppins text-[9px] uppercase tracking-[0.12em] text-[#FBF6EA]/78">
+                  {t.label.replace(' Delegation', '')}
+                </span>
+                <strong className="font-bodoni text-base font-bold italic leading-none text-[#E6B24C]">
+                  {t.price}
+                </strong>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Compact action row */}
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1">
+          <button
+            type="button"
+            data-cursor={ch.primaryCta.action.type === 'register' ? 'REGISTER' : 'OPEN'}
+            onClick={() => onPrimaryCta(ch.primaryCta.action)}
+            className="hero-cta-gold h-[38px] px-4 text-[11px]"
+          >
+            <span>{ch.primaryCta.label}</span>
+            <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} />
+          </button>
+
+          {ch.secondaryLinks?.[0] && (
+            <button
+              type="button"
+              onClick={() => onScrollTo(ch.secondaryLinks[0].target)}
+              className="inline-flex items-center gap-1.5 whitespace-nowrap border-b border-[#FBF6EA]/50 pb-0.5 font-poppins text-[11px] font-semibold text-[#FBF6EA] transition-colors hover:border-[#E6B24C] hover:text-[#E6B24C]"
+            >
+              <span>{ch.secondaryLinks[0].label}</span>
+              <ArrowRight className="h-3 w-3" strokeWidth={1.8} />
+            </button>
+          )}
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="relative border-l-2 border-[#E6B24C]/70 pl-5">
+      {/* Giant translucent Bodoni numeral OUT of normal flow, strictly behind content */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-[0.45em] -left-[0.06em] z-0 select-none font-bodoni text-[clamp(4.5rem,6.5vw,6.5rem)] font-bold italic leading-none text-[#FBF6EA]/[0.14]"
+      >
+        {ch.numeral}
+      </span>
+
+      <div className="relative z-10 flex flex-col gap-3 xl:gap-3.5">
+        {/* 1. Eyebrow */}
+        <div className="font-poppins text-[10.5px] font-semibold uppercase tracking-[0.22em] text-[#E6B24C] xl:text-[11px]">
+          {ch.eyebrow}
+        </div>
+
+        {/* 2. Kicker + Headline */}
+        <div>
+          {ch.kicker && (
+            <div className="mb-1 font-poppins text-[10px] font-bold uppercase tracking-[0.28em] text-[#FBF6EA]/82">
+              {ch.kicker}
+            </div>
+          )}
+          <Heading className="font-playfair text-[clamp(2rem,3vw,3.25rem)] font-bold leading-[1.03] text-[#FBF6EA] [text-shadow:0_2px_18px_rgba(12,8,6,0.65)]">
+            {ch.headlineParts.map((part, idx) => (
+              <span key={idx} className="block">
+                <span
+                  className={
+                    part.year
+                      ? 'font-bodoni font-bold italic text-[#E6B24C]'
+                      : part.italic
+                      ? 'italic font-semibold text-[#E6B24C]'
+                      : 'uppercase font-bold tracking-[0.01em] text-[#FBF6EA]'
+                  }
+                >
+                  {part.text}
+                </span>
+              </span>
+            ))}
+          </Heading>
+        </div>
+
+        {/* 3. Subcopy */}
+        <p className="max-w-[38ch] font-poppins text-[13px] leading-[1.5] text-[#FBF6EA]/90 [text-shadow:0_2px_14px_rgba(12,8,6,0.72)] xl:text-[14px]">
+          {ch.sub}
+        </p>
+
+        {/* 4. Chapter-specific strip */}
+        {ch.committeeChips && (
+          <div className="flex flex-wrap gap-1.5 py-0.5">
+            {ch.committeeChips.map((chip) => (
+              <button
+                key={chip.id}
+                type="button"
+                data-magnetic=""
+                data-cursor={chip.id === 'unga' ? 'UNGA' : chip.label}
+                onClick={() => onSelectCommittee(chip.id)}
+                className="hero-chip inline-flex h-[30px] items-center px-2.5"
+              >
+                {chip.label}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {ch.metrics && (
+          <div className="grid max-w-[300px] grid-cols-3 divide-x divide-[#FBF6EA]/25 border border-[#FBF6EA]/25 bg-[#14100D]/72">
+            {ch.metrics.map((m) => (
+              <div key={m.label} className="px-3 py-1.5 text-left">
+                <span className="font-bodoni block text-lg font-bold italic leading-none text-[#E6B24C]">
+                  {m.value}
+                </span>
+                <span className="mt-0.5 block font-poppins text-[9.5px] uppercase tracking-[0.14em] text-[#FBF6EA]/82">
+                  {m.label}
+                </span>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {ch.tariffs && (
+          <div className="grid max-w-[330px] grid-cols-2 divide-x divide-[#FBF6EA]/25 border border-[#FBF6EA]/25 bg-[#14100D]/72">
+            {ch.tariffs.map((t) => (
+              <div key={t.label} className="px-3 py-1.5 text-left">
+                <span className="block font-poppins text-[9.5px] uppercase tracking-[0.12em] text-[#FBF6EA]/80">
+                  {t.label.replace(' Delegation', '')}
+                </span>
+                <strong className="font-bodoni text-lg font-bold italic leading-none text-[#E6B24C]">
+                  {t.price}
+                </strong>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* 5. Action row */}
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5 pt-1">
+          <button
+            type="button"
+            data-magnetic=""
+            data-cursor={ch.primaryCta.action.type === 'register' ? 'REGISTER' : 'OPEN'}
+            onClick={() => onPrimaryCta(ch.primaryCta.action)}
+            className="hero-cta-gold inline-flex h-[40px] items-center whitespace-nowrap px-5"
+          >
+            <span>{ch.primaryCta.label}</span>
+            <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} />
+          </button>
+
+          {ch.secondaryLinks?.map((link) => (
+            <button
+              key={link.label}
+              type="button"
+              onClick={() => onScrollTo(link.target)}
+              className="inline-flex items-center gap-1.5 whitespace-nowrap border-b border-[#FBF6EA]/45 pb-0.5 font-poppins text-[12px] font-medium text-[#FBF6EA] transition-colors hover:border-[#E6B24C] hover:text-[#E6B24C]"
+            >
+              <span>{link.label}</span>
+              <ArrowRight className="h-3 w-3" strokeWidth={1.8} />
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
 
 export default function HeroSection({
   heroTrackRef,
@@ -14,222 +258,340 @@ export default function HeroSection({
   goToChapter,
   onScrollTo,
   onOpenRegister,
+  onSelectCommittee,
 }) {
-  const handleCta = (action) => {
-    if (action.type === 'register') {
-      onOpenRegister()
-    } else if (action.type === 'scroll') {
-      onScrollTo(action.target)
+  const mediaPlaneRef = useRef(null)
+  const skyPlaneRef = useRef(null)
+
+  // Subtle desktop-only cursor pan/tilt on back media & sky (strictly keeps frame & dock locked)
+  useEffect(() => {
+    const stage = stageRef?.current
+    const mediaPlane = mediaPlaneRef.current
+    const skyPlane = skyPlaneRef.current
+    if (!stage || !mediaPlane || !skyPlane) return
+
+    const pointerQuery = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 1024px)')
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+    if (!pointerQuery.matches || motionQuery.matches) return
+
+    const mRX = gsap.quickTo(mediaPlane, 'rotationX', { duration: 0.75, ease: 'power3.out' })
+    const mRY = gsap.quickTo(mediaPlane, 'rotationY', { duration: 0.75, ease: 'power3.out' })
+    const mX = gsap.quickTo(mediaPlane, 'x', { duration: 0.75, ease: 'power3.out' })
+    const mY = gsap.quickTo(mediaPlane, 'y', { duration: 0.75, ease: 'power3.out' })
+    const sX = gsap.quickTo(skyPlane, 'x', { duration: 0.85, ease: 'power3.out' })
+
+    const onMove = (e) => {
+      const nx = (e.clientX / window.innerWidth - 0.5) * 2
+      const ny = (e.clientY / window.innerHeight - 0.5) * 2
+      mRX(-ny * 1.1)
+      mRY(nx * 1.4)
+      mX(nx * -10)
+      mY(ny * -8)
+      sX(nx * -16)
     }
+
+    const onLeave = () => {
+      mRX(0)
+      mRY(0)
+      mX(0)
+      mY(0)
+      sX(0)
+    }
+
+    stage.addEventListener('pointermove', onMove, { passive: true })
+    stage.addEventListener('pointerleave', onLeave)
+    return () => {
+      stage.removeEventListener('pointermove', onMove)
+      stage.removeEventListener('pointerleave', onLeave)
+      gsap.set([mediaPlane, skyPlane], { clearProps: 'transform' })
+    }
+  }, [stageRef])
+
+  const handlePrimaryCta = (action) => {
+    if (action.type === 'register') onOpenRegister()
+    else if (action.type === 'scroll') onScrollTo(action.target)
   }
 
   return (
     <section
       id="hero"
       ref={heroTrackRef}
-      className="hero-track bg-[#181310]"
+      className="hero-track relative w-full bg-[#14100D]"
       aria-label="SUMUN 2027 Hero Experience"
     >
       <div
         ref={stageRef}
-        className="hero-stage"
+        className="hero-stage relative flex h-[100svh] w-full flex-col overflow-hidden bg-[#14100D] text-[#FBF6EA]"
         data-side={activeChapter % 2 === 1 ? 'right' : 'left'}
         data-chapter={activeChapter}
       >
-        {/* Background Media with 35mm celluloid warmth */}
-        {useStill ? (
-          <div className="still-stack hero-celluloid absolute inset-0" aria-hidden="true">
-            {heroChapters.map(({ numeral, still }, i) => (
-              <img
-                key={numeral}
-                src={still}
-                alt=""
-                decoding={i === 0 ? 'sync' : 'async'}
-                fetchPriority={i === 0 ? 'high' : 'auto'}
-                data-active={activeChapter === i}
-                className="stage-still absolute inset-0 size-full object-cover"
+        {/* Background Media Layer (z-0, vivid 35mm Kodachrome, scroll dolly zoom) */}
+        <div ref={mediaPlaneRef} className="hero-plane-media absolute inset-0 z-0" aria-hidden="true">
+          <div className="hero-dolly-wrap size-full">
+            {useStill ? (
+              <div className="still-stack absolute inset-0">
+                {heroChapters.map(({ numeral, still }, i) => (
+                  <img
+                    key={numeral}
+                    src={still}
+                    alt=""
+                    decoding={i === 0 ? 'sync' : 'async'}
+                    fetchPriority={i === 0 ? 'high' : 'auto'}
+                    data-active={activeChapter === i}
+                    className="hero-kodachrome stage-still absolute inset-0 size-full object-cover"
+                  />
+                ))}
+              </div>
+            ) : (
+              <video
+                ref={videoRef}
+                className="hero-kodachrome absolute inset-0 size-full object-cover"
+                src="/hero-master.mp4"
+                poster="/hero-poster.jpg"
+                muted
+                playsInline
+                webkit-playsinline="true"
+                preload="auto"
+                onError={onVideoError}
               />
-            ))}
+            )}
           </div>
-        ) : (
-          <video
-            ref={videoRef}
-            className="hero-celluloid absolute inset-0 size-full object-cover"
-            src="/hero-master.mp4"
-            poster="/hero-poster.jpg"
-            muted
-            playsInline
-            webkit-playsinline="true"
-            preload="auto"
-            aria-hidden="true"
-            onError={onVideoError}
-          />
-        )}
-
-        {/* Scroll-linked Sunset Atmosphere */}
-        <SunsetAtmosphere ref={atmosphereRef} />
-
-        {/* Directional reading edge scrims */}
-        <div className="hero-shading absolute inset-0" aria-hidden="true" />
-
-        {/* Inset 1px engraved viewport frame with crisp corner ticks */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-3 z-10 border border-[#EAE0CC]/25 md:inset-5"
-        >
-          <span className="absolute -top-px -left-px h-3 w-3 border-t-2 border-l-2 border-[#B08B52]" />
-          <span className="absolute -top-px -right-px h-3 w-3 border-t-2 border-r-2 border-[#B08B52]" />
-          <span className="absolute -bottom-px -left-px h-3 w-3 border-b-2 border-l-2 border-[#B08B52]" />
-          <span className="absolute -bottom-px -right-px h-3 w-3 border-b-2 border-r-2 border-[#B08B52]" />
         </div>
 
-        {/* Four Alternating Chapters */}
-        {heroChapters.map(({ numeral, eyebrow, headlineParts, sub, ctaLabel, ctaAction }, i) => {
-          const isActive = activeChapter === i
-          const Heading = i === 0 ? 'h1' : 'h2'
+        {/* Sky-only Sunset Atmosphere Layer (z-10, ZERO center blur/haze) */}
+        <div ref={skyPlaneRef} className="pointer-events-none absolute inset-0 z-10">
+          <SunsetAtmosphere ref={atmosphereRef} />
+        </div>
 
-          return (
-            <article
-              key={numeral}
-              data-chapter={i}
-              data-active={isActive}
-              aria-hidden={!isActive}
-              inert={!isActive}
-              className="hero-chapter absolute"
+        {/* Side-only desktop scrim / bottom-only mobile scrim */}
+        <div className="hero-edge-scrim pointer-events-none absolute inset-0 z-10" aria-hidden="true" />
+
+        {/* STRICT 3-BAND FOREGROUND SHELL (z-20) */}
+        <div className="relative z-20 flex h-full w-full flex-col">
+          {/* BAND A — Exact Header Spacer matching fixed navbar */}
+          <div className="h-[56px] shrink-0 lg:h-[64px]" aria-hidden="true" />
+
+          {/* BAND B — Active Content Window containing the Brass Viewfinder Frame at translateZ(0) */}
+          <div className="relative flex min-h-0 flex-1 px-3 py-3 lg:px-6 lg:py-4">
+            <div
+              data-hero-frame="true"
+              className="relative mx-auto flex min-h-0 w-full max-w-[1680px] flex-1 border border-[#E6B24C]/40"
             >
-              <span className="hero-numeral font-bodoni font-bold italic" aria-hidden="true">
-                {numeral}
-              </span>
+              {/* Sharp 2px L-shaped bright brass corner brackets */}
+              <span aria-hidden="true" className="pointer-events-none absolute -top-px -left-px h-4 w-4 border-t-2 border-l-2 border-[#E6B24C]" />
+              <span aria-hidden="true" className="pointer-events-none absolute -top-px -right-px h-4 w-4 border-t-2 border-r-2 border-[#E6B24C]" />
+              <span aria-hidden="true" className="pointer-events-none absolute -bottom-px -left-px h-4 w-4 border-b-2 border-l-2 border-[#E6B24C]" />
+              <span aria-hidden="true" className="pointer-events-none absolute -bottom-px -right-px h-4 w-4 border-b-2 border-r-2 border-[#E6B24C]" />
 
-              <div className="hero-eyebrow font-poppins flex items-center font-semibold uppercase text-[#EAE0CC]/92">
-                <span>{eyebrow}</span>
+              {/* Desktop-only top corner micro-labels (zero collision with navbar) */}
+              <div
+                data-hero-corner-labels="true"
+                className="pointer-events-none absolute top-3 right-5 left-5 z-20 hidden justify-between font-poppins text-[10px] font-semibold uppercase tracking-[0.24em] text-[#E6B24C]/85 lg:flex"
+              >
+                <span>9TH EDITION &middot; SILICON UNIVERSITY</span>
+                <span className="text-[#FBF6EA]/80">29&ndash;30 JANUARY 2027</span>
               </div>
 
-              <Heading className="hero-headline font-playfair font-bold text-[#F1E8D4]">
-                {headlineParts.map((part, lineIdx) => (
-                  <span
-                    key={lineIdx}
-                    className="hero-headline-line"
-                    style={{ '--line-index': lineIdx }}
-                  >
-                    <span
-                      className={`hero-headline-inner ${
-                        part.year
-                          ? 'font-bodoni font-bold italic text-[#B08B52]'
-                          : part.italic
-                          ? 'italic font-semibold text-[#F1E8D4]'
-                          : 'uppercase font-bold tracking-[0.01em]'
+              {/* DESKTOP (lg+): Symmetric 3-Column Grid — col-start-2 is 100% EMPTY sedan corridor */}
+              <div className="absolute inset-0 hidden grid-cols-[minmax(0,1fr)_minmax(280px,34%)_minmax(0,1fr)] items-center gap-6 px-7 pt-10 pb-6 lg:grid xl:px-10">
+                <div
+                  data-hero-corridor="true"
+                  aria-hidden="true"
+                  className="pointer-events-none col-start-2 h-full w-full"
+                />
+
+                {heroChapters.map((ch, i) => {
+                  const isActive = activeChapter === i
+                  const isLeft = i % 2 === 0
+
+                  return (
+                    <article
+                      key={ch.numeral}
+                      data-chapter-desktop={i}
+                      data-active={isActive}
+                      aria-hidden={!isActive}
+                      inert={!isActive}
+                      className={`hero-grid-plaque row-start-1 w-full max-w-[400px] text-left ${
+                        isLeft ? 'col-start-1 justify-self-start' : 'col-start-3 justify-self-end'
+                      } ${
+                        isActive
+                          ? 'pointer-events-auto visible opacity-100'
+                          : 'pointer-events-none invisible opacity-0'
                       }`}
                     >
-                      {part.text}
-                    </span>
-                  </span>
-                ))}
-              </Heading>
-
-              <p className="hero-copy font-poppins font-normal text-[#EAE0CC]/88">{sub}</p>
-
-              <div className="mt-5 sm:mt-7">
-                <button
-                  type="button"
-                  onClick={() => handleCta(ctaAction)}
-                  className="btn-press"
-                >
-                  <span>{ctaLabel}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.8} />
-                </button>
+                      <ChapterContent
+                        ch={ch}
+                        isMobileLayout={false}
+                        onPrimaryCta={handlePrimaryCta}
+                        onScrollTo={onScrollTo}
+                        onSelectCommittee={onSelectCommittee}
+                      />
+                    </article>
+                  )
+                })}
               </div>
-            </article>
-          )
-        })}
 
-        {/* Persistent Bottom Hero Chrome */}
-        <div className="hero-chrome absolute inset-x-0 bottom-0 z-10 flex items-center justify-between text-[#EAE0CC]">
-          <button
-            type="button"
-            onClick={() =>
-              activeChapter < heroChapters.length - 1
-                ? goToChapter(activeChapter + 1)
-                : onScrollTo('#about')
-            }
-            className="group flex items-center gap-3 text-left transition-opacity hover:opacity-85"
-            aria-label={
-              activeChapter < heroChapters.length - 1
-                ? 'Scroll to next chapter'
-                : 'Continue to About SUMUN'
-            }
-          >
-            <ArrowDown
-              className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-1"
-              strokeWidth={1.5}
-            />
-            <span className="eyebrow-label hidden text-[0.6rem] text-[#EAE0CC]/80 sm:block">
-              {activeChapter < heroChapters.length - 1 ? 'Scroll to explore' : 'Enter the edition'}
-            </span>
-          </button>
+              {/* MOBILE & TABLET (< lg): Unified Bottom-Aligned Stack leaving top ~40% wide open */}
+              <div className="relative flex w-full flex-col justify-end lg:hidden">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-[66%]"
+                  style={{
+                    background:
+                      'linear-gradient(to top, rgba(16,12,10,0.92) 0%, rgba(16,12,10,0.72) 55%, rgba(16,12,10,0) 100%)',
+                  }}
+                />
 
-          {/* Sharp brass-ruled folio index tabs */}
-          <nav className="flex items-center gap-2 sm:gap-3" aria-label="Hero chapters">
-            {heroChapters.map(({ numeral, name }, i) => (
-              <button
-                key={numeral}
-                type="button"
-                aria-label={`Chapter ${numeral} — ${name}`}
-                aria-current={activeChapter === i ? 'step' : undefined}
-                onClick={() => goToChapter(i)}
-                className="chapter-tab"
-              >
-                {numeral}
-              </button>
-            ))}
-          </nav>
+                <div className="relative z-10 w-full">
+                  {heroChapters.map((ch, i) => {
+                    const isActive = activeChapter === i
+                    return (
+                      <article
+                        key={ch.numeral}
+                        data-chapter-mobile={i}
+                        data-active={isActive}
+                        aria-hidden={!isActive}
+                        inert={!isActive}
+                        className={`max-w-[560px] px-4 pt-10 pb-5 transition-opacity duration-300 sm:px-6 ${
+                          isActive
+                            ? 'pointer-events-auto visible relative opacity-100'
+                            : 'pointer-events-none invisible absolute inset-x-0 bottom-0 opacity-0'
+                        }`}
+                      >
+                        <ChapterContent
+                          ch={ch}
+                          isMobileLayout={true}
+                          onPrimaryCta={handlePrimaryCta}
+                          onScrollTo={onScrollTo}
+                          onSelectCommittee={onSelectCommittee}
+                        />
+                      </article>
+                    )
+                  })}
+                </div>
+              </div>
+            </div>
+          </div>
 
-          {/* Vintage compass / pocket-watch reticle */}
+          {/* BAND C — Dedicated Bottom Dock (zero overlap with chapters or #about) */}
           <div
-            className="edition-ring relative grid place-content-center text-center"
-            aria-label="Edition IX scroll progress"
+            data-hero-dock="true"
+            className="relative z-30 h-[58px] shrink-0 border-t border-[#E6B24C]/40 bg-[#14100D]/92 px-2 pb-[env(safe-area-inset-bottom)] sm:px-4 lg:h-[64px] lg:px-10"
           >
-            <svg
-              className="absolute inset-0 size-full -rotate-90"
-              viewBox="0 0 100 100"
-              aria-hidden="true"
-              fill="none"
+            {/* Mobile top-edge continuous progress bar */}
+            <div aria-hidden="true" className="hero-rail-progress-track lg:hidden">
+              <div className="hero-rail-progress-fill" />
+            </div>
+
+            {/* DESKTOP (lg+): 3-Column Grid (Meta | 4-Tab Rail | Compass Reticle) */}
+            <div className="mx-auto hidden h-full max-w-[1680px] grid-cols-[1fr_auto_1fr] items-center gap-4 lg:grid">
+              {/* Col 1: Micro metadata */}
+              <div className="flex items-center gap-2.5 justify-self-start whitespace-nowrap font-poppins text-[10px] font-medium uppercase tracking-[0.2em] text-[#FBF6EA]/72">
+                <span>BHUBANESWAR, ODISHA</span>
+                <span aria-hidden="true" className="hidden h-1 w-1 rounded-full bg-[#E6B24C] xl:inline-block" />
+                <span className="hidden xl:inline">REVOLUTION THROUGH RESOLUTION</span>
+              </div>
+
+              {/* Col 2: Dead-center 4-tab chapter rail */}
+              <nav className="flex h-full items-stretch justify-self-center" aria-label="Hero chapters">
+                {heroChapters.map((ch, i) => {
+                  const isActive = activeChapter === i
+                  return (
+                    <button
+                      key={ch.numeral}
+                      type="button"
+                      data-magnetic=""
+                      aria-current={isActive ? 'step' : undefined}
+                      onClick={() => goToChapter(i)}
+                      className={`hero-dock-tab relative inline-flex h-full items-center whitespace-nowrap border-x border-[#E6B24C]/12 px-4 font-poppins text-[11px] font-semibold uppercase tracking-[0.16em] transition-colors xl:px-6 ${
+                        isActive
+                          ? 'bg-[#E6B24C]/12 text-[#E6B24C]'
+                          : 'text-[#FBF6EA]/70 hover:bg-[#E6B24C]/8 hover:text-[#FBF6EA]'
+                      }`}
+                    >
+                      {isActive && (
+                        <span
+                          aria-hidden="true"
+                          className="absolute -top-px right-0 left-0 h-[2px] bg-[#E6B24C]"
+                        />
+                      )}
+                      {ch.railDesktop}
+                    </button>
+                  )
+                })}
+              </nav>
+
+              {/* Col 3: Compact inline EDITION IX compass reticle (46x46px) */}
+              <div
+                data-hero-dial="true"
+                className="relative grid h-[46px] w-[46px] shrink-0 place-content-center justify-self-end rounded-full bg-[#181310] text-center"
+                aria-label={`Chapter ${CHAPTER_FRACTIONS[activeChapter]}`}
+              >
+                <svg
+                  className="hero-dial-ticks absolute inset-0 size-full"
+                  viewBox="0 0 100 100"
+                  aria-hidden="true"
+                  fill="none"
+                >
+                  <circle cx="50" cy="50" r="46" stroke="#E6B24C" opacity="0.4" strokeWidth="1.5" />
+                  <circle
+                    cx="50"
+                    cy="50"
+                    r="39"
+                    stroke="#FBF6EA"
+                    opacity="0.4"
+                    strokeWidth="1.6"
+                    strokeDasharray="1.5 7"
+                  />
+                </svg>
+                <svg
+                  className="absolute inset-0 size-full -rotate-90"
+                  viewBox="0 0 100 100"
+                  aria-hidden="true"
+                  fill="none"
+                >
+                  <circle
+                    ref={ringRef}
+                    cx="50"
+                    cy="50"
+                    r="46"
+                    stroke="#E6B24C"
+                    strokeWidth="3.2"
+                    pathLength="1"
+                    strokeDasharray="1"
+                    strokeDashoffset="1"
+                  />
+                </svg>
+                <span className="font-bodoni text-[11px] font-bold italic leading-none text-[#E6B24C]">
+                  {CHAPTER_FRACTIONS[activeChapter]}
+                </span>
+              </div>
+            </div>
+
+            {/* MOBILE & TABLET (< lg): Equal 4-column chapter rail */}
+            <nav
+              className="grid h-full w-full grid-cols-4 items-stretch lg:hidden"
+              aria-label="Hero chapters"
             >
-              <circle
-                cx="50"
-                cy="50"
-                r="47"
-                stroke="currentColor"
-                opacity="0.32"
-                strokeWidth="1"
-              />
-              <circle
-                cx="50"
-                cy="50"
-                r="43"
-                stroke="currentColor"
-                opacity="0.22"
-                strokeWidth="0.75"
-                strokeDasharray="1 5"
-              />
-              <circle
-                ref={ringRef}
-                cx="50"
-                cy="50"
-                r="47"
-                stroke="#B08B52"
-                strokeWidth="2.4"
-                pathLength="1"
-                strokeDasharray="1"
-                strokeDashoffset="1"
-              />
-            </svg>
-            <span className="font-poppins text-[0.45rem] font-semibold tracking-[0.2em] text-[#EAE0CC]/80 sm:text-[0.52rem]">
-              EDITION
-            </span>
-            <strong className="font-bodoni text-lg font-bold italic leading-none text-[#F1E8D4] sm:text-2xl">
-              IX
-            </strong>
+              {heroChapters.map((ch, i) => {
+                const isActive = activeChapter === i
+                return (
+                  <button
+                    key={ch.numeral}
+                    type="button"
+                    aria-current={isActive ? 'step' : undefined}
+                    onClick={() => goToChapter(i)}
+                    className={`flex h-full items-center justify-center whitespace-nowrap px-1 font-poppins text-[10px] font-semibold uppercase tracking-[0.06em] transition-colors sm:text-[11px] ${
+                      isActive
+                        ? 'border-t-2 border-[#E6B24C] bg-[#E6B24C]/12 text-[#E6B24C]'
+                        : 'text-[#FBF6EA]/70'
+                    }`}
+                  >
+                    {ch.railMobile}
+                  </button>
+                )
+              })}
+            </nav>
           </div>
         </div>
       </div>

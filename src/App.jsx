@@ -15,12 +15,14 @@ import GallerySection from './components/GallerySection'
 import FaqSection from './components/FaqSection'
 import ContactFooterSection from './components/ContactFooterSection'
 import RegistrationDrawer from './components/RegistrationDrawer'
+import PassportCursor from './components/PassportCursor'
 
 export default function App({ reduced, isMobile }) {
   const heroTrackRef = useRef(null)
   const editorialRef = useRef(null)
   const [loading, setLoading] = useState(!reduced)
   const [registerOpen, setRegisterOpen] = useState(false)
+  const [expandedCommitteeId, setExpandedCommitteeId] = useState('ipc')
 
   const {
     activeChapter,
@@ -41,6 +43,12 @@ export default function App({ reduced, isMobile }) {
 
   const showPreloader = loading && !reduced
 
+  // Direct jump from Hero Chapter II chip -> auto-open that exact committee dossier in Section 5
+  const handleSelectCommittee = (committeeId) => {
+    setExpandedCommitteeId(committeeId)
+    scrollToTarget('#committees')
+  }
+
   // Ensure reduced-motion never leaves preloader stuck
   useEffect(() => {
     if (reduced && loading) setLoading(false)
@@ -58,8 +66,8 @@ export default function App({ reduced, isMobile }) {
 
   return (
     <>
-      {/* Subtle 3% tactile CSS paper grain overlay */}
-      <div className="global-grain" aria-hidden="true" />
+      {/* Desktop-only Diplomatic Passport (Laissez-Passer) cursor */}
+      <PassportCursor />
 
       <Navbar
         activeSection={activeSection}
@@ -82,14 +90,19 @@ export default function App({ reduced, isMobile }) {
           goToChapter={goToChapter}
           onScrollTo={scrollToTarget}
           onOpenRegister={() => setRegisterOpen(true)}
+          onSelectCommittee={handleSelectCommittee}
         />
 
-        {/* Sections 2–11 — Grand Editorial Print-Magazine Bands */}
-        <div ref={editorialRef}>
+        {/* Sections 2–11 — Grand Editorial Print-Magazine Bands (paper grain scoped strictly below #hero) */}
+        <div ref={editorialRef} className="editorial-grain-scope relative">
           <AboutSection />
           <MessageSection />
           <TestimonialsSection />
-          <CommitteesSection onOpenRegister={() => setRegisterOpen(true)} />
+          <CommitteesSection
+            expandedId={expandedCommitteeId}
+            onToggle={setExpandedCommitteeId}
+            onOpenRegister={() => setRegisterOpen(true)}
+          />
           <ExecutiveBoardSection />
           <SecretariatSection />
           <SponsorsSection onScrollTo={scrollToTarget} />

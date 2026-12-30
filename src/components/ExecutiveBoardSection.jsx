@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { ebFilterTabs, executiveBoard } from '../data/sumunData'
 import ArchivalPortrait from './ArchivalPortrait'
+import TiltPlate from './TiltPlate'
 
 export default function ExecutiveBoardSection() {
   const [selected, setSelected] = useState('All')
@@ -84,36 +85,40 @@ export default function ExecutiveBoardSection() {
           })}
         </div>
 
-        {/* 19th-Century Cabinet-Card Plates */}
+        {/* Compact 19th-Century Cabinet-Card Plates (max 175px wide) */}
         <div
           key={selected}
-          className="mt-10 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5"
+          className="mt-10 grid grid-cols-2 justify-items-center gap-4 sm:grid-cols-3 lg:grid-cols-5 lg:gap-5"
         >
           {filtered.map((member, idx) => (
-            <article key={member.id} className="group flex flex-col">
-              <ArchivalPortrait
-                src={member.photo}
-                name={member.committee}
-                alt={`${member.role} — ${member.committee}`}
-                label={member.isPlaceholder ? 'ANNOUNCEMENT FORTHCOMING' : member.role}
-                aspectClass="aspect-[3/4]"
-              />
-
-              <div className="mt-3.5 border-t border-[#1E1813]/25 pt-3">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-poppins text-[0.58rem] font-bold uppercase tracking-[0.18em] text-[#64222A]">
-                    FIG. {String(idx + 1).padStart(2, '0')} &bull; {member.committee}
-                  </span>
-                  <span className="font-poppins text-[0.62rem] italic text-[#8F6C3A]">
-                    {member.role}
-                  </span>
+            <TiltPlate key={member.id} maxTilt={5} className="w-full max-w-[175px]">
+              <article className="group flex flex-col">
+                <div data-depth-bg="">
+                  <ArchivalPortrait
+                    src={member.photo}
+                    name={member.committee}
+                    alt={`${member.role} — ${member.committee}`}
+                    label={member.isPlaceholder ? 'FORTHCOMING' : member.role}
+                    aspectClass="aspect-[4/5]"
+                  />
                 </div>
 
-                <h3 className="font-playfair mt-1.5 text-lg font-bold text-[#1E1813]">
-                  {member.isPlaceholder ? 'Announcement Forthcoming' : member.name}
-                </h3>
-              </div>
-            </article>
+                <div data-depth-frame="" className="mt-2.5 border-t border-[#1E1813]/25 pt-2">
+                  <div className="flex flex-col items-start gap-0.5">
+                    <span className="font-poppins text-[9px] font-bold uppercase tracking-[0.14em] text-[#64222A]">
+                      FIG. {String(idx + 1).padStart(2, '0')} &bull; {member.committee}
+                    </span>
+                    <span className="font-poppins text-[10px] italic text-[#8F6C3A]">
+                      {member.role}
+                    </span>
+                  </div>
+
+                  <h3 className="font-playfair mt-1 text-sm font-bold leading-snug text-[#1E1813]">
+                    {member.isPlaceholder ? 'Announcement Forthcoming' : member.name}
+                  </h3>
+                </div>
+              </article>
+            </TiltPlate>
           ))}
         </div>
       </div>

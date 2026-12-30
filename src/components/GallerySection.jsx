@@ -1,5 +1,8 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { useLenis } from 'lenis/react'
+import { gsap } from 'gsap'
 import { galleryCategories, galleryItems } from '../data/sumunData'
+import TiltPlate from './TiltPlate'
 
 function GalleryImage({ item, className = '' }) {
   const [src, setSrc] = useState(item.src)
@@ -34,11 +37,41 @@ const ROTATIONS = [
 export default function GallerySection() {
   const [category, setCategory] = useState('All')
   const [lightboxIdx, setLightboxIdx] = useState(null)
+  const gridRef = useRef(null)
+  const lenis = useLenis()
 
   const filtered =
     category === 'All'
       ? galleryItems
       : galleryItems.filter((item) => item.category === category)
+
+  // Lenis scroll-velocity micro-tilt (capped at ±1.5deg, desktop fine-pointer only)
+  useEffect(() => {
+    const grid = gridRef.current
+    if (!grid || !lenis) return
+
+    const desktopQuery = window.matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)')
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+    if (!desktopQuery.matches || motionQuery.matches) return
+
+    const skewTo = gsap.quickTo(grid, 'skewY', { duration: 0.45, ease: 'power3.out' })
+    let idleTimer = null
+
+    const onScroll = (instance) => {
+      const v = instance?.velocity || 0
+      const clamped = gsap.utils.clamp(-1.5, 1.5, v * 0.045)
+      skewTo(clamped)
+      clearTimeout(idleTimer)
+      idleTimer = window.setTimeout(() => skewTo(0), 110)
+    }
+
+    lenis.on('scroll', onScroll)
+    return () => {
+      lenis.off('scroll', onScroll)
+      clearTimeout(idleTimer)
+      gsap.set(grid, { clearProps: 'transform' })
+    }
+  }, [lenis, category])
 
   const closeLightbox = useCallback(() => setLightboxIdx(null), [])
   const prevImage = useCallback(() => {
@@ -138,38 +171,46 @@ export default function GallerySection() {
           })}
         </div>
 
-        {/* Photo-Album Corner-Mounted Plates */}
+        {/* Photo-Album Corner-Mounted Plates with Split-Speed Desktop Columns & 3D TiltPlate */}
         <div
+          ref={gridRef}
           key={category}
           className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10"
         >
           {filtered.map((item, idx) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => setLightboxIdx(idx)}
-              className={`group flex flex-col text-left transition-transform duration-500 hover:rotate-0 ${
-                ROTATIONS[idx % ROTATIONS.length]
-              }`}
-              aria-label={`Open plate ${idx + 1}: ${item.caption}`}
-            >
-              <div className="photo-mount w-full">
-                <div className={`relative w-full overflow-hidden ${item.aspect}`}>
-                  <GalleryImage item={item} />
-                </div>
-              </div>
+            <div key={item.id} data-gallery-col={idx % 3}>
+              <TiltPlate maxTilt={5}>
+                <button
+                  type="button"
+                  data-cursor="VIEW"
+                  onClick={() => setLightboxIdx(idx)}
+                  className={`group flex w-full flex-col text-left transition-transform duration-500 hover:rotate-0 ${
+                    ROTATIONS[idx % ROTATIONS.length]
+                  }`}
+                  aria-label={`Open plate ${idx + 1}: ${item.caption}`}
+                >
+                  <div data-depth-bg="" className="photo-mount w-full">
+                    <div className={`photo-window relative w-full ${item.aspect}`}>
+                      <GalleryImage item={item} />
+                    </div>
+                  </div>
 
-              <div className="mt-3 flex items-baseline justify-between gap-3 px-1">
-                <div>
-                  <span className="font-poppins block text-[0.6rem] font-bold uppercase tracking-[0.16em] text-[#64222A]">
-                    PLATE {String(idx + 1).padStart(2, '0')} &bull; {item.category}
-                  </span>
-                  <span className="font-playfair mt-0.5 block text-base font-bold italic text-[#1E1813]">
-                    {item.caption}
-                  </span>
-                </div>
-              </div>
-            </button>
+                  <div
+                    data-depth-frame=""
+                    className="mt-3 flex items-baseline justify-between gap-3 px-1"
+                  >
+                    <div>
+                      <span className="font-poppins block text-[0.6rem] font-bold uppercase tracking-[0.16em] text-[#64222A]">
+                        PLATE {String(idx + 1).padStart(2, '0')} &bull; {item.category}
+                      </span>
+                      <span className="font-playfair mt-0.5 block text-base font-bold italic text-[#1E1813]">
+                        {item.caption}
+                      </span>
+                    </div>
+                  </div>
+                </button>
+              </TiltPlate>
+            </div>
           ))}
         </div>
       </div>
@@ -193,6 +234,7 @@ export default function GallerySection() {
             </span>
             <button
               type="button"
+              data-magnetic=""
               onClick={closeLightbox}
               className="btn-press btn-press-dark py-1.5 px-4 text-[0.62rem]"
             >
@@ -228,6 +270,7 @@ export default function GallerySection() {
             <div className="flex items-center gap-2">
               <button
                 type="button"
+                data-magnetic=""
                 onClick={prevImage}
                 className="btn-press btn-press-dark py-2 px-4 text-[0.62rem]"
               >
@@ -235,6 +278,7 @@ export default function GallerySection() {
               </button>
               <button
                 type="button"
+                data-magnetic=""
                 onClick={nextImage}
                 className="btn-press btn-press-dark py-2 px-4 text-[0.62rem]"
               >
