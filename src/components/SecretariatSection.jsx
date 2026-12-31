@@ -89,7 +89,7 @@ export default function SecretariatSection() {
   return (
     <section
       id="secretariat"
-      className="paper-patina relative overflow-x-clip border-y border-[#1E1326]/20 bg-[#EDE4D6] text-[#1E1326]"
+      className="paper-patina relative overflow-x-clip border-y border-[#1E1326]/25 bg-[color-mix(in_srgb,#EDE4D6_58%,#F7F3EB)] text-[#1E1326]"
       aria-labelledby="secretariat-heading"
     >
       <span aria-hidden="true" className="folio-rail absolute top-28 right-4 hidden lg:flex">

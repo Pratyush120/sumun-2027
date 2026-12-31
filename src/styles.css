@@ -5,13 +5,16 @@
   --font-playfair: 'Playfair Display', Georgia, serif;
   --font-poppins: 'Poppins', system-ui, -apple-system, sans-serif;
 
-  --color-aubergine: #1E1326;
-  --color-plum: #45263F;
-  --color-burgundy: #743B62;
-  --color-ivory: #F7F3EB;
-  --color-aged-paper: #EDE4D6;
-  --color-muted-lavender: #E8DCEC;
-  --color-antique-gold: #B49A68;
+  --color-paper: #F7F3EB;
+  --color-foxed: #EDE4D6;
+  --color-letter: #F7F3EB;
+  --color-ink: #1E1326;
+  --color-sepia: #45263F;
+  --color-muted: #6B5A70;
+  --color-oxblood: #45263F;
+  --color-brass: #743B62;
+  --color-brass-light: #B49A68;
+  --color-espresso: #1E1326;
 }
 
 .font-bodoni {
@@ -27,30 +30,16 @@
 }
 
 :root {
-  --aubergine: #1E1326;
-  --plum: #45263F;
-  --burgundy: #743B62;
-  --ivory: #F7F3EB;
-  --aged-paper: #EDE4D6;
-  --muted-lavender: #E8DCEC;
-  --antique-gold: #B49A68;
-
-  /* Derived opacity steps */
-  --ink-secondary: rgba(30, 19, 38, 0.76);
-  --ink-muted: rgba(30, 19, 38, 0.65);
-  --rule-light: rgba(30, 19, 38, 0.18);
-  --rule-dark: rgba(247, 243, 235, 0.18);
-
-  /* Legacy aliases mapped strictly to the 7-colour system */
-  --paper-aged: var(--ivory);
-  --paper-foxed: var(--aged-paper);
-  --paper-letter: var(--ivory);
-  --ink-press: var(--aubergine);
-  --ink-sepia: var(--ink-secondary);
-  --oxblood: var(--plum);
-  --brass: var(--antique-gold);
-  --brass-light: var(--antique-gold);
-  --night-espresso: var(--aubergine);
+  --paper-aged: #F7F3EB;
+  --paper-foxed: #EDE4D6;
+  --paper-letter: #F7F3EB;
+  --ink-press: #1E1326;
+  --ink-sepia: #45263F;
+  --ink-muted: #6B5A70;
+  --oxblood: #45263F;
+  --brass: #743B62;
+  --brass-light: #B49A68;
+  --night-espresso: #1E1326;
 
   --gutter: clamp(1.15rem, 4.5vw, 6.25rem);
   --nav-height: clamp(3.9rem, 8svh, 4.85rem);
@@ -385,15 +374,15 @@ a[href] {
   pointer-events: none;
 }
 
-/* Scoped Aged Paper Preloader Surface (zero global bleed) */
+/* Scoped Aged Wisteria Rag-Paper Preloader Surface (zero global bleed) */
 .preloader-surface {
   background-color: #EDE4D6;
   background-image:
-    radial-gradient(ellipse 72% 68% at 0% 0%, rgba(69, 38, 63, 0.22) 0%, transparent 56%),
-    radial-gradient(ellipse 72% 68% at 100% 100%, rgba(30, 19, 38, 0.2) 0%, transparent 56%),
-    radial-gradient(ellipse 68% 54% at 88% 12%, rgba(180, 154, 104, 0.14) 0%, transparent 62%),
-    radial-gradient(ellipse 64% 52% at 14% 86%, rgba(116, 59, 98, 0.09) 0%, transparent 60%),
-    radial-gradient(ellipse 68% 62% at 50% 48%, #F7F3EB 0%, #EDE4D6 56%, #DDD0BE 100%);
+    radial-gradient(ellipse 72% 68% at 0% 0%, rgba(69, 38, 63, 0.28) 0%, transparent 56%),
+    radial-gradient(ellipse 72% 68% at 100% 100%, rgba(30, 19, 38, 0.26) 0%, transparent 56%),
+    radial-gradient(ellipse 68% 54% at 88% 12%, rgba(116, 59, 98, 0.11) 0%, transparent 62%),
+    radial-gradient(ellipse 64% 52% at 14% 86%, rgba(69, 38, 63, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 68% 62% at 50% 48%, #F7F3EB 0%, #EDE4D6 54%, #DDD0BE 100%);
   border-bottom: 2px solid #45263F;
   box-shadow: 0 18px 40px rgba(30, 19, 38, 0.42);
 }

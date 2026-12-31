@@ -29,7 +29,7 @@ export default function TestimonialsSection() {
   return (
     <section
       id="testimonials"
-      className="paper-patina relative overflow-x-clip border-y border-[#1E1326]/18 bg-[#E8DCEC] text-[#1E1326]"
+      className="paper-patina relative overflow-x-clip bg-[#F7F3EB] text-[#1E1326]"
       aria-labelledby="testimonials-heading"
     >
       <span aria-hidden="true" className="folio-rail absolute top-28 left-4 hidden lg:flex">

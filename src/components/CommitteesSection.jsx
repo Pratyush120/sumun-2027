@@ -21,7 +21,7 @@ export default function CommitteesSection({
   return (
     <section
       id="committees"
-      className="paper-patina relative overflow-x-clip border-y border-[#1E1326]/20 bg-[#F7F3EB] text-[#1E1326]"
+      className="paper-patina relative overflow-x-clip border-y border-[#1E1326]/25 bg-[color-mix(in_srgb,#EDE4D6_58%,#F7F3EB)] text-[#1E1326]"
       aria-labelledby="committees-heading"
     >
       <span aria-hidden="true" className="folio-rail absolute top-28 right-4 hidden lg:flex">
@@ -64,7 +64,7 @@ export default function CommitteesSection({
         </div>
 
         {/* Full-Width Stacked Table-of-Chambers Dossier Ledger */}
-        <div className="rule-double-top rule-double-bottom mt-10 divide-y divide-[#1E1326]/22 bg-[#EDE4D6]/65">
+        <div className="rule-double-top rule-double-bottom mt-10 divide-y divide-[#1E1326]/25 bg-[#F7F3EB]">
           {committees.map((committee) => {
             const isOpen = activeId === committee.id
             const boardMembers = executiveBoard.filter((m) => m.committee === committee.abbr)

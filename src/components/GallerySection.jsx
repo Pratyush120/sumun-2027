@@ -97,7 +97,7 @@ export default function GallerySection() {
   return (
     <section
       id="gallery"
-      className="paper-patina relative overflow-x-clip border-y border-[#1E1326]/20 bg-[#E8DCEC] text-[#1E1326]"
+      className="paper-patina relative overflow-x-clip border-y border-[#1E1326]/25 bg-[color-mix(in_srgb,#EDE4D6_58%,#F7F3EB)] text-[#1E1326]"
       aria-labelledby="gallery-heading"
     >
       <span aria-hidden="true" className="folio-rail absolute top-28 right-4 hidden lg:flex">

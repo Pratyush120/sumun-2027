@@ -8,7 +8,7 @@ export default function MessageSection() {
   return (
     <section
       id="message"
-      className="paper-patina relative overflow-x-clip border-y border-[#1E1326]/20 bg-[#EDE4D6] text-[#1E1326]"
+      className="paper-patina relative overflow-x-clip border-y border-[#1E1326]/25 bg-[color-mix(in_srgb,#EDE4D6_58%,#F7F3EB)] text-[#1E1326]"
       aria-labelledby="message-heading"
     >
       <span aria-hidden="true" className="folio-rail absolute top-28 right-4 hidden lg:flex">
@@ -21,7 +21,7 @@ export default function MessageSection() {
       >
         {/* Cotton Letterhead Sheet with 3D hinged desk unfold */}
         <div className="letterhead-perspective">
-        <div className="letterhead-hinge frame-engraved relative mx-auto max-w-5xl bg-[#F7F3EB] p-6 lg:-rotate-[0.4deg] sm:p-12 lg:p-16">
+        <div className="letterhead-hinge frame-engraved relative mx-auto max-w-5xl bg-[#F7F3EB] p-6 sm:p-12 lg:p-16">
           {/* Angled Oxblood Official Seal Stamp overlapping top-right (counter-parallax) */}
           <div
             aria-hidden="true"
