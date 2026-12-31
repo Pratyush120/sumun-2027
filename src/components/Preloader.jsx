@@ -185,22 +185,22 @@ export default function Preloader({ videoRef, reduced = false, onFinish }) {
         ref={frameRef}
         className="preloader-folio-frame relative flex size-full flex-col items-center justify-center p-6 text-center"
       >
-        <span aria-hidden="true" className="pointer-events-none absolute -top-px -left-px h-4 w-4 border-t-2 border-l-2 border-[#6B1F5A]" />
-        <span aria-hidden="true" className="pointer-events-none absolute -top-px -right-px h-4 w-4 border-t-2 border-r-2 border-[#6B1F5A]" />
-        <span aria-hidden="true" className="pointer-events-none absolute -bottom-px -left-px h-4 w-4 border-b-2 border-l-2 border-[#6B1F5A]" />
-        <span aria-hidden="true" className="pointer-events-none absolute -bottom-px -right-px h-4 w-4 border-b-2 border-r-2 border-[#6B1F5A]" />
+        <span aria-hidden="true" className="pointer-events-none absolute -top-px -left-px h-4 w-4 border-t-2 border-l-2 border-[#45263F]" />
+        <span aria-hidden="true" className="pointer-events-none absolute -top-px -right-px h-4 w-4 border-t-2 border-r-2 border-[#45263F]" />
+        <span aria-hidden="true" className="pointer-events-none absolute -bottom-px -left-px h-4 w-4 border-b-2 border-l-2 border-[#45263F]" />
+        <span aria-hidden="true" className="pointer-events-none absolute -bottom-px -right-px h-4 w-4 border-b-2 border-r-2 border-[#45263F]" />
 
         {/* Subtle Corner Ledger Micro-Marks */}
-        <span aria-hidden="true" className="pointer-events-none absolute top-3.5 left-4 font-poppins text-[9.5px] font-semibold uppercase tracking-[0.2em] text-[#4F3B5C]/80 sm:top-4 sm:left-6 sm:text-[10px]">
+        <span aria-hidden="true" className="pointer-events-none absolute top-3.5 left-4 font-poppins text-[9.5px] font-semibold uppercase tracking-[0.2em] text-[#45263F]/80 sm:top-4 sm:left-6 sm:text-[10px]">
           ARCHIVE NO. IX
         </span>
-        <span aria-hidden="true" className="pointer-events-none absolute top-3.5 right-4 font-poppins text-[9.5px] font-semibold uppercase tracking-[0.2em] text-[#4F3B5C]/80 sm:top-4 sm:right-6 sm:text-[10px]">
+        <span aria-hidden="true" className="pointer-events-none absolute top-3.5 right-4 font-poppins text-[9.5px] font-semibold uppercase tracking-[0.2em] text-[#45263F]/80 sm:top-4 sm:right-6 sm:text-[10px]">
           EST. SITMUN
         </span>
-        <span aria-hidden="true" className="pointer-events-none absolute bottom-3.5 left-4 font-poppins text-[9.5px] font-semibold uppercase tracking-[0.2em] text-[#4F3B5C]/80 sm:bottom-4 sm:left-6 sm:text-[10px]">
+        <span aria-hidden="true" className="pointer-events-none absolute bottom-3.5 left-4 font-poppins text-[9.5px] font-semibold uppercase tracking-[0.2em] text-[#45263F]/80 sm:bottom-4 sm:left-6 sm:text-[10px]">
           BHUBANESWAR &middot; ODISHA
         </span>
-        <span aria-hidden="true" className="pointer-events-none absolute bottom-3.5 right-4 font-poppins text-[9.5px] font-semibold uppercase tracking-[0.2em] text-[#4F3B5C]/80 sm:bottom-4 sm:right-6 sm:text-[10px]">
+        <span aria-hidden="true" className="pointer-events-none absolute bottom-3.5 right-4 font-poppins text-[9.5px] font-semibold uppercase tracking-[0.2em] text-[#45263F]/80 sm:bottom-4 sm:right-6 sm:text-[10px]">
           29&ndash;30 JAN 2027
         </span>
 
@@ -211,19 +211,19 @@ export default function Preloader({ videoRef, reduced = false, onFinish }) {
           fill="none"
           className="pointer-events-none absolute top-1/2 left-1/2 h-[340px] w-[340px] -translate-x-1/2 -translate-y-1/2 opacity-[0.11] sm:h-[440px] sm:w-[440px]"
         >
-          <circle cx="220" cy="220" r="196" stroke="#73398B" strokeWidth="1" />
-          <circle cx="220" cy="220" r="176" stroke="#6B1F5A" strokeWidth="0.9" strokeDasharray="1.5 6.5" />
-          <circle cx="220" cy="220" r="152" stroke="#73398B" strokeWidth="0.8" />
-          <line x1="220" y1="6" x2="220" y2="54" stroke="#6B1F5A" strokeWidth="0.9" />
-          <line x1="220" y1="386" x2="220" y2="434" stroke="#6B1F5A" strokeWidth="0.9" />
-          <line x1="6" y1="220" x2="54" y2="220" stroke="#6B1F5A" strokeWidth="0.9" />
-          <line x1="386" y1="220" x2="434" y2="220" stroke="#6B1F5A" strokeWidth="0.9" />
+          <circle cx="220" cy="220" r="196" stroke="#743B62" strokeWidth="1" />
+          <circle cx="220" cy="220" r="176" stroke="#45263F" strokeWidth="0.9" strokeDasharray="1.5 6.5" />
+          <circle cx="220" cy="220" r="152" stroke="#743B62" strokeWidth="0.8" />
+          <line x1="220" y1="6" x2="220" y2="54" stroke="#45263F" strokeWidth="0.9" />
+          <line x1="220" y1="386" x2="220" y2="434" stroke="#45263F" strokeWidth="0.9" />
+          <line x1="6" y1="220" x2="54" y2="220" stroke="#45263F" strokeWidth="0.9" />
+          <line x1="386" y1="220" x2="434" y2="220" stroke="#45263F" strokeWidth="0.9" />
         </svg>
 
         <div className="curtain-school eyebrow-label relative z-10 mb-2 text-[0.68rem] text-[#1E1326]">
           SILICON UNIVERSITY
         </div>
-        <div className="curtain-rule-draw relative z-10 mb-7 h-px w-28 bg-[#73398B]/65" aria-hidden="true" />
+        <div className="curtain-rule-draw relative z-10 mb-7 h-px w-28 bg-[#743B62]/65" aria-hidden="true" />
 
         {/* Central Seal Stage */}
         <div className="relative grid h-[196px] w-[196px] place-items-center sm:h-[236px] sm:w-[236px]">
@@ -234,13 +234,13 @@ export default function Preloader({ videoRef, reduced = false, onFinish }) {
             fill="none"
             aria-hidden="true"
           >
-            <circle cx="110" cy="110" r="100" stroke="#73398B" opacity="0.22" strokeWidth="1" />
+            <circle cx="110" cy="110" r="100" stroke="#743B62" opacity="0.22" strokeWidth="1" />
             <circle
               className="curtain-trace-arc"
               cx="110"
               cy="110"
               r="100"
-              stroke="#6B1F5A"
+              stroke="#45263F"
               strokeWidth="1.4"
               pathLength="1"
               strokeDasharray="1"
@@ -259,7 +259,7 @@ export default function Preloader({ videoRef, reduced = false, onFinish }) {
             </span>
             <span
               ref={pctRef}
-              className="font-poppins mt-2 text-[0.65rem] font-semibold tracking-[0.2em] text-[#73398B]"
+              className="font-poppins mt-2 text-[0.65rem] font-semibold tracking-[0.2em] text-[#743B62]"
               style={{ fontVariantNumeric: 'lining-nums tabular-nums' }}
             >
               01%
@@ -269,31 +269,31 @@ export default function Preloader({ videoRef, reduced = false, onFinish }) {
           {/* Beat 2 expanding ink-bleed halo ring */}
           <div
             aria-hidden="true"
-            className="curtain-ink-halo invisible pointer-events-none absolute inset-1 rounded-full border border-[#6B1F5A]/70"
+            className="curtain-ink-halo invisible pointer-events-none absolute inset-1 rounded-full border border-[#45263F]/70"
           />
 
           {/* Beat 2 four tiny diagonal crosshair impact sparks */}
-          <span aria-hidden="true" className="curtain-spark invisible pointer-events-none absolute top-3 left-3 h-2.5 w-px rotate-45 bg-[#6B1F5A]" />
-          <span aria-hidden="true" className="curtain-spark invisible pointer-events-none absolute top-3 right-3 h-2.5 w-px -rotate-45 bg-[#6B1F5A]" />
-          <span aria-hidden="true" className="curtain-spark invisible pointer-events-none absolute bottom-3 left-3 h-2.5 w-px -rotate-45 bg-[#6B1F5A]" />
-          <span aria-hidden="true" className="curtain-spark invisible pointer-events-none absolute bottom-3 right-3 h-2.5 w-px rotate-45 bg-[#6B1F5A]" />
+          <span aria-hidden="true" className="curtain-spark invisible pointer-events-none absolute top-3 left-3 h-2.5 w-px rotate-45 bg-[#45263F]" />
+          <span aria-hidden="true" className="curtain-spark invisible pointer-events-none absolute top-3 right-3 h-2.5 w-px -rotate-45 bg-[#45263F]" />
+          <span aria-hidden="true" className="curtain-spark invisible pointer-events-none absolute bottom-3 left-3 h-2.5 w-px -rotate-45 bg-[#45263F]" />
+          <span aria-hidden="true" className="curtain-spark invisible pointer-events-none absolute bottom-3 right-3 h-2.5 w-px rotate-45 bg-[#45263F]" />
 
           {/* Beat 2 & 3 Distressed Rubber Diplomatic Seal (same centered grid cell) */}
           <div className="curtain-stamp-wrap invisible col-start-1 row-start-1 grid size-full place-items-center">
-            <OfficialStamp knockoutFill="#FAEFFF" />
+            <OfficialStamp knockoutFill="#F7F3EB" />
             <div
               aria-hidden="true"
-              className="curtain-ink-shimmer pointer-events-none absolute inset-0 rounded-full bg-gradient-to-r from-transparent via-[#F5E8FF] to-transparent opacity-0"
+              className="curtain-ink-shimmer pointer-events-none absolute inset-0 rounded-full bg-gradient-to-r from-transparent via-[#F7F3EB] to-transparent opacity-0"
             />
           </div>
         </div>
 
         {/* Beat 3 Cleared caption */}
-        <p className="curtain-cleared invisible mt-8 font-poppins text-[10px] font-bold uppercase tracking-[0.24em] text-[#6B1F5A]">
+        <p className="curtain-cleared invisible mt-8 font-poppins text-[10px] font-bold uppercase tracking-[0.24em] text-[#45263F]">
           CLEARED FOR DISPATCH &middot; BHUBANESWAR
         </p>
 
-        <p className="curtain-motto font-playfair mt-2 text-sm italic tracking-[0.04em] text-[#4F3B5C]">
+        <p className="curtain-motto font-playfair mt-2 text-sm italic tracking-[0.04em] text-[#45263F]">
           Revolution Through Resolution
         </p>
       </div>

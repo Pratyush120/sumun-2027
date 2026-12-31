@@ -97,7 +97,7 @@ export default function GallerySection() {
   return (
     <section
       id="gallery"
-      className="paper-patina relative overflow-x-clip border-y border-[#1E1326]/25 bg-[color-mix(in_srgb,#F1D0FF_58%,#FAEFFF)] text-[#1E1326]"
+      className="paper-patina relative overflow-x-clip border-y border-[#1E1326]/20 bg-[#E8DCEC] text-[#1E1326]"
       aria-labelledby="gallery-heading"
     >
       <span aria-hidden="true" className="folio-rail absolute top-28 right-4 hidden lg:flex">
@@ -119,8 +119,8 @@ export default function GallerySection() {
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
             <div className="flex items-center gap-3.5" data-reveal="fade">
-              <span className="h-px w-10 bg-[#73398B]" aria-hidden="true" />
-              <span className="eyebrow-label text-[#73398B]">Archival Photo-Album Spread</span>
+              <span className="h-px w-10 bg-[#743B62]" aria-hidden="true" />
+              <span className="eyebrow-label text-[#743B62]">Archival Photo-Album Spread</span>
             </div>
             <h2
               id="gallery-heading"
@@ -131,9 +131,9 @@ export default function GallerySection() {
             </h2>
           </div>
 
-          <p data-reveal="fade" className="font-poppins max-w-md text-xs italic leading-relaxed text-[#4F3B5C]">
+          <p data-reveal="fade" className="font-poppins max-w-md text-xs italic leading-relaxed text-[#45263F]">
             Curated preview plates shown until official edition photography is added to{' '}
-            <code className="font-poppins not-italic text-[#6B1F5A]">public/gallery/</code>.
+            <code className="font-poppins not-italic text-[#45263F]">public/gallery/</code>.
           </p>
         </div>
 
@@ -156,13 +156,13 @@ export default function GallerySection() {
                   setLightboxIdx(null)
                 }}
                 className={`relative shrink-0 pb-3 font-poppins text-[0.68rem] font-bold uppercase tracking-[0.18em] transition-colors ${
-                  active ? 'text-[#6B1F5A]' : 'text-[#4F3B5C] hover:text-[#1E1326]'
+                  active ? 'text-[#45263F]' : 'text-[#45263F] hover:text-[#1E1326]'
                 }`}
               >
                 {cat}
                 <span
                   aria-hidden="true"
-                  className={`absolute inset-x-0 bottom-0 h-[2px] bg-[#6B1F5A] transition-transform duration-300 ${
+                  className={`absolute inset-x-0 bottom-0 h-[2px] bg-[#45263F] transition-transform duration-300 ${
                     active ? 'scale-x-100' : 'scale-x-0'
                   }`}
                 />
@@ -200,7 +200,7 @@ export default function GallerySection() {
                     className="mt-3 flex items-baseline justify-between gap-3 px-1"
                   >
                     <div>
-                      <span className="font-poppins block text-[0.6rem] font-bold uppercase tracking-[0.16em] text-[#6B1F5A]">
+                      <span className="font-poppins block text-[0.6rem] font-bold uppercase tracking-[0.16em] text-[#45263F]">
                         PLATE {String(idx + 1).padStart(2, '0')} &bull; {item.category}
                       </span>
                       <span className="font-playfair mt-0.5 block text-base font-bold italic text-[#1E1326]">
@@ -215,10 +215,10 @@ export default function GallerySection() {
         </div>
       </div>
 
-      {/* Atmospheric #170D21 Darkroom Lightbox with Sharp Typographic Controls */}
+      {/* Atmospheric #1E1326 Darkroom Lightbox with Sharp Typographic Controls */}
       {activePhoto && (
         <div
-          className="fixed inset-0 z-50 flex flex-col justify-between bg-[#170D21]/96 p-5 text-[#FAEFFF] sm:p-8"
+          className="fixed inset-0 z-50 flex flex-col justify-between bg-[#1E1326]/96 p-5 text-[#F7F3EB] sm:p-8"
           role="dialog"
           aria-modal="true"
           aria-label="Darkroom plate viewer"
@@ -227,8 +227,8 @@ export default function GallerySection() {
             if (e.target === e.currentTarget) closeLightbox()
           }}
         >
-          <div className="flex items-center justify-between border-b border-[#E7ACFF]/30 pb-4">
-            <span className="eyebrow-label text-[0.62rem] text-[#E7ACFF]">
+          <div className="flex items-center justify-between border-b border-[#B49A68]/30 pb-4">
+            <span className="eyebrow-label text-[0.62rem] text-[#B49A68]">
               PLATE {String(lightboxIdx + 1).padStart(2, '0')} /{' '}
               {String(filtered.length).padStart(2, '0')} &mdash; {activePhoto.category}
             </span>
@@ -254,16 +254,16 @@ export default function GallerySection() {
                 }
               }}
               alt={activePhoto.alt}
-              className="max-h-[68vh] w-auto max-w-full border border-[#E7ACFF]/40 object-contain"
+              className="max-h-[68vh] w-auto max-w-full border border-[#B49A68]/40 object-contain"
             />
           </div>
 
-          <div className="mx-auto flex w-full max-w-5xl flex-col items-center justify-between gap-4 border-t border-[#E7ACFF]/30 pt-4 sm:flex-row">
+          <div className="mx-auto flex w-full max-w-5xl flex-col items-center justify-between gap-4 border-t border-[#B49A68]/30 pt-4 sm:flex-row">
             <div>
-              <p className="font-playfair text-lg font-bold italic text-[#FEFEFE]">
+              <p className="font-playfair text-lg font-bold italic text-[#F7F3EB]">
                 {activePhoto.caption}
               </p>
-              <p className="font-poppins text-[0.68rem] italic text-[#FAEFFF]/65">
+              <p className="font-poppins text-[0.68rem] italic text-[#F7F3EB]/65">
                 {activePhoto.edition}
               </p>
             </div>

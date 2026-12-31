@@ -29,7 +29,7 @@ export default function TestimonialsSection() {
   return (
     <section
       id="testimonials"
-      className="paper-patina relative overflow-x-clip bg-[#FAEFFF] text-[#1E1326]"
+      className="paper-patina relative overflow-x-clip border-y border-[#1E1326]/18 bg-[#E8DCEC] text-[#1E1326]"
       aria-labelledby="testimonials-heading"
     >
       <span aria-hidden="true" className="folio-rail absolute top-28 left-4 hidden lg:flex">
@@ -52,8 +52,8 @@ export default function TestimonialsSection() {
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>
             <div className="flex items-center gap-3.5" data-reveal="fade">
-              <span className="h-px w-10 bg-[#73398B]" aria-hidden="true" />
-              <span className="eyebrow-label text-[#73398B]">Archival Press Clippings</span>
+              <span className="h-px w-10 bg-[#743B62]" aria-hidden="true" />
+              <span className="eyebrow-label text-[#743B62]">Archival Press Clippings</span>
             </div>
             <h2
               id="testimonials-heading"
@@ -93,15 +93,15 @@ export default function TestimonialsSection() {
           onPointerDown={handlePointerDown}
           onPointerUp={handlePointerUp}
           data-cursor="DRAG"
-          className="rule-double-top rule-double-bottom photo-mount relative mt-10 select-none bg-[#FEFEFE] px-6 py-10 sm:px-12 sm:py-14"
+          className="rule-double-top rule-double-bottom photo-mount relative mt-10 select-none bg-[#F7F3EB] px-6 py-10 sm:px-12 sm:py-14"
           aria-live="polite"
         >
           <div className="mb-6 flex items-center justify-between border-b border-[#1E1326]/20 pb-3">
-            <span className="eyebrow-label text-[0.6rem] text-[#6B1F5A]">
+            <span className="eyebrow-label text-[0.6rem] text-[#45263F]">
               CLIPPING {current.roman} OF {testimonials.length}
             </span>
             {current.isPlaceholder && (
-              <span className="font-poppins border border-[#6B1F5A]/45 px-2.5 py-0.5 text-[0.58rem] font-semibold uppercase tracking-[0.16em] text-[#6B1F5A]">
+              <span className="font-poppins border border-[#45263F]/45 px-2.5 py-0.5 text-[0.58rem] font-semibold uppercase tracking-[0.16em] text-[#45263F]">
                 Statement Releasing Soon
               </span>
             )}
@@ -111,7 +111,7 @@ export default function TestimonialsSection() {
             <div className="relative md:col-span-8">
               <span
                 aria-hidden="true"
-                className="font-bodoni pointer-events-none block text-6xl font-bold italic leading-[0.6] text-[#73398B]/45"
+                className="font-bodoni pointer-events-none block text-6xl font-bold italic leading-[0.6] text-[#743B62]/45"
               >
                 &ldquo;
               </span>
@@ -123,8 +123,8 @@ export default function TestimonialsSection() {
                 <span className="font-playfair text-xl font-bold text-[#1E1326]">
                   {current.name}
                 </span>
-                <span className="eyebrow-label text-[0.6rem] text-[#6B1F5A]">{current.role}</span>
-                <span className="font-poppins text-xs italic text-[#4F3B5C]">
+                <span className="eyebrow-label text-[0.6rem] text-[#45263F]">{current.role}</span>
+                <span className="font-poppins text-xs italic text-[#45263F]">
                   &bull; {current.edition}
                 </span>
               </div>
@@ -158,8 +158,8 @@ export default function TestimonialsSection() {
                   onClick={() => setIndex(i)}
                   className={`border px-3 py-1 font-bodoni text-sm font-bold italic transition-colors ${
                     active
-                      ? 'border-[#1E1326] bg-[#1E1326] text-[#FAEFFF]'
-                      : 'border-[#1E1326]/25 text-[#4F3B5C] hover:border-[#1E1326]'
+                      ? 'border-[#1E1326] bg-[#1E1326] text-[#F7F3EB]'
+                      : 'border-[#1E1326]/25 text-[#45263F] hover:border-[#1E1326]'
                   }`}
                 >
                   {item.roman}
@@ -167,7 +167,7 @@ export default function TestimonialsSection() {
               )
             })}
           </div>
-          <span className="font-poppins text-[0.68rem] italic text-[#4F3B5C]">
+          <span className="font-poppins text-[0.68rem] italic text-[#45263F]">
             Swipe or use controls
           </span>
         </div>

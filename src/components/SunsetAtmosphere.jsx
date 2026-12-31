@@ -9,35 +9,35 @@ import { forwardRef } from 'react'
 const STOPS = [
   {
     p: 0,
-    // 0% Morning: pale pearl-lilac mist
-    skyTop: [245, 232, 255, 0.16],
-    skyMid: [241, 208, 255, 0.08],
-    rimColor: [231, 172, 255, 0.22],
-    edgeColor: [17, 9, 26, 0.06],
+    // 0% Morning: pale ivory daylight mist
+    skyTop: [247, 243, 235, 0.16],
+    skyMid: [237, 228, 214, 0.08],
+    rimColor: [180, 154, 104, 0.24],
+    edgeColor: [30, 19, 38, 0.06],
   },
   {
     p: 1 / 3,
-    // 33% Midday -> Afternoon: soft orchid gold
-    skyTop: [231, 172, 255, 0.24],
-    skyMid: [221, 136, 255, 0.11],
-    rimColor: [221, 136, 255, 0.42],
-    edgeColor: [23, 13, 33, 0.14],
+    // 33% Afternoon: warm antique gold rim
+    skyTop: [180, 154, 104, 0.24],
+    skyMid: [180, 154, 104, 0.11],
+    rimColor: [180, 154, 104, 0.44],
+    edgeColor: [30, 19, 38, 0.14],
   },
   {
     p: 2 / 3,
-    // 66% Peak Sunset: rich mulberry-violet crown ONLY along upper horizon
-    skyTop: [201, 82, 168, 0.34],
-    skyMid: [107, 31, 90, 0.22],
-    rimColor: [201, 82, 168, 0.56],
-    edgeColor: [23, 13, 33, 0.26],
+    // 66% Peak Sunset: rich burgundy & plum upper horizon
+    skyTop: [116, 59, 98, 0.34],
+    skyMid: [69, 38, 63, 0.22],
+    rimColor: [180, 154, 104, 0.52],
+    edgeColor: [30, 19, 38, 0.26],
   },
   {
     p: 1,
-    // 100% Twilight: deep velvet plum edges, keeping center car lights crisp
-    skyTop: [23, 13, 33, 0.56],
-    skyMid: [71, 17, 59, 0.28],
-    rimColor: [170, 72, 154, 0.38],
-    edgeColor: [23, 13, 33, 0.56],
+    // 100% Twilight: deep aubergine edges, keeping center car lights crisp
+    skyTop: [30, 19, 38, 0.56],
+    skyMid: [69, 38, 63, 0.28],
+    rimColor: [116, 59, 98, 0.38],
+    edgeColor: [30, 19, 38, 0.56],
   },
 ]
 

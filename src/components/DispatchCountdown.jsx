@@ -44,7 +44,7 @@ function SplitFlapDigit({ value, accent = false, reduced = false }) {
   }, [value, current, reduced])
 
   const numeralClass = `flap-numeral font-bodoni font-extrabold leading-none ${
-    accent ? 'text-[#DD88FF]' : 'text-[#F5E8FF]'
+    accent ? 'text-[#B49A68]' : 'text-[#F7F3EB]'
   }`
 
   return (
@@ -95,8 +95,8 @@ function DiamondColon() {
       aria-hidden="true"
       className="flex shrink-0 flex-col items-center justify-center gap-2 px-0.5 sm:gap-3.5 sm:px-1.5"
     >
-      <span className="h-[3px] w-[3px] rotate-45 bg-[#DD88FF] sm:h-[4px] sm:w-[4px]" />
-      <span className="h-[3px] w-[3px] rotate-45 bg-[#DD88FF] sm:h-[4px] sm:w-[4px]" />
+      <span className="h-[3px] w-[3px] rotate-45 bg-[#B49A68] sm:h-[4px] sm:w-[4px]" />
+      <span className="h-[3px] w-[3px] rotate-45 bg-[#B49A68] sm:h-[4px] sm:w-[4px]" />
     </div>
   )
 }
@@ -220,12 +220,12 @@ export default function DispatchCountdown({ reduced = false }) {
     <section
       ref={sectionRef}
       id="countdown"
-      className="relative z-20 mt-0 overflow-x-clip bg-[#170D21] text-[#F5E8FF]"
+      className="relative z-20 mt-0 overflow-x-clip bg-[#1E1326] text-[#F7F3EB]"
       aria-label="SUMUN 2027 Dispatch Chronometer Countdown"
     >
       {/* Top double rule */}
-      <div className="border-t-2 border-[#73398B]/60">
-        <div className="mt-[3px] border-t border-[#E7ACFF]/40" />
+      <div className="border-t-2 border-[#743B62]/60">
+        <div className="mt-[3px] border-t border-[#B49A68]/40" />
       </div>
 
       <div
@@ -233,12 +233,12 @@ export default function DispatchCountdown({ reduced = false }) {
         style={{ paddingInline: 'var(--gutter)' }}
       >
         <TiltPlate maxTilt={2.2} dark>
-          <div className="relative border border-[#E7ACFF]/30 bg-[#11091A]/85 p-4 sm:p-7 lg:p-9">
+          <div className="relative border border-[#B49A68]/30 bg-[#1E1326]/85 p-4 sm:p-7 lg:p-9">
             {/* Concluded angled stamp seal */}
             {phase === 'CONCLUDED' && (
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute top-4 right-4 z-20 -rotate-6 border-2 border-[#C952A8] bg-[#170D21]/92 px-3 py-1.5 text-[#C952A8]"
+                className="pointer-events-none absolute top-4 right-4 z-20 -rotate-6 border-2 border-[#743B62] bg-[#1E1326]/92 px-3 py-1.5 text-[#743B62]"
               >
                 <span className="font-poppins text-[10px] font-bold uppercase tracking-[0.22em]">
                   IX EDITION &middot; CONCLUDED
@@ -247,19 +247,19 @@ export default function DispatchCountdown({ reduced = false }) {
             )}
 
             {/* Top bar metadata */}
-            <div className="mb-6 flex flex-col justify-between gap-2 border-b border-[#E7ACFF]/20 pb-3.5 sm:flex-row sm:items-center">
+            <div className="mb-6 flex flex-col justify-between gap-2 border-b border-[#B49A68]/20 pb-3.5 sm:flex-row sm:items-center">
               <div className="flex items-center gap-2.5">
                 <span
                   aria-hidden="true"
                   className={`chronometer-lamp h-[6px] w-[6px] shrink-0 ${
-                    isLive ? 'bg-[#DD88FF]' : 'bg-[#C952A8]'
+                    isLive ? 'bg-[#B49A68]' : 'bg-[#743B62]'
                   }`}
                 />
-                <span className="font-poppins text-[10px] font-semibold uppercase tracking-[0.2em] text-[#F5E8FF]/90 sm:text-[11px]">
+                <span className="font-poppins text-[10px] font-semibold uppercase tracking-[0.2em] text-[#F7F3EB]/90 sm:text-[11px]">
                   {PHASE_META[phase]}
                 </span>
               </div>
-              <span className="font-poppins text-[10px] italic tracking-[0.12em] text-[#E7ACFF]/80">
+              <span className="font-poppins text-[10px] italic tracking-[0.12em] text-[#B49A68]/80">
                 IST &middot; UTC+05:30 &middot; BHUBANESWAR
               </span>
             </div>
@@ -285,7 +285,7 @@ export default function DispatchCountdown({ reduced = false }) {
                         />
                       ))}
                     </div>
-                    <span className="mt-2 font-poppins text-[9px] font-semibold uppercase tracking-[0.16em] text-[#E7ACFF]/72 sm:mt-3 sm:text-[10px] sm:tracking-[0.22em]">
+                    <span className="mt-2 font-poppins text-[9px] font-semibold uppercase tracking-[0.16em] text-[#B49A68]/72 sm:mt-3 sm:text-[10px] sm:tracking-[0.22em]">
                       <span className="sm:hidden">{group.label}</span>
                       <span className="hidden sm:inline">{group.desktopLabel || group.label}</span>
                     </span>
@@ -300,17 +300,17 @@ export default function DispatchCountdown({ reduced = false }) {
             </div>
 
             {/* Bottom Control Strip */}
-            <div className="mt-7 flex flex-col justify-between gap-4 border-t border-[#E7ACFF]/20 pt-5 lg:flex-row lg:items-center">
+            <div className="mt-7 flex flex-col justify-between gap-4 border-t border-[#B49A68]/20 pt-5 lg:flex-row lg:items-center">
               <div className="flex flex-1 flex-col gap-2">
-                <div className="h-[5px] w-full max-w-md border border-[#E7ACFF]/30 bg-[#170D21] p-[1px]">
+                <div className="h-[5px] w-full max-w-md border border-[#B49A68]/30 bg-[#1E1326] p-[1px]">
                   <div
-                    className="h-full bg-[#DD88FF] transition-all duration-1000"
+                    className="h-full bg-[#B49A68] transition-all duration-1000"
                     style={{ width: `${progressPct.toFixed(1)}%` }}
                   />
                 </div>
-                <p className="font-poppins text-[11px] italic text-[#F5E8FF]/78">
+                <p className="font-poppins text-[11px] italic text-[#F7F3EB]/78">
                   29&ndash;30 January 2027 &middot; {conferenceTiming.venue}{' '}
-                  <span className="not-italic text-[#E7ACFF]/70">
+                  <span className="not-italic text-[#B49A68]/70">
                     &mdash; Revolution Through Resolution
                   </span>
                 </p>
@@ -325,7 +325,7 @@ export default function DispatchCountdown({ reduced = false }) {
                   className="btn-press btn-press-dark py-2 px-4 text-[10px]"
                 >
                   {soundOn ? (
-                    <Volume2 className="h-3.5 w-3.5 text-[#DD88FF]" strokeWidth={1.8} />
+                    <Volume2 className="h-3.5 w-3.5 text-[#B49A68]" strokeWidth={1.8} />
                   ) : (
                     <VolumeX className="h-3.5 w-3.5" strokeWidth={1.8} />
                   )}
@@ -338,8 +338,8 @@ export default function DispatchCountdown({ reduced = false }) {
       </div>
 
       {/* Bottom double rule */}
-      <div className="border-b-2 border-[#73398B]/60">
-        <div className="mb-[3px] border-b border-[#E7ACFF]/40" />
+      <div className="border-b-2 border-[#743B62]/60">
+        <div className="mb-[3px] border-b border-[#B49A68]/40" />
       </div>
     </section>
   )

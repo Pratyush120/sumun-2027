@@ -5,16 +5,13 @@
   --font-playfair: 'Playfair Display', Georgia, serif;
   --font-poppins: 'Poppins', system-ui, -apple-system, sans-serif;
 
-  --color-paper: #FAEFFF;
-  --color-foxed: #F1D0FF;
-  --color-letter: #FEFEFE;
-  --color-ink: #1E1326;
-  --color-sepia: #4F3B5C;
-  --color-muted: #6E567D;
-  --color-oxblood: #6B1F5A;
-  --color-brass: #73398B;
-  --color-brass-light: #E7ACFF;
-  --color-espresso: #170D21;
+  --color-aubergine: #1E1326;
+  --color-plum: #45263F;
+  --color-burgundy: #743B62;
+  --color-ivory: #F7F3EB;
+  --color-aged-paper: #EDE4D6;
+  --color-muted-lavender: #E8DCEC;
+  --color-antique-gold: #B49A68;
 }
 
 .font-bodoni {
@@ -30,16 +27,30 @@
 }
 
 :root {
-  --paper-aged: #FAEFFF;
-  --paper-foxed: #F1D0FF;
-  --paper-letter: #FEFEFE;
-  --ink-press: #1E1326;
-  --ink-sepia: #4F3B5C;
-  --ink-muted: #6E567D;
-  --oxblood: #6B1F5A;
-  --brass: #73398B;
-  --brass-light: #E7ACFF;
-  --night-espresso: #170D21;
+  --aubergine: #1E1326;
+  --plum: #45263F;
+  --burgundy: #743B62;
+  --ivory: #F7F3EB;
+  --aged-paper: #EDE4D6;
+  --muted-lavender: #E8DCEC;
+  --antique-gold: #B49A68;
+
+  /* Derived opacity steps */
+  --ink-secondary: rgba(30, 19, 38, 0.76);
+  --ink-muted: rgba(30, 19, 38, 0.65);
+  --rule-light: rgba(30, 19, 38, 0.18);
+  --rule-dark: rgba(247, 243, 235, 0.18);
+
+  /* Legacy aliases mapped strictly to the 7-colour system */
+  --paper-aged: var(--ivory);
+  --paper-foxed: var(--aged-paper);
+  --paper-letter: var(--ivory);
+  --ink-press: var(--aubergine);
+  --ink-sepia: var(--ink-secondary);
+  --oxblood: var(--plum);
+  --brass: var(--antique-gold);
+  --brass-light: var(--antique-gold);
+  --night-espresso: var(--aubergine);
 
   --gutter: clamp(1.15rem, 4.5vw, 6.25rem);
   --nav-height: clamp(3.9rem, 8svh, 4.85rem);
@@ -97,7 +108,7 @@ a[href] {
     background: radial-gradient(
       ellipse 85% 85% at 50% 50%,
       transparent 58%,
-      rgba(115, 57, 139, 0.11) 100%
+      rgba(116, 59, 98, 0.11) 100%
     );
   }
 }
@@ -164,13 +175,13 @@ a[href] {
 
 .frame-engraved-brass {
   position: relative;
-  border: 1px solid rgba(231, 172, 255, 0.65);
+  border: 1px solid rgba(180, 154, 104, 0.65);
 }
 .frame-engraved-brass::after {
   content: '';
   position: absolute;
   inset: 4px;
-  border: 1px solid rgba(231, 172, 255, 0.26);
+  border: 1px solid rgba(180, 154, 104, 0.26);
   pointer-events: none;
 }
 
@@ -374,17 +385,17 @@ a[href] {
   pointer-events: none;
 }
 
-/* Scoped Aged Wisteria Rag-Paper Preloader Surface (zero global bleed) */
+/* Scoped Aged Paper Preloader Surface (zero global bleed) */
 .preloader-surface {
-  background-color: #F1D0FF;
+  background-color: #EDE4D6;
   background-image:
-    radial-gradient(ellipse 72% 68% at 0% 0%, rgba(79, 59, 92, 0.28) 0%, transparent 56%),
-    radial-gradient(ellipse 72% 68% at 100% 100%, rgba(110, 86, 125, 0.26) 0%, transparent 56%),
-    radial-gradient(ellipse 68% 54% at 88% 12%, rgba(115, 57, 139, 0.11) 0%, transparent 62%),
-    radial-gradient(ellipse 64% 52% at 14% 86%, rgba(107, 31, 90, 0.08) 0%, transparent 60%),
-    radial-gradient(ellipse 68% 62% at 50% 48%, #F6E1FF 0%, #F1D0FF 54%, #CFB0DD 100%);
-  border-bottom: 2px solid #6B1F5A;
-  box-shadow: 0 18px 40px rgba(17, 9, 26, 0.42);
+    radial-gradient(ellipse 72% 68% at 0% 0%, rgba(69, 38, 63, 0.22) 0%, transparent 56%),
+    radial-gradient(ellipse 72% 68% at 100% 100%, rgba(30, 19, 38, 0.2) 0%, transparent 56%),
+    radial-gradient(ellipse 68% 54% at 88% 12%, rgba(180, 154, 104, 0.14) 0%, transparent 62%),
+    radial-gradient(ellipse 64% 52% at 14% 86%, rgba(116, 59, 98, 0.09) 0%, transparent 60%),
+    radial-gradient(ellipse 68% 62% at 50% 48%, #F7F3EB 0%, #EDE4D6 56%, #DDD0BE 100%);
+  border-bottom: 2px solid #45263F;
+  box-shadow: 0 18px 40px rgba(30, 19, 38, 0.42);
 }
 
 /* Tactile laid-paper horizontal wire lines + vertical chain lines every 48px */
@@ -426,8 +437,8 @@ a[href] {
     180deg,
     rgba(30, 19, 38, 0.055) 0px,
     rgba(30, 19, 38, 0.055) 1px,
-    rgba(254, 254, 254, 0.22) 1px,
-    rgba(254, 254, 254, 0.22) 2px
+    rgba(247, 243, 235, 0.22) 1px,
+    rgba(247, 243, 235, 0.22) 2px
   );
   opacity: 0.7;
 }
@@ -443,8 +454,8 @@ a[href] {
     90deg,
     rgba(30, 19, 38, 0.055) 0px,
     rgba(30, 19, 38, 0.055) 1px,
-    rgba(254, 254, 254, 0.22) 1px,
-    rgba(254, 254, 254, 0.22) 2px
+    rgba(247, 243, 235, 0.22) 1px,
+    rgba(247, 243, 235, 0.22) 2px
   );
   opacity: 0.7;
 }
@@ -452,13 +463,13 @@ a[href] {
 /* Preloader inset engraved folio border */
 .preloader-folio-frame {
   position: relative;
-  border: 1px solid rgba(107, 31, 90, 0.45);
+  border: 1px solid rgba(69, 38, 63, 0.45);
 }
 .preloader-folio-frame::after {
   content: '';
   position: absolute;
   inset: 4px;
-  border: 1px solid rgba(115, 57, 139, 0.3);
+  border: 1px solid rgba(116, 59, 98, 0.3);
   pointer-events: none;
 }
 
@@ -469,9 +480,9 @@ a[href] {
   transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 .site-nav[data-theme="hero"] {
-  background: rgba(17, 9, 26, 0.8);
-  color: #F5E8FF;
-  border-bottom: 1px solid rgba(221, 136, 255, 0.35);
+  background: rgba(30, 19, 38, 0.8);
+  color: #F7F3EB;
+  border-bottom: 1px solid rgba(180, 154, 104, 0.35);
 }
 .site-nav[data-theme="paper"] {
   background: var(--paper-aged);
@@ -482,7 +493,7 @@ a[href] {
 .site-nav[data-theme="dark"] {
   background: var(--night-espresso);
   color: var(--paper-aged);
-  border-bottom: 1px solid rgba(231, 172, 255, 0.45);
+  border-bottom: 1px solid rgba(180, 154, 104, 0.45);
 }
 .site-nav[data-theme="hero"] .nav-emblem,
 .site-nav[data-theme="dark"] .nav-emblem {
@@ -535,8 +546,8 @@ a[href] {
   width: 100%;
   height: 100svh;
   min-height: 100dvh;
-  background-color: #11091A;
-  color: #F5E8FF;
+  background-color: #1E1326;
+  color: #F7F3EB;
   overflow: hidden;
   isolation: isolate;
   perspective: 1400px;
@@ -583,10 +594,10 @@ a[href] {
 }
 
 .sunset-atmosphere {
-  --sky-top: rgba(245, 232, 255, 0.16);
+  --sky-top: rgba(247, 243, 235, 0.16);
   --sky-mid: rgba(241, 208, 255, 0.08);
-  --rim-color: rgba(231, 172, 255, 0.22);
-  --edge-color: rgba(17, 9, 26, 0.06);
+  --rim-color: rgba(180, 154, 104, 0.22);
+  --edge-color: rgba(30, 19, 38, 0.06);
 }
 
 .sunset-sky-band {
@@ -613,7 +624,7 @@ a[href] {
 .sunset-edge-vignette {
   background:
     linear-gradient(90deg, var(--edge-color) 0%, transparent 24%, transparent 76%, var(--edge-color) 100%),
-    linear-gradient(0deg, rgba(17, 9, 26, 0.58) 0%, transparent 20%);
+    linear-gradient(0deg, rgba(30, 19, 38, 0.58) 0%, transparent 20%);
 }
 
 /* Tight directional edge scrim hugging ONLY the active text side */
@@ -635,8 +646,8 @@ a[href] {
   left: 0;
   background: linear-gradient(
     to right,
-    rgba(17, 9, 26, 0.82) 0%,
-    rgba(17, 9, 26, 0.44) 58%,
+    rgba(30, 19, 38, 0.82) 0%,
+    rgba(30, 19, 38, 0.44) 58%,
     transparent 100%
   );
   opacity: 1;
@@ -645,8 +656,8 @@ a[href] {
   right: 0;
   background: linear-gradient(
     to left,
-    rgba(17, 9, 26, 0.82) 0%,
-    rgba(17, 9, 26, 0.44) 58%,
+    rgba(30, 19, 38, 0.82) 0%,
+    rgba(30, 19, 38, 0.44) 58%,
     transparent 100%
   );
   opacity: 0;
@@ -662,7 +673,7 @@ a[href] {
 
 /* Clean seamless #hero -> #about edge (zero negative overlap) */
 .about-seam-shadow {
-  box-shadow: 0 -12px 28px rgba(23, 13, 33, 0.28);
+  box-shadow: 0 -12px 28px rgba(30, 19, 38, 0.28);
 }
 
 /* Desktop 3-column chapter plaque transitions (safe rotateX/Y inside grid cell, zero translateZ overflow) */
@@ -677,7 +688,7 @@ a[href] {
   transition: opacity 0.48s 0.06s ease, transform 0.62s var(--bezier-editorial) 0.04s, visibility 0s;
 }
 
-/* Vivid Gold Engraved Primary CTA (#DD88FF fill, #170D21 bold text, sharp 0px) */
+/* Vivid Gold Engraved Primary CTA (#B49A68 fill, #1E1326 bold text, sharp 0px) */
 .hero-cta-gold {
   position: relative;
   display: inline-flex;
@@ -685,9 +696,9 @@ a[href] {
   justify-content: center;
   gap: 0.55rem;
   border-radius: 0;
-  border: 1px solid #DD88FF;
-  background-color: #DD88FF;
-  color: #170D21;
+  border: 1px solid #B49A68;
+  background-color: #B49A68;
+  color: #1E1326;
   font-family: var(--font-poppins);
   font-weight: 700;
   font-size: 0.68rem;
@@ -705,17 +716,17 @@ a[href] {
   pointer-events: none;
 }
 .hero-cta-gold:hover {
-  background-color: #F5E8FF;
-  border-color: #F5E8FF;
-  color: #170D21;
+  background-color: #F7F3EB;
+  border-color: #F7F3EB;
+  color: #1E1326;
 }
 
 /* Chapter II: Sharp Brass-Framed Committee Jump Chips */
 .hero-chip {
   border-radius: 0;
-  border: 1px solid rgba(221, 136, 255, 0.65);
-  background: rgba(17, 9, 26, 0.78);
-  color: #F5E8FF;
+  border: 1px solid rgba(180, 154, 104, 0.65);
+  background: rgba(30, 19, 38, 0.78);
+  color: #F7F3EB;
   font-family: var(--font-poppins);
   font-size: 0.62rem;
   font-weight: 600;
@@ -725,9 +736,9 @@ a[href] {
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 .hero-chip:hover {
-  background: #DD88FF;
-  border-color: #DD88FF;
-  color: #170D21;
+  background: #B49A68;
+  border-color: #B49A68;
+  color: #1E1326;
 }
 
 /* Mobile continuous top progress line on dock */
@@ -743,7 +754,7 @@ a[href] {
 .hero-rail-progress-fill {
   height: 100%;
   width: 100%;
-  background: #DD88FF;
+  background: #B49A68;
   transform-origin: left center;
   transform: scaleX(var(--hero-progress, 0));
   will-change: transform;
@@ -816,7 +827,7 @@ a[href] {
   animation: sheet-enter 0.45s var(--bezier-linen);
 }
 .editorial-sheet::backdrop {
-  background: rgba(23, 13, 33, 0.72);
+  background: rgba(30, 19, 38, 0.72);
 }
 @keyframes sheet-enter {
   from { transform: translateX(100%); }
@@ -864,7 +875,7 @@ html::-webkit-scrollbar {
   will-change: transform, opacity;
 }
 .tilt-plate-shadow.is-dark {
-  background: rgba(17, 9, 26, 0.58);
+  background: rgba(30, 19, 38, 0.58);
 }
 
 .tilt-plate-inner {
@@ -912,7 +923,7 @@ html::-webkit-scrollbar {
 
 /* Heavy-sheet overlap shadow on Section 2 (#about) sliding over Hero */
 .heavy-sheet-overlap {
-  box-shadow: 0 -18px 40px -12px rgba(23, 13, 33, 0.38);
+  box-shadow: 0 -18px 40px -12px rgba(30, 19, 38, 0.38);
 }
 
 /* Hinged 3D letterhead wrapper */
@@ -1117,7 +1128,7 @@ html.passport-cursor-active [contenteditable="true"] {
   position: relative;
   width: 8px;
   height: 4px;
-  border: 0.8px solid rgba(221, 136, 255, 0.85);
+  border: 0.8px solid rgba(180, 154, 104, 0.85);
 }
 .passport-epass::after {
   content: '';
@@ -1127,7 +1138,7 @@ html.passport-cursor-active [contenteditable="true"] {
   width: 2.5px;
   height: 2.5px;
   border-radius: 9999px;
-  border: 0.8px solid rgba(221, 136, 255, 0.85);
+  border: 0.8px solid rgba(180, 154, 104, 0.85);
   transform: translate(-50%, -50%);
 }
 
@@ -1138,7 +1149,7 @@ html.passport-cursor-active [contenteditable="true"] {
   background: linear-gradient(
     115deg,
     transparent 25%,
-    rgba(245, 232, 255, 0.44) 50%,
+    rgba(247, 243, 235, 0.44) 50%,
     transparent 75%
   );
   pointer-events: none;
@@ -1235,9 +1246,9 @@ html.passport-cursor-active [contenteditable="true"] {
   height: 50px;
   perspective: 420px;
   transform-style: preserve-3d;
-  background: #11091A;
-  border: 1px solid rgba(231, 172, 255, 0.35);
-  box-shadow: inset 0 2px 6px rgba(17, 9, 26, 0.9);
+  background: #1E1326;
+  border: 1px solid rgba(180, 154, 104, 0.35);
+  box-shadow: inset 0 2px 6px rgba(30, 19, 38, 0.9);
 }
 @media (min-width: 640px) {
   .split-flap-cell {
@@ -1274,7 +1285,7 @@ html.passport-cursor-active [contenteditable="true"] {
   top: 0;
   align-items: flex-end;
   background: linear-gradient(180deg, #251731 0%, #1E1326 100%);
-  border-top: 1px solid rgba(245, 232, 255, 0.08);
+  border-top: 1px solid rgba(247, 243, 235, 0.08);
   transform-origin: center bottom;
 }
 .split-flap-half.is-top .flap-numeral {
@@ -1284,7 +1295,7 @@ html.passport-cursor-active [contenteditable="true"] {
 .split-flap-half.is-bottom {
   bottom: 0;
   align-items: flex-start;
-  background: linear-gradient(180deg, #150B1F 0%, #170D21 100%);
+  background: linear-gradient(180deg, #150B1F 0%, #1E1326 100%);
   transform-origin: center top;
 }
 .split-flap-half.is-bottom .flap-numeral {
@@ -1310,7 +1321,7 @@ html.passport-cursor-active [contenteditable="true"] {
   width: 2px;
   height: 6px;
   margin-top: -3px;
-  background: rgba(231, 172, 255, 0.7);
+  background: rgba(180, 154, 104, 0.7);
   z-index: 14;
   pointer-events: none;
 }

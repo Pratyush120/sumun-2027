@@ -44,7 +44,7 @@ export default function Navbar({ activeSection, navTheme, onNavigate, onOpenRegi
             <span className="font-black">SUMUN &rsquo;27</span>
             <sup
               className={`ml-0.5 text-[0.58em] font-bold italic ${
-                isLightNav ? 'text-[#6B1F5A]' : 'text-[#E7ACFF]'
+                isLightNav ? 'text-[#45263F]' : 'text-[#B49A68]'
               }`}
             >
               IX
@@ -69,8 +69,8 @@ export default function Navbar({ activeSection, navTheme, onNavigate, onOpenRegi
                     isActive
                       ? 'opacity-100'
                       : isLightNav
-                      ? 'text-[#4F3B5C] hover:text-[#1E1326]'
-                      : 'text-[#FAEFFF]/78 hover:text-[#FAEFFF]'
+                      ? 'text-[#45263F] hover:text-[#1E1326]'
+                      : 'text-[#F7F3EB]/78 hover:text-[#F7F3EB]'
                   }`}
                 >
                   {label}
@@ -79,7 +79,7 @@ export default function Navbar({ activeSection, navTheme, onNavigate, onOpenRegi
                   <span
                     aria-hidden="true"
                     className={`text-[0.65rem] ${
-                      isLightNav ? 'text-[#6E567D]' : 'text-[#E7ACFF]/65'
+                      isLightNav ? 'text-[#6B5A70]' : 'text-[#B49A68]/65'
                     }`}
                   >
                     &middot;
@@ -110,8 +110,8 @@ export default function Navbar({ activeSection, navTheme, onNavigate, onOpenRegi
             onClick={() => setDrawerOpen(true)}
             className={`grid h-9 w-9 place-items-center border transition-colors lg:hidden ${
               isLightNav
-                ? 'border-[#1E1326]/45 text-[#1E1326] hover:bg-[#1E1326] hover:text-[#FAEFFF]'
-                : 'border-[#E7ACFF]/55 text-[#FAEFFF] hover:bg-[#FAEFFF] hover:text-[#170D21]'
+                ? 'border-[#1E1326]/45 text-[#1E1326] hover:bg-[#1E1326] hover:text-[#F7F3EB]'
+                : 'border-[#B49A68]/55 text-[#F7F3EB] hover:bg-[#F7F3EB] hover:text-[#1E1326]'
             }`}
             aria-label="Open archival table of contents"
             aria-expanded={drawerOpen}
@@ -125,14 +125,14 @@ export default function Navbar({ activeSection, navTheme, onNavigate, onOpenRegi
       {/* Full-screen Archival Table of Contents Drawer (Mobile — all 11 sections with dotted leaders) */}
       {drawerOpen && (
         <div
-          className="fixed inset-0 z-50 flex flex-col bg-[#FAEFFF] text-[#1E1326] lg:hidden"
+          className="fixed inset-0 z-50 flex flex-col bg-[#F7F3EB] text-[#1E1326] lg:hidden"
           role="dialog"
           aria-modal="true"
           aria-label="Table of Contents"
           data-lenis-prevent=""
         >
           <div className="rule-double-bottom flex items-center justify-between px-5 py-4">
-            <span className="eyebrow-label text-[0.62rem] text-[#6B1F5A]">
+            <span className="eyebrow-label text-[0.62rem] text-[#45263F]">
               Table of Contents &mdash; {conference.edition}
             </span>
             <button
@@ -155,15 +155,15 @@ export default function Navbar({ activeSection, navTheme, onNavigate, onOpenRegi
                       type="button"
                       onClick={() => handleLinkClick(id)}
                       className={`flex w-full items-baseline py-2.5 text-left transition-colors ${
-                        isActive ? 'text-[#6B1F5A]' : 'text-[#1E1326] hover:text-[#6B1F5A]'
+                        isActive ? 'text-[#45263F]' : 'text-[#1E1326] hover:text-[#45263F]'
                       }`}
                     >
-                      <span className="font-bodoni w-8 shrink-0 text-base font-bold italic text-[#73398B]">
+                      <span className="font-bodoni w-8 shrink-0 text-base font-bold italic text-[#743B62]">
                         {numeral}
                       </span>
                       <span className="font-playfair shrink-0 text-lg font-semibold">{label}</span>
                       <span className="ledger-dots" aria-hidden="true" />
-                      <span className="font-poppins shrink-0 text-[0.62rem] uppercase tracking-[0.16em] text-[#6E567D]">
+                      <span className="font-poppins shrink-0 text-[0.62rem] uppercase tracking-[0.16em] text-[#6B5A70]">
                         Folio
                       </span>
                     </button>
@@ -174,7 +174,7 @@ export default function Navbar({ activeSection, navTheme, onNavigate, onOpenRegi
           </nav>
 
           <div className="rule-double-top px-6 py-5">
-            <div className="mb-3 flex items-center justify-between text-[0.68rem] text-[#4F3B5C]">
+            <div className="mb-3 flex items-center justify-between text-[0.68rem] text-[#45263F]">
               <span className="font-poppins uppercase tracking-[0.16em]">{conference.dates}</span>
               <span className="font-poppins italic">{conference.venueShort}</span>
             </div>

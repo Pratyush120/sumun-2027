@@ -32,7 +32,7 @@ export default function ArchivalPortrait({
   return (
     <div
       className={`group photo-window relative overflow-hidden ${
-        dark ? 'border border-[#E7ACFF]/55 bg-[#1F1915]' : 'border border-[#1E1326]/45 bg-[#F1D0FF]'
+        dark ? 'border border-[#B49A68]/55 bg-[#271931]' : 'border border-[#1E1326]/45 bg-[#EDE4D6]'
       } ${aspectClass} ${className}`}
     >
       {hasImage ? (
@@ -47,19 +47,19 @@ export default function ArchivalPortrait({
       ) : compact ? (
         <div
           className={`flex size-full flex-col items-center justify-center p-1.5 text-center ${
-            dark ? 'bg-[#1F1915] text-[#FAEFFF]/75' : 'bg-[#F1D0FF] text-[#4F3B5C]'
+            dark ? 'bg-[#271931] text-[#F7F3EB]/75' : 'bg-[#EDE4D6] text-[#45263F]'
           }`}
         >
           <span
             className={`font-bodoni font-bold italic leading-none tracking-tight ${
-              dark ? 'text-[#DD88FF]/80' : 'text-[#6B1F5A]/85'
+              dark ? 'text-[#B49A68]/80' : 'text-[#45263F]/85'
             } text-xl`}
           >
             {initials}
           </span>
           <span
             className={`mt-1 block h-px w-5 ${
-              dark ? 'bg-[#E7ACFF]/45' : 'bg-[#1E1326]/25'
+              dark ? 'bg-[#B49A68]/45' : 'bg-[#1E1326]/25'
             }`}
             aria-hidden="true"
           />
@@ -67,12 +67,12 @@ export default function ArchivalPortrait({
       ) : (
         <div
           className={`flex size-full flex-col items-center justify-between p-3 text-center ${
-            dark ? 'bg-[#1F1915] text-[#FAEFFF]/75' : 'bg-[#F1D0FF] text-[#4F3B5C]'
+            dark ? 'bg-[#271931] text-[#F7F3EB]/75' : 'bg-[#EDE4D6] text-[#45263F]'
           }`}
         >
           <span
             className={`eyebrow-label text-[0.48rem] tracking-[0.2em] ${
-              dark ? 'text-[#E7ACFF]' : 'text-[#6B1F5A]'
+              dark ? 'text-[#B49A68]' : 'text-[#45263F]'
             }`}
           >
             SUMUN &rsquo;27
@@ -81,7 +81,7 @@ export default function ArchivalPortrait({
           <div className="relative flex flex-col items-center justify-center">
             <span
               className={`font-bodoni text-3xl font-bold italic leading-none tracking-tight ${
-                dark ? 'text-[#DD88FF]/75' : 'text-[#6B1F5A]/80'
+                dark ? 'text-[#B49A68]/75' : 'text-[#45263F]/80'
               }`}
             >
               {initials}
@@ -90,7 +90,7 @@ export default function ArchivalPortrait({
 
           <span
             className={`font-poppins text-[0.52rem] italic leading-tight ${
-              dark ? 'text-[#FAEFFF]/50' : 'text-[#6E567D]'
+              dark ? 'text-[#F7F3EB]/50' : 'text-[#6B5A70]'
             }`}
           >
             {label}

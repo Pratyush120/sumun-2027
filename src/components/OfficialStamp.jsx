@@ -51,7 +51,7 @@ function generateDistressShapes(seed = 202709) {
 export default function OfficialStamp({
   className = 'h-[178px] w-[178px] sm:h-[224px] sm:w-[224px]',
   tilt = true,
-  knockoutFill = '#FAEFFF',
+  knockoutFill = '#F7F3EB',
 }) {
   const uid = useId().replace(/:/g, '')
   const maskId = `stamp-distress-${uid}`
@@ -135,7 +135,7 @@ export default function OfficialStamp({
           cy="120"
           r="109"
           fill="none"
-          stroke="#6B1F5A"
+          stroke="#45263F"
           strokeWidth="3.2"
           strokeDasharray="162 2.2 144 1.8 188 2.4 176 2"
         />
@@ -146,18 +146,18 @@ export default function OfficialStamp({
           cy="120"
           r="101.5"
           fill="none"
-          stroke="#73398B"
+          stroke="#743B62"
           strokeWidth="1.5"
           strokeDasharray="2 3.5"
         />
 
         {/* 3. Crisp inner double hairline rings framing the circular text track */}
-        <circle cx="120" cy="120" r="76" fill="none" stroke="#6B1F5A" strokeWidth="1" />
-        <circle cx="120" cy="120" r="72" fill="none" stroke="#6B1F5A" strokeWidth="1.4" />
+        <circle cx="120" cy="120" r="76" fill="none" stroke="#45263F" strokeWidth="1" />
+        <circle cx="120" cy="120" r="72" fill="none" stroke="#45263F" strokeWidth="1.4" />
 
         {/* 4. Curved rim lettering (both upright L -> R, clear of horizontal center plaque) */}
         <text
-          fill="#6B1F5A"
+          fill="#45263F"
           fontFamily="Poppins, system-ui, sans-serif"
           fontSize="8.5"
           fontWeight="700"
@@ -169,7 +169,7 @@ export default function OfficialStamp({
         </text>
 
         <text
-          fill="#73398B"
+          fill="#743B62"
           fontFamily="Poppins, system-ui, sans-serif"
           fontSize="8.6"
           fontWeight="600"
@@ -181,15 +181,15 @@ export default function OfficialStamp({
         </text>
 
         {/* Left & Right 4-point diplomatic compass stars at 9 & 3 o'clock */}
-        <path d="M 31,120 L 34,117 L 37,120 L 34,123 Z" fill="#C952A8" />
-        <path d="M 203,120 L 206,117 L 209,120 L 206,123 Z" fill="#C952A8" />
+        <path d="M 31,120 L 34,117 L 37,120 L 34,123 Z" fill="#743B62" />
+        <path d="M 203,120 L 206,117 L 209,120 L 206,123 Z" fill="#743B62" />
 
         {/* Upper inner arc: OFFICIAL SEAL + micro star divider */}
         <text
           x="120"
           y="74"
           textAnchor="middle"
-          fill="#6B1F5A"
+          fill="#45263F"
           fontFamily="Poppins, system-ui, sans-serif"
           fontSize="7.4"
           fontWeight="700"
@@ -201,7 +201,7 @@ export default function OfficialStamp({
           x="120"
           y="85"
           textAnchor="middle"
-          fill="#C952A8"
+          fill="#743B62"
           fontSize="7"
           letterSpacing="3"
         >
@@ -213,7 +213,7 @@ export default function OfficialStamp({
           x="120"
           y="164"
           textAnchor="middle"
-          fill="#6B1F5A"
+          fill="#45263F"
           fontFamily="'Bodoni Moda', Georgia, serif"
           fontSize="17"
           fontWeight="700"
@@ -226,7 +226,7 @@ export default function OfficialStamp({
           x="120"
           y="177"
           textAnchor="middle"
-          fill="#73398B"
+          fill="#743B62"
           fontFamily="'Playfair Display', Georgia, serif"
           fontSize="8.5"
           fontStyle="italic"
@@ -238,16 +238,16 @@ export default function OfficialStamp({
 
       {/* Center banner rules & hero lockup (rendered over transparent paper knockout) */}
       <g mask={`url(#${textMaskId})`}>
-        <line x1="36" y1="99" x2="204" y2="99" stroke="#6B1F5A" strokeWidth="1.5" />
-        <line x1="36" y1="102" x2="204" y2="102" stroke="#73398B" strokeWidth="0.75" />
-        <line x1="36" y1="138" x2="204" y2="138" stroke="#73398B" strokeWidth="0.75" />
-        <line x1="36" y1="141" x2="204" y2="141" stroke="#6B1F5A" strokeWidth="1.5" />
+        <line x1="36" y1="99" x2="204" y2="99" stroke="#45263F" strokeWidth="1.5" />
+        <line x1="36" y1="102" x2="204" y2="102" stroke="#743B62" strokeWidth="0.75" />
+        <line x1="36" y1="138" x2="204" y2="138" stroke="#743B62" strokeWidth="0.75" />
+        <line x1="36" y1="141" x2="204" y2="141" stroke="#45263F" strokeWidth="1.5" />
 
         <text
           x="120"
           y="117.5"
           textAnchor="middle"
-          fill="#6B1F5A"
+          fill="#45263F"
           fontFamily="'Playfair Display', Georgia, serif"
           fontSize="13.5"
           fontWeight="700"

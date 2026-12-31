@@ -21,7 +21,7 @@ export default function RegistrationDrawer({ open, onClose }) {
     <dialog
       ref={dialogRef}
       aria-labelledby="register-drawer-title"
-      className="editorial-sheet paper-patina bg-[#FAEFFF] text-[#1E1326]"
+      className="editorial-sheet paper-patina bg-[#F7F3EB] text-[#1E1326]"
       data-lenis-prevent=""
       onCancel={(e) => {
         e.preventDefault()
@@ -34,7 +34,7 @@ export default function RegistrationDrawer({ open, onClose }) {
       <div className="relative z-10 flex min-h-full flex-col justify-between p-6 sm:p-8">
         <div>
           <div className="rule-double-bottom flex items-center justify-between pb-4">
-            <span className="eyebrow-label text-[0.62rem] text-[#6B1F5A]">
+            <span className="eyebrow-label text-[0.62rem] text-[#45263F]">
               {conference.edition} &mdash;{' '}
               <span className="font-bodoni text-sm font-bold italic text-[#1E1326]">
                 {conference.year}
@@ -43,7 +43,7 @@ export default function RegistrationDrawer({ open, onClose }) {
             <button
               type="button"
               onClick={onClose}
-              className="grid h-9 w-9 place-items-center border border-[#1E1326] text-[#1E1326] transition-colors hover:bg-[#1E1326] hover:text-[#FAEFFF]"
+              className="grid h-9 w-9 place-items-center border border-[#1E1326] text-[#1E1326] transition-colors hover:bg-[#1E1326] hover:text-[#F7F3EB]"
               aria-label="Close registration drawer"
             >
               <X className="h-4 w-4" strokeWidth={1.6} />
@@ -56,15 +56,15 @@ export default function RegistrationDrawer({ open, onClose }) {
           >
             Take Your <span className="italic">Seat</span>
           </h2>
-          <p className="font-poppins mt-4 text-sm leading-relaxed text-[#4F3B5C]">
+          <p className="font-poppins mt-4 text-sm leading-relaxed text-[#45263F]">
             {conference.fees.note} Select your affiliation below to proceed to the official delegate
             registration form.
           </p>
 
           {/* Fee Summary Ledger */}
-          <div className="frame-engraved mt-7 grid grid-cols-2 bg-[#FEFEFE] p-4">
+          <div className="frame-engraved mt-7 grid grid-cols-2 bg-[#F7F3EB] p-4">
             <div className="pr-4">
-              <span className="eyebrow-label block text-[0.58rem] text-[#73398B]">
+              <span className="eyebrow-label block text-[0.58rem] text-[#743B62]">
                 Single Delegation
               </span>
               <span className="font-bodoni mt-1 block text-3xl font-bold italic text-[#1E1326]">
@@ -72,7 +72,7 @@ export default function RegistrationDrawer({ open, onClose }) {
               </span>
             </div>
             <div className="border-l border-[#1E1326]/25 pl-4">
-              <span className="eyebrow-label block text-[0.58rem] text-[#73398B]">
+              <span className="eyebrow-label block text-[0.58rem] text-[#743B62]">
                 Double Delegation
               </span>
               <span className="font-bodoni mt-1 block text-3xl font-bold italic text-[#1E1326]">
@@ -91,7 +91,7 @@ export default function RegistrationDrawer({ open, onClose }) {
                   href={url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center justify-between border border-[#1E1326] bg-[#FEFEFE] px-5 py-4 transition-colors hover:bg-[#1E1326] hover:text-[#FAEFFF]"
+                  className="group flex items-center justify-between border border-[#1E1326] bg-[#F7F3EB] px-5 py-4 transition-colors hover:bg-[#1E1326] hover:text-[#F7F3EB]"
                 >
                   <div>
                     <div className="font-playfair text-lg font-bold">{label}</div>
@@ -102,13 +102,13 @@ export default function RegistrationDrawer({ open, onClose }) {
               ) : (
                 <div
                   key={label}
-                  className="flex items-center justify-between border border-dashed border-[#1E1326]/45 bg-[#F1D0FF]/55 px-5 py-4"
+                  className="flex items-center justify-between border border-dashed border-[#1E1326]/45 bg-[#EDE4D6]/55 px-5 py-4"
                 >
                   <div>
                     <div className="font-playfair text-lg font-bold text-[#1E1326]">{label}</div>
-                    <div className="font-poppins text-xs text-[#4F3B5C]">{sublabel}</div>
+                    <div className="font-poppins text-xs text-[#45263F]">{sublabel}</div>
                   </div>
-                  <span className="font-poppins text-[0.65rem] italic text-[#6B1F5A]">
+                  <span className="font-poppins text-[0.65rem] italic text-[#45263F]">
                     Link releasing soon
                   </span>
                 </div>
@@ -130,7 +130,7 @@ export default function RegistrationDrawer({ open, onClose }) {
           </div>
         </div>
 
-        <div className="rule-double-top mt-10 pt-4 text-xs text-[#4F3B5C]">
+        <div className="rule-double-top mt-10 pt-4 text-xs text-[#45263F]">
           <p className="font-poppins font-semibold uppercase tracking-[0.14em] text-[#1E1326]">
             {conference.dates}
           </p>

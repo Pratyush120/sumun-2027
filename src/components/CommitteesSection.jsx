@@ -21,7 +21,7 @@ export default function CommitteesSection({
   return (
     <section
       id="committees"
-      className="paper-patina relative overflow-x-clip border-y border-[#1E1326]/25 bg-[color-mix(in_srgb,#F1D0FF_58%,#FAEFFF)] text-[#1E1326]"
+      className="paper-patina relative overflow-x-clip border-y border-[#1E1326]/20 bg-[#F7F3EB] text-[#1E1326]"
       aria-labelledby="committees-heading"
     >
       <span aria-hidden="true" className="folio-rail absolute top-28 right-4 hidden lg:flex">
@@ -43,8 +43,8 @@ export default function CommitteesSection({
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-3xl">
             <div className="flex items-center gap-3.5" data-reveal="fade">
-              <span className="h-px w-10 bg-[#73398B]" aria-hidden="true" />
-              <span className="eyebrow-label text-[#73398B]">
+              <span className="h-px w-10 bg-[#743B62]" aria-hidden="true" />
+              <span className="eyebrow-label text-[#743B62]">
                 Table of Chambers &bull; Official Agendas Released
               </span>
             </div>
@@ -57,21 +57,21 @@ export default function CommitteesSection({
             </h2>
           </div>
 
-          <p data-reveal="fade" className="font-poppins max-w-md text-xs italic leading-relaxed text-[#4F3B5C]">
+          <p data-reveal="fade" className="font-poppins max-w-md text-xs italic leading-relaxed text-[#45263F]">
             Select any chamber row below to unfold its full dossier, official agenda, and confirmed
             Executive Board.
           </p>
         </div>
 
         {/* Full-Width Stacked Table-of-Chambers Dossier Ledger */}
-        <div className="rule-double-top rule-double-bottom mt-10 divide-y divide-[#1E1326]/25 bg-[#FAEFFF]">
+        <div className="rule-double-top rule-double-bottom mt-10 divide-y divide-[#1E1326]/22 bg-[#EDE4D6]/65">
           {committees.map((committee) => {
             const isOpen = activeId === committee.id
             const boardMembers = executiveBoard.filter((m) => m.committee === committee.abbr)
             const hasAgenda = Boolean(committee.agenda)
 
             return (
-              <article key={committee.id} className="transition-colors hover:bg-[#FEFEFE]/75">
+              <article key={committee.id} className="transition-colors hover:bg-[#F7F3EB]/75">
                 <button
                   type="button"
                   data-cursor="OPEN"
@@ -82,14 +82,14 @@ export default function CommitteesSection({
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                      <span className="font-bodoni w-7 shrink-0 text-2xl font-bold italic text-[#6B1F5A]">
+                      <span className="font-bodoni w-7 shrink-0 text-2xl font-bold italic text-[#45263F]">
                         {committee.roman}
                       </span>
                       <span className="font-bodoni text-2xl font-bold tracking-[-0.02em] text-[#1E1326] sm:text-3xl">
                         {committee.abbr}
                       </span>
-                      <span className="hidden text-[#6E567D] sm:inline">&mdash;</span>
-                      <span className="font-playfair text-base font-semibold text-[#4F3B5C] sm:text-xl">
+                      <span className="hidden text-[#6B5A70] sm:inline">&mdash;</span>
+                      <span className="font-playfair text-base font-semibold text-[#45263F] sm:text-xl">
                         {committee.name}
                       </span>
                     </div>
@@ -99,15 +99,15 @@ export default function CommitteesSection({
                       <div className="mt-2 flex flex-wrap items-center gap-2.5 sm:pl-11">
                         {hasAgenda ? (
                           <>
-                            <span className="shrink-0 border border-[#6B1F5A]/60 bg-[#6B1F5A]/[0.06] px-2 py-0.5 font-poppins text-[9px] font-bold uppercase tracking-[0.16em] text-[#6B1F5A]">
+                            <span className="shrink-0 border border-[#45263F]/60 bg-[#45263F]/[0.06] px-2 py-0.5 font-poppins text-[9px] font-bold uppercase tracking-[0.16em] text-[#45263F]">
                               AGENDA RELEASED
                             </span>
-                            <span className="hidden max-w-2xl truncate font-poppins text-xs italic text-[#4F3B5C] md:inline">
+                            <span className="hidden max-w-2xl truncate font-poppins text-xs italic text-[#45263F] md:inline">
                               {committee.agenda}
                             </span>
                           </>
                         ) : (
-                          <span className="shrink-0 border border-[#4F3B5C]/45 px-2 py-0.5 font-poppins text-[9px] font-bold uppercase tracking-[0.16em] text-[#4F3B5C]">
+                          <span className="shrink-0 border border-[#45263F]/45 px-2 py-0.5 font-poppins text-[9px] font-bold uppercase tracking-[0.16em] text-[#45263F]">
                             PRESS BODY
                           </span>
                         )}
@@ -122,17 +122,17 @@ export default function CommitteesSection({
 
                 <div id={`dossier-${committee.id}`} className="accordion-panel" data-open={isOpen}>
                   <div className="accordion-inner">
-                    <div className="border-t border-[#1E1326]/18 bg-[#FEFEFE] px-5 py-7 sm:px-10 sm:py-9">
+                    <div className="border-t border-[#1E1326]/18 bg-[#F7F3EB] px-5 py-7 sm:px-10 sm:py-9">
                       <div className="grid gap-8 lg:grid-cols-12">
                         {/* Embossed Committee Acronym Seal wrapped in 3D TiltPlate */}
                         <div className="flex items-start gap-4 lg:col-span-3">
                           <TiltPlate maxTilt={7}>
                             <div
                               data-depth-frame=""
-                              className="frame-engraved grid h-24 w-24 shrink-0 place-items-center bg-[#FAEFFF] text-center"
+                              className="frame-engraved grid h-24 w-24 shrink-0 place-items-center bg-[#F7F3EB] text-center"
                             >
                               <div data-depth-front="">
-                                <span className="font-bodoni block text-lg font-bold italic text-[#6B1F5A]">
+                                <span className="font-bodoni block text-lg font-bold italic text-[#45263F]">
                                   {committee.roman}
                                 </span>
                                 <span className="font-poppins block text-[0.58rem] font-bold uppercase tracking-[0.16em] text-[#1E1326]">
@@ -146,8 +146,8 @@ export default function CommitteesSection({
                         <div className="lg:col-span-9">
                           {/* Framed Official Agenda Diplomatic Dispatch Block */}
                           {hasAgenda ? (
-                            <div className="mb-6 border border-[#1E1326]/20 border-l-2 border-l-[#6B1F5A] bg-[#FAEFFF]/55 px-5 py-4">
-                              <span className="mb-1.5 inline-block border border-[#6B1F5A]/50 px-2 py-0.5 font-poppins text-[9px] font-bold uppercase tracking-[0.18em] text-[#6B1F5A]">
+                            <div className="mb-6 border border-[#1E1326]/20 border-l-2 border-l-[#45263F] bg-[#F7F3EB]/55 px-5 py-4">
+                              <span className="mb-1.5 inline-block border border-[#45263F]/50 px-2 py-0.5 font-poppins text-[9px] font-bold uppercase tracking-[0.18em] text-[#45263F]">
                                 OFFICIAL AGENDA
                               </span>
                               <p className="font-playfair text-[1.05rem] font-semibold italic leading-relaxed text-[#1E1326] sm:text-lg">
@@ -155,14 +155,14 @@ export default function CommitteesSection({
                               </p>
                             </div>
                           ) : (
-                            <div className="mb-6 border border-dashed border-[#4F3B5C]/45 bg-[#FAEFFF]/45 px-5 py-3.5">
-                              <span className="eyebrow-label block text-[9px] text-[#4F3B5C]">
+                            <div className="mb-6 border border-dashed border-[#45263F]/45 bg-[#F7F3EB]/45 px-5 py-3.5">
+                              <span className="eyebrow-label block text-[9px] text-[#45263F]">
                                 Press Mandate &amp; Coverage Brief &mdash; Forthcoming
                               </span>
                             </div>
                           )}
 
-                          <p className="font-playfair text-base font-semibold italic text-[#6B1F5A]">
+                          <p className="font-playfair text-base font-semibold italic text-[#45263F]">
                             {committee.tagline}
                           </p>
                           <p className="font-poppins mt-2.5 text-[0.92rem] leading-[1.82] text-[#1E1326]/90">
@@ -172,7 +172,7 @@ export default function CommitteesSection({
                           {/* Inline Executive Board Row (jumps smoothly to #executive-board filtered!) */}
                           {boardMembers.length > 0 && (
                             <div className="mt-5 flex flex-wrap items-baseline gap-x-4 gap-y-2 border-t border-[#1E1326]/15 pt-4">
-                              <span className="eyebrow-label shrink-0 text-[9.5px] text-[#73398B]">
+                              <span className="eyebrow-label shrink-0 text-[9.5px] text-[#743B62]">
                                 Executive Board:
                               </span>
                               <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
@@ -181,12 +181,12 @@ export default function CommitteesSection({
                                     key={m.id}
                                     type="button"
                                     onClick={() => onViewEbCommittee?.(committee.abbr)}
-                                    className="group/eb inline-flex items-baseline gap-1.5 font-poppins text-xs text-[#1E1326] transition-colors hover:text-[#6B1F5A]"
+                                    className="group/eb inline-flex items-baseline gap-1.5 font-poppins text-xs text-[#1E1326] transition-colors hover:text-[#45263F]"
                                   >
-                                    <span className="font-playfair font-bold underline decoration-[#73398B]/50 underline-offset-2 group-hover/eb:decoration-[#6B1F5A]">
+                                    <span className="font-playfair font-bold underline decoration-[#743B62]/50 underline-offset-2 group-hover/eb:decoration-[#45263F]">
                                       {m.name}
                                     </span>
-                                    <span className="text-[10px] italic text-[#4F3B5C]">
+                                    <span className="text-[10px] italic text-[#45263F]">
                                       ({m.role})
                                     </span>
                                   </button>
@@ -195,7 +195,7 @@ export default function CommitteesSection({
                               <button
                                 type="button"
                                 onClick={() => onViewEbCommittee?.(committee.abbr)}
-                                className="ml-auto inline-flex items-center gap-1 font-poppins text-[10px] font-semibold uppercase tracking-[0.14em] text-[#6B1F5A] hover:underline"
+                                className="ml-auto inline-flex items-center gap-1 font-poppins text-[10px] font-semibold uppercase tracking-[0.14em] text-[#45263F] hover:underline"
                               >
                                 <span>View Dais</span>
                                 <ArrowRight className="h-3 w-3" />
@@ -215,7 +215,7 @@ export default function CommitteesSection({
                                 Study Guide
                               </a>
                             ) : (
-                              <span className="border border-[#4F3B5C]/45 px-3 py-1.5 font-poppins text-[0.62rem] font-bold uppercase tracking-[0.18em] text-[#4F3B5C]">
+                              <span className="border border-[#45263F]/45 px-3 py-1.5 font-poppins text-[0.62rem] font-bold uppercase tracking-[0.18em] text-[#45263F]">
                                 STUDY GUIDE &middot; FORTHCOMING
                               </span>
                             )}
